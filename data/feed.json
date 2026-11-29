@@ -1,7 +1,338 @@
 {
-  "updated_at": "2026-11-29T18:00:00.351202+00:00",
-  "total_items": 929,
+  "updated_at": "2026-11-29T19:00:00.135056+00:00",
+  "total_items": 942,
   "items": [
+    {
+      "id": 8325,
+      "source_id": 34,
+      "original_url": "https://www.argeliuslabs.com/5201314-what-45-million-chinese-passwords-say-about-love-laziness-and-salt/",
+      "title": "5201314: What 45 Million Chinese Passwords Say About Love, Laziness, and Salt",
+      "summary": "The author built a frequency-ranked 45.06M-password Chinese wordlist from breaches and combo lists. MD5 cracking reached 84.8% on 17173 and 35.9% on Youku, while missing 123456 hashes revealed salted breaches.",
+      "ideas": [
+        "Unsalted MD5 Chinese breaches reached 84.8% and 35.9% recovery with one GPU.",
+        "Flat zero common-hash results indicated salted hashing when source salts are absent.",
+        "Cracking recovered 7M passwords absent from plaintext dumps, growing list to 45.06M."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it shows measured breach-recovery rates, how missing 123456 hashes identify salts, and how Xiaomi's 7M salts limit an RTX 4070 Ti to 5.1% in ten hours.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T05:29:10.585877"
+    },
+    {
+      "id": 8324,
+      "source_id": 34,
+      "original_url": "https://vincentdelft.be/post/post_20261129",
+      "title": "My TV is in quarantine, how I can find my NAS files again ?",
+      "summary": "Vincent built ssdp_bridge.py, an OpenBSD daemon that impersonates a minidlna NAS for SSDP discovery while leaving media traffic directly to port 8200. It uses only Python’s standard library, stays under 300 lines, and coordinates six pf flows with CARP master detection.",
+      "ideas": [
+        "SSDP multicast with TTL 1 cannot cross VLANs, while DLNA playback can.",
+        "A firewall can answer SSDP without relaying multicast or media traffic.",
+        "OpenBSD requires multicast socket options packed as one-byte values.",
+        "CARP-aware advertisements prevent duplicate SSDP responses during failover.",
+        "The design permits TV-to-NAS TCP/8200 while preserving LAN isolation.",
+        "SSDP discovery and unicast playback require separate firewall rules."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a concrete way to preserve VLAN isolation while restoring DLNA discovery, with SSDP mechanics, six pf flows, CARP failover, OpenBSD socket quirks, rc.d integration, and a sub-300-line implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T05:26:48.395365"
+    },
+    {
+      "id": 8323,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/11/how-to-make-apphostrelativedotnet-work-on-build-not-just-publish/",
+      "title": "How to make AppHostRelativeDotNet work on dotnet build, not just dotnet publish",
+      "summary": "The article shows how to make .NET AppHostRelativeDotNet affect Release builds by copying the publish-configured apphost after CopyFilesToOutputDirectory. It verifies the target on SDKs 10.0.403 and 11.0.100 and explains that AppRelative alone ignores DOTNET_ROOT and global installs.",
+      "ideas": [
+        "Build and publish use distinct apphost creation targets with different runtime-search behavior.",
+        "A post-copy MSBuild target can install the publish-configured apphost into Release output.",
+        "AppRelative resolves from the executable folder and bypasses DOTNET_ROOT and global installs.",
+        "Private SDK target names are unguaranteed, so release builds need a smoke test.",
+        "Single-file publish bypasses the separate apphost configuration path."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the exact SDK target wiring, a tested MSBuild override, runtime-search traces, and deployment caveats needed to make Release binaries locate a private .NET runtime reliably.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T05:22:17.870010",
+      "image_url": "https://startdebugging.net/og/2026/11/how-to-make-apphostrelativedotnet-work-on-build-not-just-publish.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "How to make AppHostRelativeDotNet work on dotnet build, not just dotnet publish - Start Debugging"
+    },
+    {
+      "id": 8322,
+      "source_id": 34,
+      "original_url": "https://schalkneethling.com/posts/introducing-jev-lint-an-experimental-semantic-code-linter/",
+      "title": "Introducing jev-lint: An Experimental Semantic Code Linter",
+      "summary": "jev-lint is an experimental Node 24 CLI that flags mismatches among code behavior, comments, identifiers, test titles, and HTML labels using parser-derived candidates and decision models. On 1,527 files, screening cost $0.55 for 15,560 candidates, while context-aware verification produced 82–86% model-judged precision.",
+      "ideas": [
+        "Parser-first candidate selection limits model calls to narrow semantic questions.",
+        "Context-aware verification raised judged correctness from 35% to 82–86%.",
+        "Haiku verification cost $0.05–$0.13 versus roughly $2 for Sonnet.",
+        "Decision-model screening processed 15,560 candidates across 1,527 files for $0.55.",
+        "Snap produced fewer findings but 49% judged correctness versus Jev’s 36%.",
+        "Only three JavaScript and TypeScript rules run by default.",
+        "Changed-line filtering and GitHub annotations support CI integration."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the full implementation pipeline, rule inventory, commands, cost measurements, and candid evaluation: narrow decision-model screening reached 35%, while context-aware verification reached 82–86%, though model-based labels and small samples limit certainty.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T05:18:51.378105",
+      "image_url": "https://schalkneethling.com/og/posts/introducing-jev-lint-an-experimental-semantic-code-linter.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8321,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/moss-image-cel-animation-lora-kana/",
+      "title": "Stacking a MOSS-Image Cel-Animation Style LoRA on a Character LoRA with sd.cpp",
+      "summary": "The author benchmarked a MOSS-Image cel-animation style LoRA stacked with a Kana character LoRA on an EVO-X2. Measurements include white-border onset by weight and HSV saturation gains when matching Civitai sample parameters.",
+      "ideas": [
+        "Kana traits survive stacking at Cel weights around 0.6-0.7",
+        "White cutout borders appear around Cel 0.5-0.6 in outdoor Walking scenes",
+        "A full-bleed prompt line prevents borders at Cel 0.7 but not 1.0",
+        "Cel 1.0 alone is more saturated than stacked Kana + Cel outputs",
+        "Matching sample settings needs 8 steps and sunset lighting cues"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives exact LoRA weights, seeds, prompt variants, threshold measurements, and saturation comparisons for stacking and mitigating white cutout borders in sd.cpp.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T05:05:07.601152",
+      "image_url": "https://lilting.ch/og/images/tech/2026/11/29/moss-cel-kana-yukata-kana07-cel10.ogp.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Stacking a MOSS-Image Cel-Animation Style LoRA on a Character LoRA with sd.cpp | lilting channel"
+    },
+    {
+      "id": 8320,
+      "source_id": 34,
+      "original_url": "https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/",
+      "title": "Solving the 1 Billion Concurrent Connections (C1B) Problem On My Laptop",
+      "summary": "Kyle Cascade built a userspace TCP/IP stack holding a billion concurrent connections on a 16 GB laptop, bypassing the kernel via SYN cookies and cuckoo-hash address compression. Over a gigabit link it kept 1,018,637,006 connections in 12.54 GiB, 13.4 bytes each, 482 ns lookups.",
+      "ideas": [
+        "Kernel TCP sockets cost ~4 KB each, so 1B connections would need 4 TB RAM",
+        "Cuckoo hashing plus keyed reversible shuffle stores a 4-tuple in 23 bits",
+        "SYN cookies remove per-connection handshake state, enabling 1B sockets",
+        "Simulated run: 1B connections, 12.51 GiB, 13.4 bytes/conn, 482 ns lookup",
+        "Real link test: 1.018B connections, 90k/s, 0.007% accidental drops",
+        "1 Gb/s allows ~166k alerts/sec; keepalives every 30 min use 37% of link"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives the per-connection memory budget, the 23-bit cuckoo-hash address compression trick, the SYN-cookie design eliminating handshake state, and benchmark numbers from a 1.02B-connection run, plus caveats that both ends used custom stacks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T05:04:35.313273"
+    },
+    {
+      "id": 8319,
+      "source_id": 34,
+      "original_url": "https://junaidqadir.com/blog/the-code-hiding-inside-downloaded-model-files/",
+      "title": "The code hiding inside downloaded model files",
+      "summary": "A malicious GGUF chat template exploited llama-cpp-python’s unsandboxed Jinja rendering, while conditional templates can silently alter prompts without changing model weights. The article details the object-subclass traversal to os.popen, the 0.2.72 fix, PyTorch’s weights_only change, and practical template-review steps.",
+      "ideas": [
+        "GGUF chat templates execute as Jinja during the first completion.",
+        "CVE-2024-34359 traversed Python subclasses to os.popen.",
+        "llama-cpp-python version 0.2.72 contained the effective sandboxing fix.",
+        "Conditional templates can poison prompts while leaving benchmarks unchanged.",
+        "Inspect the exact GGUF because repository pages may display another template.",
+        "Pin remote-code revisions and preserve torch.load weights_only=True."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a concrete exploit chain from malicious GGUF metadata through unsandboxed Jinja object traversal to command execution, plus a second template-only prompt-poisoning attack. Versioned mitigations, format internals, and inspection commands make it directly actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:59:03.221218",
+      "image_url": "https://junaidqadir.com/og/the-code-hiding-inside-downloaded-model-files.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8318,
+      "source_id": 34,
+      "original_url": "https://ideia.me/memory-ordering-release-acquire-mesi-cache-zca-whitening-pg-bio",
+      "title": "PostgreSQL Extension Internals in Rust (Part 2): Memory Ordering, MESI Cache Coherency, and a 10.09× Faster Lock-Free Release/Acquire ZCA Whitening Cache in pg_bio",
+      "summary": "The author added a 64‑byte cache‑line‑aligned lock‑free whitening model cache to the pg_bio PostgreSQL extension written in Rust. It delivers a 10.09× speedup for full‑ZCA f16 whitening, cutting per‑row time from 88.35 µs to 8.75 µs.",
+      "ideas": [
+        "A 16‑slot lock‑free cache using atomic acquire/release cuts per‑row whitening time by over 10× on ARM64.",
+        "Aligning structs to 64‑byte cache lines eliminates false sharing and reduces atomic updates from 1.8 µs to 0.8 ns per operation.",
+        "Microbenchmarks show shared‑lock readers are 2,289× slower than pure acquire loads due to MESI invalidation storms."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You’ll get the exact lock‑free cache implementation and benchmark methodology that shrink whitening from 88 µs to 8.75 µs per row on ARM64, plus detailed MESI analysis.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:56:23.776385"
+    },
+    {
+      "id": 8317,
+      "source_id": 34,
+      "original_url": "https://ideia.me/benein-boolean-attractor-kaist-colorectal-cancer-reversion-pg-bio",
+      "title": "From Cytotoxic Destruction to Attractor Control: How pg_bio Brings KAIST’s BENEIN Boolean Network Cancer Reversion (MYB + HDAC2 + FOXA2) into PostgreSQL 18 at 184.8M Trajectories/Sec",
+      "summary": "The author implemented pg_bio, a PostgreSQL 18 extension that simulates a 10‑gene, 35‑edge Boolean cancer network using a bit‑sliced 64‑way engine. It processes 41 knockdown combos across 64 stochastic cells in 0.0142 ms, reaching 184,788,732 trajectories per second per core.",
+      "ideas": [
+        "Bit‑sliced 64‑way u64 registers update 64 cells in parallel via single‑cycle bitwise ops.",
+        "192‑byte inline PGBN container stores the Boolean network, avoiding TOAST overhead.",
+        "Exhaustive 3‑gene knockdown scan completes in 14 µs, yielding 100 % attractor reversion."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Read the full article to see the exact bit‑sliced u64 engine, the 192‑byte PGBN format, and the SQL queries that achieve 184 M trajectories per second.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:55:13.952128"
+    },
+    {
+      "id": 8316,
+      "source_id": 34,
+      "original_url": "https://faster-than-light-memes.xyz/link-hints-for-xterm_de.html",
+      "title": "Link-Hints für xterm",
+      "summary": "xterm-link-hint is a Bash/Perl utility that extracts URLs and existing file paths from xterm’s visible screen, then opens them in qutebrowser or Emacsclient. Direct qutebrowser IPC cuts URL opening from roughly 230 ms to 45 ms, while indexing remains limited to the visible screen.",
+      "ideas": [
+        "Capture visible xterm text through printerCommand and print(noAttrs,noNewLine,FormFeed).",
+        "Resolve relative agent paths against the foreground terminal process's /proc working directory.",
+        "Use qutebrowser Unix-socket IPC to avoid costly browser startup on every URL.",
+        "Filter path candidates by filesystem existence to exclude version-like false positives.",
+        "Instrument a hidden xterm printer to verify emitted protocol details empirically."
+      ],
+      "labels": [
+        "Tech",
+        "AI",
+        "Productivity"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a complete Bash/Perl implementation that uses xterm’s printer interface, resolves terminal-relative paths via /proc, and integrates qutebrowser through Unix-socket IPC. Xresources, latency measurements, and concrete limitations make it readily testable on Linux.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:51:25.817515"
+    },
+    {
+      "id": 8315,
+      "source_id": 34,
+      "original_url": "https://explainanalyze.com/p/mysql-replication-part-2-what-actually-puts-a-replica-behind/",
+      "title": "MySQL Replication, Part 2: What Actually Puts a Replica Behind",
+      "summary": "A controlled MySQL 8.4.13 replication study measures why replicas fall behind under different write, schema, and indexing workloads. A 0.27-second source UPDATE took the replica 82 seconds without a primary key, while a million-row transaction delayed a later small commit by 4.9 seconds.",
+      "ideas": [
+        "Seconds_Behind_Source measures transaction age, not remaining replica backlog.",
+        "Concurrent one-row commits outperformed larger transactions for replica throughput.",
+        "Missing primary keys amplified a 0.27-second update into 82 seconds.",
+        "Online ALTER held later replica commits behind its table rebuild.",
+        "Unused secondary indexes caused replicated writes and massive buffer-pool reads.",
+        "GTID-set and worker metrics expose backlog that Seconds_Behind_Source hides."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "Reproducible MySQL 8.4.13 experiments explain how transaction shape, missing primary keys, online DDL, and unused indexes create applier lag, with actionable lag metrics and mitigation checks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:50:40.858465",
+      "image_url": "https://explainanalyze.com/p/mysql-replication-part-2-what-actually-puts-a-replica-behind/cover_hu_9847768a3096367b.jpg",
+      "image_width": 1200,
+      "image_height": 670,
+      "image_alt": ""
+    },
+    {
+      "id": 8314,
+      "source_id": 34,
+      "original_url": "https://copyninja.in/blog/mkosi-bios-cloud.html",
+      "title": "Adding BIOS and Other Architecture support for debian-cloud-mkosi",
+      "summary": "debian-cloud-mkosi adds BIOS and ppc64el/s390x support, using mkosi instead of the Debian Cloud rootfs builder. It shows grub-mkimage core.elf written into an 8 MiB PReP partition, and zipl needing a separate ext4 /boot because Btrfs CoW breaks its physical block map.",
+      "ideas": [
+        "ppc64el boots from a PReP GPT partition holding raw grub-mkimage core.elf via CopyBlocks=",
+        "s390x needs a separate ext4 /boot partition because zipl cannot map CoW-compressed Btrfs blocks",
+        "zipl generates /boot/bootmap and a sector-0 IPL record from raw disk sector ranges",
+        "systemd-repart cannot emit out-of-order slot numbers like p14/p15 before p1",
+        "mkosi's /efi default breaks grub-efi packages expecting /boot/efi; UKIs sidestep it",
+        "kernel-img.conf link_in_boot keeps kernel/initrd symlinks refreshable across apt upgrades"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You'll get the exact mkosi postinst hooks and repart rules that build ppc64el PReP/core.elf and s390x zipl bootmaps, plus the Btrfs CoW reason zipl cannot map /boot blocks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:45:49.049200"
+    },
+    {
+      "id": 8313,
+      "source_id": 34,
+      "original_url": "https://beus.cc/blog/intracom-payphone-server/",
+      "title": "Writing a payphone server without a payphone",
+      "summary": "An Intracom INT 200 payphone firmware was reversed into a Python 68HC11 emulator plus int_manager, a Go server emulated phones call for settings, dial plans, and records. The DES auth sends no challenge, so responses replay; firmware accepts at most 16 parameters per write packet.",
+      "ideas": [
+        "Firmware unscrambled by swapping D4/D5 bits, exposing Motorola 68HC11 code",
+        "Server protocol frames: 0x32 marker, type, length, payload, CRC-16/ARC",
+        "DES authentication replays: no challenge, identical ciphertext every call",
+        "Group 1 phones bypass authentication on their first call",
+        "Firmware accepts max 16 parameters per write packet, rejects 17",
+        "Invalid rate plan gets positive ack; server must test via classifier",
+        "Emulator bugs: missing timer prescaler divide-by-16, 64-byte EEPROM pages",
+        "Call records are 26 bytes, uploaded in batches of 8 with sequence ack",
+        "Failed flash commit leaves state 5 and keeps the downloaded half",
+        "int_manager is one Go binary, plain-text config, per-phone folders, no web UI"
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the reverse-engineering chain: bit-swapped 68HC11 firmware, the 0x32/CRC-16 frame protocol, and a Go server with per-phone config files. It also documents a replayable DES handshake and a rate-table flaw that accepts invalid plans.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-11-30T04:37:34.628203",
+      "image_url": "https://beus.cc/img/blog/intracom/open.jpg",
+      "image_width": 2000,
+      "image_height": 1333,
+      "image_alt": "An orange Intrarom INT 200 cardphone with its front opened on a wooden table, showing the circuit boards inside and the installation instructions label on the back plate."
+    },
     {
       "id": 8312,
       "source_id": 7,
