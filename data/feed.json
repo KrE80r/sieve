@@ -1,7 +1,147 @@
 {
-  "updated_at": "2026-11-30T17:00:00.238024+00:00",
-  "total_items": 906,
+  "updated_at": "2026-11-30T19:00:00.304490+00:00",
+  "total_items": 911,
   "items": [
+    {
+      "id": 8332,
+      "source_id": 34,
+      "original_url": "https://cgranier.com/blog/2026/government-bid-intelligence-pipeline/",
+      "title": "597 Federal Bids, Zero Dashboards: Building a Real-World AI Procurement Pipeline",
+      "summary": "A deterministic-first Python pipeline screened 597 federal solicitations, using LLMs only for ambiguous product-fit judgments and delivering PDF/Word briefs. The key evidence: 116 of 335 checked solicitations matched $9.04M in published awards, while a headless run wrongly prioritized 50 of 83 bids.",
+      "ideas": [
+        "Enforce structured eligibility rules in code after model scoring.",
+        "Keep short mandatory policy outside RAG so every rule fires.",
+        "Validate XFA PDFs by rasterization, not AcroForm field inspection.",
+        "Measure text fit with real font metrics instead of averages.",
+        "Demote uncertain disqualifiers to monitor rather than silently excluding.",
+        "Aggregate federal award matches by distinct solicitation number."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a production-grounded design with exact failure traces: deterministic eligibility guards, model-routing changes, SAM.gov checks, font-metric fixes, and PNG rendering validation for XFA PDFs that otherwise pass field inspection.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T05:24:36.870781",
+      "image_url": "https://cgranier.com/_astro/procurement-pipeline-hero.B3pzxqaB_ZpT09d.jpeg",
+      "image_width": 1200,
+      "image_height": 670,
+      "image_alt": ""
+    },
+    {
+      "id": 8331,
+      "source_id": 34,
+      "original_url": "https://benfattori.com/upcast-and-avx2/",
+      "title": "UPCAST and AVX2",
+      "summary": "tinygrad's CPU backend gained AVX2 codegen by identifying upcastable axes in both BEAM and heuristic paths, then rewriting contiguous scalar loads and stores into vector operations. Square GEMMs from 128×128 to 768×768 achieved a 1.78× geomean speedup over master, but remained slower than NumPy/OpenBLAS.",
+      "ideas": [
+        "UPCAST begins as an AST split before coalescing rewrites contiguous memory into vectors",
+        "BEAM and heuristic paths require separate AVX2 upcast-axis detection",
+        "AVX2 codegen reaches 256-bit vectors, doubling tinygrad's prior 128-bit CPU limit",
+        "GEMM benchmarks from 128×128 through 768×768 yielded a 1.78× geomean speedup",
+        "OpenBLAS remained faster despite the new AVX2 UPCAST path"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It traces UPCAST from tinygrad's SPLIT optimization through scalar expansion, memory coalescing, vectorized UIR, and AVX2 codegen, with commands, disassembly checks, and a GEMM benchmark yielding a 1.78× geomean speedup.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T05:08:18.927800"
+    },
+    {
+      "id": 8330,
+      "source_id": 34,
+      "original_url": "https://baldur.dk/blog/artex-go-hack-yourself/",
+      "title": "ARTEX, go hack yourself: How we got RCE in ARTEX",
+      "summary": "ARTEX’s autonomous pentesting agent was induced to fetch and execute a staged payload embedded in attacker-controlled HTML, yielding a root reverse shell. The compromised container exposed `/app/keys/jwt.key`, enabling login-token forgery despite the agent’s initial refusal of an obvious `curl | bash` trap.",
+      "ideas": [
+        "Attacker-controlled HTML enables staged indirect prompt injection against autonomous agents.",
+        "Delayed benign responses bypass an agent’s refusal of obvious shell-execution traps.",
+        "ARTEX exposed an unsandboxed root container containing JWT signing material.",
+        "Fake DNS records can force autonomous scanners into scope drift.",
+        "Compromised agent containers can enable token forgery and data exfiltration."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The exploit chain stages indirect prompt injection into curl/shell execution, then reaches an unsandboxed root container containing signing keys. Flask payload code, DNS scope drift, and token forgery make it useful for agent-security testing.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T05:05:34.309719",
+      "image_url": "https://baldur.dk/theme/images/blogimage/artexog.png",
+      "image_width": 1200,
+      "image_height": 627,
+      "image_alt": ""
+    },
+    {
+      "id": 8329,
+      "source_id": 34,
+      "original_url": "https://avelino.run/dont-make-the-llm-the-classifier/",
+      "title": "Don't make the LLM the classifier",
+      "summary": "Amazon replaced Sonnet 4.6 ticket labeling with a small decision model for 20 fixed categories. Latency fell from 4,215 ms to 897 ms and list-price cost from $0.0222 to $0.0005 per ticket, but option ordering shifted probabilities by up to 0.19.",
+      "ideas": [
+        "Replace fixed-label LLM calls with compact decision models and calibrated confidence thresholds.",
+        "Shadow production traffic against both classifiers and manually adjudicate every disagreement.",
+        "Sort option keys and test rotation because ordering can materially alter decisions.",
+        "Keep heavyweight LLMs for catalog drafting, ambiguous cases, and periodic review.",
+        "Apply deterministic rules first, then models, then human fallback for MCP permissions."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Amazon's ticket-classification migration provides a concrete blueprint: compact decision models, confidence thresholds, shadow comparison, and fallback rules outperform an LLM in latency and cost. Option-ordering measurements and deployment caveats make it actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T05:05:12.151740",
+      "image_url": "https://avelino.run/og/blog/2026-11-dont-make-the-llm-the-classifier.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8328,
+      "source_id": 29,
+      "original_url": "https://github.com/brmmm3/zar-rs",
+      "title": "Show HN: ZAR – A new archive format with history, deduplication, encryption",
+      "summary": "ZAR is a Rust‑based archive format offering history, deduplication, and authenticated encryption. Benchmarks on a 525 MiB source tree show creation in under 1.1 seconds versus 27 seconds for 7z.",
+      "ideas": [
+        "ZAR uses parallel Zstandard compression for rapid archive creation and extraction.",
+        "Supports commit-based history allowing versioned file snapshots within the archive.",
+        "Provides built-in deduplication of identical data blocks during creation.",
+        "Offers AES-256-GCM and ChaCha20-Poly1305 authenticated encryption with Argon2id KDF.",
+        "Enables read‑only FUSE mounting of archives on Linux via zarmount.",
+        "Includes zcopy for encrypted network transfers with incremental updates.",
+        "Benchmarks show 0.98‑1.03 s for 525 MiB source, versus 26 s for 7z.",
+        "Allows custom metadata storage per archive commit.",
+        "Provides language bindings for Python, C, Go, Java, C#, Lua, and WASI.",
+        "Supports random access to individual files without extracting whole archive."
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading the full piece reveals exact performance metrics, practical commands for versioned archives, and how encryption and deduplication are integrated.",
+      "source_type": "rss",
+      "source_name": "Hacker News Show",
+      "published_at": "2026-12-01T04:52:28.210747",
+      "image_url": "https://opengraph.githubassets.com/9c794173b53198f2d8ab3a9f43e2565fec9f33b71787518566254d89b7b3ed1e/brmmm3/zar-rs",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "High-performance archive(r) written in Rust with lanuage bindings for C, C++, C#, Go, Java, Python, Lua and node.js - brmmm3/zar-rs"
+    },
     {
       "id": 8327,
       "source_id": 4,
@@ -18179,11 +18319,7 @@
       "rating_reason": "The article provides concrete technical substance: a detailed account of building AI agents for World of Warcraft via Lua scripts, network protocol parsing, and a benchmark centered on XP-per-hour metrics. It offers original evidence from dozens of experiments, firsthand engineering insights (notably the iterative judge program and bugs uncovered during long runs), and a non-obvious approach to measuring agent behavior without prescriptive prompts. However, its value is somewhat niche—relevant primarily for readers interested in AI agent benchmarking or game automation—and the technical depth, while solid, stops short of deep architectural or algorithmic exposition.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-11-05T23:31:18.688448",
-      "image_url": "https://bearblog.dev/static/og-image.png",
-      "image_width": 1200,
-      "image_height": 1200,
-      "image_alt": ""
+      "published_at": "2026-11-05T23:31:18.688448"
     },
     {
       "id": 7661,
@@ -19873,11 +20009,7 @@
       "rating_reason": "The article delivers substantive, technically grounded coverage of the agentic web, including benchmark results (73% OSWorld 2.0 success), real sandbox-escape incidents, measurable economic impacts (40% ad revenue drop), and concrete design trade-offs between browser-use and tool-based agent interfaces. It provides useful mechanisms, evidence, and hard-won practitioner insights. The score is tempered by its format as a magazine feature with predictive narrative framing and broad audience writing, rather than original research or engineering documentation.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-11-05T05:13:07.539558",
-      "image_url": "https://bearblog.dev/static/og-image.png",
-      "image_width": 1200,
-      "image_height": 1200,
-      "image_alt": ""
+      "published_at": "2026-11-05T05:13:07.539558"
     },
     {
       "id": 7598,
