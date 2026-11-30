@@ -1,7 +1,154 @@
 {
-  "updated_at": "2026-11-30T20:00:00.233922+00:00",
-  "total_items": 914,
+  "updated_at": "2026-11-30T21:00:00.225862+00:00",
+  "total_items": 920,
   "items": [
+    {
+      "id": 8341,
+      "source_id": 34,
+      "original_url": "https://web.navan.dev/posts/2026-11-29-whats-in-a-ring.md",
+      "title": "What’s in a ring?",
+      "summary": "The author built a single-line cellular PBX on a SIM7600 modem with Asterisk 23 and FreePBX, routing calls to an OpenAI Realtime voice bridge. Details include the 16-byte AudioSocket UUID frame (type 0x01) and a 1.5-second DTMF deduplication window.",
+      "ideas": [
+        "Tailing messages.log recovers DTMF digits chan_quectel drops",
+        "Class-0 flash SMS with DCS 0x10 was still delivered normally",
+        "Modem PCM audio path needs AT+CPCMREG=0 on hangup",
+        "One SIM7600 modem handles only one concurrent call"
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading it yields the exact Asterisk dialplan, chan_quectel config, AudioSocket UUID frame format, and a working workaround that tails messages.log for +RXDTMF lines because the driver drops DTMF digits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T07:11:50.225547"
+    },
+    {
+      "id": 8340,
+      "source_id": 34,
+      "original_url": "https://utilitybend.com/blog/a-first-look-at-native-swipe-menus-with-overscroll-area-in-html/",
+      "title": "A first look at native swipe menus with overscroll area in HTML",
+      "summary": "Five Chrome Canary demos show HTML/CSS swipe drawers, quick settings, and bottom sheets built on an experimental overscroll-area proposal. The hardest details involve invoker commands, mandatory pair snapping, automatic inertness, scroll-driven animation, and gaps such as `::backdrop` naming and missing Escape dismissal.",
+      "ideas": [
+        "Valid overscroll areas require show-overscroll or toggle-overscroll invoker commands.",
+        "The browser wraps each area in an anonymous scroller with mandatory pair snapping.",
+        "Closed areas are automatically inert; opening one inerts background content.",
+        "Canary uses `::backdrop`, while the draft specifies `::overscroll-backdrop`.",
+        "Put `scroll-behavior: smooth` on the area, not `html` or `body`."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a reproducible tour of Chrome Canary’s experimental HTML/CSS overscroll APIs, including invoker wiring, scroll-snap mechanics, focus handling, animations, and discrepancies between draft and implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T07:09:08.472892",
+      "image_url": "https://utilitybend.com/_astro/visual.D0Xes_V2_8GEHt.webp",
+      "image_width": 1280,
+      "image_height": 628,
+      "image_alt": ""
+    },
+    {
+      "id": 8339,
+      "source_id": 34,
+      "original_url": "https://uart.cz/3224/how-the-fart-radio-network-works/",
+      "title": "How the FART radio network works",
+      "summary": "FART is a 70 cm amateur packet-radio protocol carrying IP via LinHT handhelds and defines 13 PHY profiles from GMSK to 256-QAM. A 1500-byte frame measured 400 kbit/s goodput on P13, while P7 needs only 2.9 dB Es/N0 for 1% frame loss.",
+      "ideas": [
+        "P13 gives 523.5 kbit/s net rate but 24.3 dB Es/N0.",
+        "Aggregation caps at 16 frames or about 250 ms.",
+        "Receiver turnaround adds about 3.5 ms.",
+        "Ordered access uses node-address slots after a gap.",
+        "Hidden stations retry with random backoff after failures.",
+        "HARQ combines confidence-weighted bit estimates from retransmits."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "It details FART's modulation profiles, burst anatomy, ordered channel access, HARQ, and aggregation with measured goodput and link-quality thresholds.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T07:05:52.437381"
+    },
+    {
+      "id": 8338,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/11/fix-cs0266-out-variance-fails-in-a-generic-method-with-where-t-u-in-csharp/",
+      "title": "Fix: CS0266 when an out-variant interface will not convert inside a generic method with where T : U",
+      "summary": "A C# 14/.NET 11 investigation diagnoses CS0266 when converting a covariant generic interface inside an unconstrained generic method. It shows that `where T : U` permits value types, so variance needs a proven reference conversion; otherwise an adapter must box each result.",
+      "ideas": [
+        "`where T : class, U` proves the reference conversion required by covariant interfaces.",
+        "Value-type covariance needs a wrapper, one closure allocation, and boxing per `Get` call.",
+        "The suggested explicit cast can become `InvalidCastException` for int-to-object instantiations.",
+        "Constraining U to class can still admit int, so constrain T instead.",
+        "Variance conversions rely on identity or reference conversions, not boxing conversions."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a compiler-tested explanation of C# variance conversions, including minimal repros, a constraint matrix, the runtime failure behind the suggested cast, and a value-type adapter with its allocation costs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T06:52:36.292320",
+      "image_url": "https://startdebugging.net/og/2026/11/fix-cs0266-out-variance-fails-in-a-generic-method-with-where-t-u-in-csharp.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: CS0266 when an out-variant interface will not convert inside a generic method with where T : U - Start Debugging"
+    },
+    {
+      "id": 8337,
+      "source_id": 34,
+      "original_url": "https://richardli.xyz/post/loop-fixed-point/",
+      "title": "Move one edge, and the loop can become a solver",
+      "summary": "A research note analyzes how relocating transformer feedback edges changes recurrence equations, decoding, and training. It reports MoLT-KV validation CE 3.291 at one traversal per token versus 3.299 for a residual two-loop model at two traversals.",
+      "ideas": [
+        "Moving feedback edge makes recurrence explicit and decodable in one pass",
+        "Gradient terms correspond to hop counts; training truncates after three",
+        "Block coarsening restores exact verification at cost of serial depth",
+        "One thought token recovers about 89% of doubling-depth gain"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Beyond the summary, the full piece derives implicit and explicit recurrence equations, hop-by-hop gradient terms, exact one-pass decoding, and verification limits with toy-model ablations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T06:45:59.569622",
+      "image_url": "https://richardli.xyz/post/loop-fixed-point/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Move one edge, and the loop can become a solver | Yingru Li"
+    },
+    {
+      "id": 8336,
+      "source_id": 34,
+      "original_url": "https://orlp.net/blog/utf8-dfa/",
+      "title": "A Better UTF-8 Automaton",
+      "summary": "Implements a UTF-8 validator as a 1 KiB shift-DFA table using SAT-packed 32-bit constants, with a SYNC state enabling parallel validation. It processes two byte streams per 32-byte chunk and recovers the consumed byte count after an error.",
+      "ideas": [
+        "Shift-DFA transition is table[byte] >> (state & 31).",
+        "A SYNC state absorbs continuation bytes for chunked parallel scans.",
+        "SAT solver packs named states into 32 possible uint32 offsets.",
+        "Partial-byte count is read from state for instant error recovery.",
+        "Two 18-byte streams scan each 32-byte input chunk.",
+        "1 KiB lookup table replaces an earlier 2 KiB uint64 table."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The complete routine exposes state-transition bit-packing, SAT-derived constants, two-stream chunk validation, and partial-byte error recovery.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T06:39:12.329429"
+    },
     {
       "id": 8335,
       "source_id": 34,
