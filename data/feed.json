@@ -1,7 +1,84 @@
 {
-  "updated_at": "2026-11-30T19:00:00.304490+00:00",
-  "total_items": 911,
+  "updated_at": "2026-11-30T20:00:00.233922+00:00",
+  "total_items": 914,
   "items": [
+    {
+      "id": 8335,
+      "source_id": 34,
+      "original_url": "https://labs.steren.fr/2026/ladybird-svg-screenshot/",
+      "title": "Saving web page screenshots as SVG using custom Ladybird",
+      "summary": "Steren forked Ladybird to add PNG/SVG screenshot modes across region, viewport, and full-page captures, including headless .svg output. Its DisplayListPlayerSVG backend preserves vector text and graphics via HarfBuzz paths and <use> deduplication while enforcing a 64 MiB output cap and trusted-only OOPIF serialization.",
+      "ideas": [
+        "Ladybird's compositor serializes display lists directly into editable SVG without raster tiles.",
+        "HarfBuzz glyph outlines become deduplicated SVG definitions and use references.",
+        "Trusted compositor IPC prevents untrusted WebContent from forging OOPIF SVG output.",
+        "The serializer caps output at 64 MiB and filter recursion at 64.",
+        "Headless captures infer SVG output from a .svg screenshot path."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the concrete DisplayListPlayerSVG pipeline: HarfBuzz glyph outlining, reusable defs, gradient conversion, OOPIF trust boundaries, 64 MiB limits, tests, and commands for reproducing all capture modes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T06:18:45.104572",
+      "image_url": "https://labs.steren.fr/2026/ladybird-svg-screenshot/title.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8334,
+      "source_id": 34,
+      "original_url": "https://kraghavan.ca/llm-infrastructure/kubernetes/2026/11/30/nvke-preview-quickstart.html",
+      "title": "NVKE Preview, Hands-On: Three Quickstart Runs, Fifteen Predictions, No GPUs",
+      "summary": "The author ran NVKE’s local quickstart three times on a CPU‑only VM, uncovered a host‑firewall block and confirmed day‑2 API responses; a PodDisruptionBudget eviction timeout measured 99 seconds, matching the documented 100‑second rule.",
+      "ideas": [
+        "Allow 172.18.0.0/16 to port 18080 in host ufw to unblock mock‑NICo.",
+        "Provisioning step (create → Provisioned) consistently takes ~221 s regardless of cache warm‑up.",
+        "Invalid specs return 400 errors that name the conflicting field and value.",
+        "Concurrent patch attempts return 409 with operation lock timestamp.",
+        "PodDisruptionBudget eviction respects a 100‑second limit, measured at 99 seconds."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives reproducible, low‑level findings—firewall fix, exact API error messages, and a 99 s PDB eviction measurement—plus full scripts, letting you verify NVKE’s quickstart and day‑2 behaviors without GPUs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T06:16:32.542703"
+    },
+    {
+      "id": 8333,
+      "source_id": 34,
+      "original_url": "https://gamesbymason.com/blog/2026/porting-nyc-to-macos/",
+      "title": "🍏 I ported my Vulkan game engine to macOS in one day",
+      "summary": "Now You’re Cooking!’s Zig/SDL Vulkan engine was ported to macOS with aarch64/x86_64 universal binaries and one-command Steamworks deployment. MoltenVK decoded 0xFF as 0.99999970197 rather than 1, requiring an integer-domain shader workaround.",
+      "ideas": [
+        "MoltenVK decoded 0xFF as 0.99999970197 rather than exactly 1.",
+        "VK_KHR_portability_enumeration exposes otherwise-hidden MoltenVK devices.",
+        "macOS bundles need rewritten Vulkan ICD manifests and loader paths.",
+        "An 81-line Zig tool merged x86_64 and aarch64 Mach-O binaries.",
+        "zig build deploy automated Steamworks uploads and credential caching.",
+        "SDL cross-compilation required obtaining the macOS SDK separately."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "Reading it yields reproducible Zig/SDL build steps, Vulkan ICD and extension configuration, an 81-line universal-binary merger, and a firsthand MoltenVK precision bug with a workaround.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-01T05:47:13.669189",
+      "image_url": "https://gamesbymason.com/blog/2026/porting-nyc-to-macos/thumb.png",
+      "image_width": 1920,
+      "image_height": 1240,
+      "image_alt": ""
+    },
     {
       "id": 8332,
       "source_id": 34,
