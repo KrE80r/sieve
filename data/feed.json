@@ -1,7 +1,41 @@
 {
-  "updated_at": "2026-12-01T18:00:00.567651+00:00",
-  "total_items": 888,
+  "updated_at": "2026-12-01T19:00:00.245494+00:00",
+  "total_items": 889,
   "items": [
+    {
+      "id": 8355,
+      "source_id": 4,
+      "original_url": "https://blog.securelayer7.net/cve-2026-110264-gitlab-rce/",
+      "title": "CVE-2026-110264: RCE in GitLab via Onigmo Regex Integer",
+      "summary": "SecureLayer7 reconstructs CVE-2026-110264, a pre-auth GitLab RCE triggered by rendering Org-mode TODO keywords as unescaped Onigmo regexes, with Docker labs and scripts reproducing the chain. Repeat IDs truncate to -32768 at 32,769 repeats in 16-bit MemNumType, indexing repeat_stk[] out of bounds.",
+      "ideas": [
+        "org-ruby interpolates TODO keywords into Regexp.new unescaped, turning Org-mode files into attacker-controlled regex source",
+        "Onigmo stores repeat IDs as 16-bit MemNumType; 32,769 repeats truncate the counter to -32768",
+        "Negative repeat ID indexes repeat_stk[], causing out-of-bounds write and code execution as git user",
+        "Non-capturing groups bypass ONIG_MAX_CAPTURE_GROUP_NUM's separate 32,767 capture-group limit when building patterns",
+        "Fix in add_mem_num() returns ONIGERR_TOO_MANY_REPEAT (-224) after each counter increment",
+        "Unauthenticated blob-view GET requests trigger server-side rendering; no authentication headers required",
+        "Timing oracle: overflow renders stall 10-19 seconds versus 0.1-0.2 seconds for benign files",
+        "Puma SIGSEGV with [BUG] Onigmo frames in puma_stderr.log confirms the out-of-bounds write",
+        "Two-tier lab compares vulnerable GitLab 19.3.5 against patched 19.3.6 side by side",
+        "Sibling CVE-2026-97229 overflow reachable via CI lint was added to CISA KEV",
+        "#+TODO, #+SEQ_TODO, and #+TYP_TODO directives all reach the same headline.rb sink",
+        "Vulnerable Ruby compiles overflowing regexes silently without crashing, making corruption exploitable and detection hard"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading past the summary gives the full Org-mode-to-Onigmo exploit chain, two Docker labs, exploit and detection scripts, timing oracles, and the exact add_mem_num bounds-check fix.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-02T04:38:54.779852",
+      "image_url": "https://blog.securelayer7.net/wp-content/uploads/2026/12/CVE-2026-110264-RCE-in-GitLab-via-Onigmo-Regex-Integer-1200x630.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 8354,
       "source_id": 34,
