@@ -1,7 +1,284 @@
 {
-  "updated_at": "2026-12-02T11:00:00.276090+00:00",
-  "total_items": 869,
+  "updated_at": "2026-12-02T13:00:00.311286+00:00",
+  "total_items": 879,
   "items": [
+    {
+      "id": 8369,
+      "source_id": 34,
+      "original_url": "https://idov31.github.io/posts/ppldetention-ppl-process-detection",
+      "title": "PPLDetention: Giving Detention to PPL Processes from a Normal Context",
+      "summary": "The article documents a Windows 25H2 PPL bypass that lets a non-PPL process suspend protected processes and degrade their performance through limited-information rights. An early RtlProtectedAccess2 gate bypasses later ring, relationship, and debug-policy checks; MSRC says PPL is not a serviceable boundary.",
+      "ideas": [
+        "Same-context non-PPL processes can suspend PPL targets through otherwise-permitted access rights.",
+        "RtlProtectedAccess2 check ordering bypasses later process-protection validations.",
+        "PROCESS_SET_LIMITED_INFORMATION enables thread-level performance degradation, not full starvation.",
+        "MSRC declined servicing because PPL is not considered a security boundary."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "You get the kernel-level exploit chain: PspProcessOpen’s check ordering lets a same-context non-PPL process bypass later safeguards, using access rights to suspend targets and degrade performance.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T23:27:09.106284"
+    },
+    {
+      "id": 8368,
+      "source_id": 34,
+      "original_url": "https://gshell.dev/blog/claude-code-local-llm/",
+      "title": "Claude Code on local models: what it takes",
+      "summary": "A homelab author wired Claude Code and OpenCode to eight local-model profiles behind LiteLLM on two 16 GB GPUs and benchmarked six agent tasks. Full Claude Code failed all 24 llama.cpp runs on Qwen chat templates, while vLLM tensor-parallel hit 73 tok/s with four concurrent requests.",
+      "ideas": [
+        "Naming the model auto[1m] stops Claude Code compacting a 262K session at 172K, reclaiming ~60K tokens.",
+        "CLAUDE_CODE_ATTRIBUTION_HEADER=0 removes the per-request hash that defeats backend prefix caching.",
+        "llama.cpp Qwen templates reject Claude Code's multiple system messages; vLLM, Basalt, Strata accept them.",
+        "acceptEdits also permits rm, mv and cp, so explicit ask rules must override it.",
+        "Full Claude Code carries ~17K tokens of system prompt versus 2.8K for --bare mode.",
+        "Only vLLM tensor-parallel gains from concurrent agents: 33s for three tasks versus 47s sequential.",
+        "strace confirms the client connects only to the local LiteLLM gateway, no external traffic.",
+        "MoE Flash-Next in host RAM decodes fastest at 116 tok/s prose, 200 tok/s JSON, but uses 46 GiB RAM."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the exact settings that make Claude Code work against local models (auto[1m], CLAUDE_CODE_ATTRIBUTION_HEADER=0, --effort medium) plus per-profile token/s, prompt-read times, and compaction points across eight vLLM/llama.cpp/Basalt stacks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T23:25:05.757669",
+      "image_url": "https://gshell.dev/blog/claude-code-local-llm/og.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Cover image for “Claude Code on local models: what it takes”"
+    },
+    {
+      "id": 8367,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-02.html",
+      "title": "Optimizing .NET: Day 2",
+      "summary": "Ian Qvist vectorizes .NET's Enumerable.Intersect() for small integer arrays in an experimental patch to dotnet/runtime, replacing hash-set construction with a single hardware-accelerated vector compare. FirstMatch latency falls from 70.00 to 23.21 ns/op and allocations from 392 to 128 B.",
+      "ideas": [
+        "Lane-mask SIMD yields order-preserving, de-duplicating Intersect without hash sets",
+        "Fast path requires default comparer plus keys fitting one accelerated vector",
+        "JIT folds MatchLanes width tests; 64-bit masks reserved for Vector512",
+        "ByteKeys32/33 pair marks the exact lane-capacity cutoff in the dispatch"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading the full piece gives the dispatch conditions, the lane-mask clearing trick, and the ByteKeys32/33 boundary showing exactly where the vector fast path ends, plus a downloadable patch and reproducible benchmarks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T23:22:33.043358",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-02.png?v=e93fc06298a8f1ab",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8366,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/ninety-percent-precision-one-bad-reference-in-thirteen/",
+      "title": "Ninety Percent Precision, Measured Where One Reference in Thirteen Was Bad",
+      "summary": "Google DeepMind’s Antigravity citation checker was audited from its 969-reference benchmark, with 74 problematic references. The reconstruction finds roughly 58 flags, 52 correct, and shows that at 1% prevalence only about 53% of flags are valid.",
+      "ideas": [
+        "Reported precision implies roughly 0.63% false alarms among valid references.",
+        "At 1% prevalence, the checker’s precision falls to about 53%.",
+        "The reported uncertainty band is far narrower than reference-level Wilson intervals.",
+        "Existence and claim-entailment checks operate at very different error prevalences."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "It reconstructs the benchmark’s confusion matrix, derives a 0.63% false-alarm rate, and shows how 90.2% precision collapses as bad-reference prevalence falls. It also questions whether the reported ±0.7% is sampling uncertainty or only run-to-run variation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T23:21:06.739498"
+    },
+    {
+      "id": 8365,
+      "source_id": 34,
+      "original_url": "https://dotmavriq.life/blog/a-time-timer-on-my-kindle",
+      "title": "A Time Timer on my Kindle, in Lua",
+      "summary": "dotMavriQ built dialtimer, a LuaJIT/KOReader plugin that turns a jailbroken Kindle into a visual Pomodoro timer. The key device-specific findings were that omitting KOReader's KeepAlive flag can crash at the 15-minute suspend boundary, and stopped Amazon services leave the clock one hour ahead.",
+      "ideas": [
+        "KOReader plugins can emulate Paperwhite dimensions for desktop Lua development.",
+        "A2 partial refreshes reduce e-ink ghosting but require periodic full refreshes.",
+        "Kindle suspend can crash KOReader unless powerd suppression matches KeepAlive's flag.",
+        "Setting TZ through FFI before startup corrects Kindle timezone drift.",
+        "Counting from an absolute end time prevents refresh drift after delayed wakeups."
+      ],
+      "labels": [
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 85,
+      "rating_reason": "The full walkthrough provides runnable Lua, headless refresh tests, device deployment steps, and a precise diagnosis of KOReader's Kindle suspend crash and timezone failure.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T23:13:18.502315",
+      "image_url": "https://dotmavriq.life/og/a-time-timer-on-my-kindle.png?v=eb4c06877a",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8364,
+      "source_id": 34,
+      "original_url": "https://cfc87.github.io/blog/end-to-end-nvfp4-inkling-2-mini/",
+      "title": "Serving Inkling 2 Mini Below Its Training Precision",
+      "summary": "Fanchao Chen converts Inkling 2 Mini’s last four expert layers from MXFP8 to NVFP4, using quantization-aware distillation over 0.048B tokens to recover benchmark quality. On RTX 5090, saving 1.8 GiB expands KV cache 44–70%, lifts concurrent throughput 39%, and enables 285 tok/s long-context sessions.",
+      "ideas": [
+        "Direct NVFP4 PTQ drops LiveCodeBench Pro by 2.1 points.",
+        "QAD uses 0.048B tokens and token-level teacher-student KL divergence.",
+        "NVFP4 saves 1.8 GiB, expanding KV cache 44% to 70%.",
+        "Four concurrent agent sessions halve mean TTFT from 3.85 to 1.87 seconds.",
+        "DSpark reaches 285 tok/s on sessions exceeding 44K tokens."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the exact NVFP4/QAD setup, benchmark sampling protocol, and SGLang RTX 5090 configurations, plus measured KV-cache, queueing, TTFT, and long-context agent effects—not merely an announcement.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T23:08:52.982891"
+    },
+    {
+      "id": 8363,
+      "source_id": 34,
+      "original_url": "https://avelino.run/chrondb-vacuum-deletes-nothing/",
+      "title": "ChronDB's vacuum deletes nothing",
+      "summary": "ChronDB adds a vacuum that repacks its Git object store without pruning historical or unreachable objects. A reported 8.1 GB store shrank to 38 MB in 332 seconds, while automatic runs cap at 50,000 estimated loose objects.",
+      "ideas": [
+        "Git-backed ChronDB stored 99% of 20 GB in loose tree objects.",
+        "JGit setExpire epoch disables pruning during a full repack.",
+        "Vacuum reduced an 8.1 GB store to 38 MB in 332 seconds.",
+        "OS-held locks prevent stale-lock cleanup from deleting live gc.pid files.",
+        "Rust binding treats newer native symbols as optional, preserving core operations.",
+        "Automatic vacuum skips stores above 50,000 estimated loose objects.",
+        "Automatic vacuum samples one of 256 object buckets, matching Git’s threshold estimate."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete implementation path for Git-backed database maintenance: JGit GC settings, loose-tree diagnosis, pack preservation, lock handling, thresholds, and Rust ABI degradation. The 8.1-GB-to-38-MB repack and targeted tests make the trade-offs actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T22:50:36.248136",
+      "image_url": "https://avelino.run/og/blog/2026-12-chrondb-vacuum-deletes-nothing.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8362,
+      "source_id": 34,
+      "original_url": "https://arthurbrugiere.fr/blog/2026/11/forgejo-against-ai-crawlers-with-caddy/",
+      "title": "Keeping my self-hosted Forgejo public against AI crawlers, with only Caddy",
+      "summary": "Arthur Brugière protected a public Forgejo 15 instance by placing Caddy before expensive commit, blame, archive, RSS, and graph routes. He reports Forgejo CPU falling from 118% to 0.3%, with an authentication check costing about 13 ms and final rejections about 0.1 ms.",
+      "ideas": [
+        "Gate expensive Forgejo routes with Caddy and authenticated-session checks.",
+        "Headless browsers defeat stateless cookie challenges and rotating-IP blocking.",
+        "Purge generated Forgejo repository archives to reclaim 2.7 GB.",
+        "Treat backend connection caps as queues, not crawler defenses.",
+        "Restrict commit-pinned views while preserving branch browsing and cloning."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get reproducible Caddy rules for gating Forgejo history, blame, archives, feeds, and graphs, plus the failed cookie test and measured CPU and latency tradeoffs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T22:49:16.942647",
+      "image_url": "https://arthurbrugiere.fr/blog/2026/11/forgejo-against-ai-crawlers-with-caddy.webp",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Keeping my self-hosted Forgejo public against AI crawlers, with only Caddy — Arthur Brugière"
+    },
+    {
+      "id": 8361,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/lingbot-map-2-reconsolidation",
+      "title": "LingBot-Map 2.0 closes its own loops: reconsolidation, LingBot-Navi, and StereoViT's metres",
+      "summary": "LingBot-Map 2.0 revises cached keyframe context through bidirectional reconsolidation; LingBot-Navi plans over that map, while StereoViT estimates metric depth from a second camera. On KITTI, mixed-mode training cut reconsolidated ATE to 14.96 m, but trigger selection remains manual.",
+      "ideas": [
+        "Split 24 transformer layers into immutable and revisable cache halves",
+        "Train upper layers with three mixed attention-mask regimes",
+        "Rewrite cached key-values instead of only correcting printed trajectory poses",
+        "VBR continuation ATE falls from 23.58 m to 14.87 m",
+        "Reconsolidate fixed lower features while replaying pose and depth heads",
+        "Loop-trigger timing remains unsolved and computation scales with keyframes"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the cache-revision mechanism, attention-mask design, mixed-mode training recipe, ablations, and benchmark protocol behind LingBot-Map 2.0, including deployment cost and the unresolved trigger-selection problem.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-02T22:44:49.045731",
+      "image_url": "https://ai.satyajit.si/articles/lingbot-map-2-reconsolidation/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
+    {
+      "id": 8360,
+      "source_id": 4,
+      "original_url": "https://github.com/dinosn/CVE-2026-21606",
+      "title": "GitHub - dinosn/CVE-2026-21606: CVE-2026-21606 / CVE-2026-21607: unauthenticated file read in Jira Software Data Center 10.3.26 / 11.3.12 (fixed 10.3.27 / 11.3.13). Single-file Python PoC, lab-tested....",
+      "summary": "A single-file Python PoC demonstrates unauthenticated file reads in Jira Software Data Center 10.3.26 and 11.3.12. Double decoding plus five traversal hops exposes WEB-INF files; patched releases reject non-exact legacy paths.",
+      "ideas": [
+        "CVE-2026-21606 and CVE-2026-21607 affect Jira Data Center 10.3.26 and 11.3.12.",
+        "Fixed Jira releases 10.3.27 and 11.3.13 reject the vulnerable traversal paths.",
+        "The PoC requires Python 3, uses no third-party packages, and needs no credentials.",
+        "The issue-collector servlet filter forwards any path containing either legacy jQuery URL.",
+        "Tomcat's initial decode leaves double-encoded traversal intact when the filter runs.",
+        "Dispatcher decoding and normalization turn five traversal hops into an application-root file request.",
+        "The patched filter forwards only paths exactly matching one of two legacy URLs.",
+        "Fixed issue-collector plugin versions are 111.3.30 and 110.3.29.",
+        "Both resources and batch URL prefixes successfully retrieved sensitive application files.",
+        "Lab tests confirmed identical hashes for WEB-INF configuration files and a bundled library.",
+        "Jira 11.3.11 was also vulnerable despite being absent from cited CVE records.",
+        "Six traversal shapes address WAF decoding differences, query delimiters, and path-padding restrictions.",
+        "A twice-decoding WAF blocks every stock-working shape; encoding alone cannot bypass it.",
+        "Segmented padding keeps exploit paths below WAF limits and approximately 8,100 bytes.",
+        "Requesting META-INF package metadata avoids rules that block literal WEB-INF paths.",
+        "The flaw reaches only Jira's web application directory, not its home directory.",
+        "The PoC reports HTTP status, response size, SHA-256, and a marker-based vulnerability verdict.",
+        "Exit codes distinguish successful extraction, failed extraction, and indeterminate server responses.",
+        "A missing target redirects to login, causing the script to fall back to web.xml.",
+        "On 11.3.12, WEB-INF/web.xml returned 369,413 bytes matching the server copy."
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a reproducible exploit chain, exact affected and fixed builds, lab evidence, PoC usage, WAF-oriented path variants, and clear boundaries on which files remain readable.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-02T22:37:46.287251",
+      "image_url": "https://opengraph.githubassets.com/6d85ab859551d17143b6dc26e8547df6aea54f3070500c2146474d4c68cb4630/dinosn/CVE-2026-21606",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "CVE-2026-21606 / CVE-2026-21607: unauthenticated file read in Jira Software Data Center 10.3.26 / 11.3.12 (fixed 10.3.27 / 11.3.13). Single-file Python PoC, lab-tested. - dinosn/CVE-2026-21606"
+    },
     {
       "id": 8359,
       "source_id": 4,
