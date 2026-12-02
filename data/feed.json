@@ -1,7 +1,90 @@
 {
-  "updated_at": "2026-12-02T14:00:00.280164+00:00",
-  "total_items": 890,
+  "updated_at": "2026-12-02T15:00:00.266908+00:00",
+  "total_items": 893,
   "items": [
+    {
+      "id": 8383,
+      "source_id": 34,
+      "original_url": "https://www.stephanmiller.com/obvious-autobuild-review-green-tests-broken-feature/",
+      "title": "Obvious AutoBuild Review: It Merged Its Own PR in Minutes",
+      "summary": "Obvious AutoBuild built and merged a Dockerized private Git sync server, then repaired a review round covering its actual client, dependencies, and container security. The decisive failure was dulwich rejecting isomorphic-git's lack of thin-pack support despite 420 passing tests; the final suite reached 425 passing.",
+      "ideas": [
+        "AutoBuild opened, implemented, and merged a Git server PR in roughly six minutes.",
+        "Testing git CLI instead of isomorphic-git missed dulwich's required thin-pack capability.",
+        "The corrective override enabled isomorphic-git clone and fetch without thin-pack.",
+        "AutoBuild delivered about 900 lines across 10 files and 41 new tests.",
+        "Branch protection was the only reliable gate against automatic PR merging."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a field test of an autonomous coding agent: repo discovery, spec generation, CI-gated PR merging, review remediation, and a thin-pack incompatibility exposed only by testing the real isomorphic-git client.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T00:41:28.946127",
+      "image_url": "https://www.stephanmiller.com/images/2026/obvious-autobuild-review-green-tests-broken-featur-header.jpg",
+      "image_width": 2752,
+      "image_height": 1536,
+      "image_alt": ""
+    },
+    {
+      "id": 8382,
+      "source_id": 34,
+      "original_url": "https://www.scrivano.org/posts/2026-11-27-velarx-storage/",
+      "title": "How Velarx storage works",
+      "summary": "Velarx, a container engine, stores layers as EROFS images over deduplicated composefs objects, verifying bytes via fs-verity. Fetchers run as separate varlink processes confined by Landlock and seccomp; the monitor refuses to start containers unless statmount reports overlay verity=require.",
+      "ideas": [
+        "composefs stores one EROFS metadata image per layer, so shared base layers dedupe across images",
+        "Fetchers confined by Landlock and seccomp stage bytes; engine re-measures fs-verity digests before trusting names",
+        "NFSv3/v4 enforces execute permission server-side, forcing mode 0555 objects in read-only pools",
+        "flock-based locking lets GC skip in-use layers without stale lock files after crashes",
+        "statmount must report overlay verity=require or the monitor refuses container start",
+        "external stores expose org.velarx.Storage over varlink, passing sealed memfds and detached mounts"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it yields the exact store layout, varlink interfaces, config.toml snippets, and the fs-verity/overlayfs verity=require trust chain, plus NFS execute-permission quirks and flock-based garbage collection.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T00:41:02.194105",
+      "image_url": "https://scrivano.org/og-image.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8381,
+      "source_id": 34,
+      "original_url": "https://www.jack.bio/blog/amc",
+      "title": "Please Turn Off Your GraphQL Introspection Before the Movie Begins",
+      "summary": "The author reverse‑engineered AMC’s GraphQL API, extracted a 4,205‑line schema and built a bot that used introspection and query aliases to poll seat maps and race orderCreate mutations. The API allowed unlimited seat reservations without Captcha, exposing 281 object types and 108 mutations.",
+      "ideas": [
+        "Introspection can dump AMC’s full production schema (4,205 lines, 281 objects).",
+        "GraphQL aliases let thousands of seat‑map queries count as a single request, bypassing rate limits.",
+        "Asynchronous race of orderCreate requests can capture a seat before others due to processing order.",
+        "No Captcha or account is required to reserve seats, enabling unlimited cart creation."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You’ll get the exact GraphQL introspection query, schema dump procedure, query‑alias trick to evade rate‑limits, and the async race‑condition code that lets a bot snag seats before humans.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T00:34:47.469956",
+      "image_url": "https://www.jack.bio/blog/amc/og",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "Please Turn Off Your GraphQL Introspection Before the Movie Begins"
+    },
     {
       "id": 8380,
       "source_id": 34,
