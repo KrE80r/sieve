@@ -1,11 +1,244 @@
 {
   "schema_version": 1,
-  "sequence": 2442,
-  "revision": "sha256:8090540f1f0f7d54805747cef1b17325c11cda32a3dad6c53440531276f14643",
-  "generated_at": "2026-12-02T13:00:00.311286+00:00",
+  "sequence": 2443,
+  "revision": "sha256:ce2e9534d78be52edae6c732248bf50f8be8f441ac9d0f6aa652898aeacea2f4",
+  "generated_at": "2026-12-02T14:00:00.280164+00:00",
   "complete": true,
-  "total_items": 853,
+  "total_items": 864,
   "items": [
+    {
+      "article_id": "article:8380",
+      "original_url": "https://vivianvoss.net/blog/zfs-compression",
+      "title": "ZFS Compresses Every Write",
+      "summary": "FreeBSD 15.1 and OpenZFS 2.4.2 measurements show how ZFS’s copy-on-write design enables transparent compression. A 649 MB userland archive uses 652 MB uncompressed, 299 MB with LZ4, and 222 MB with zstd; 1 GiB of random data remains 1,074 MB in every setting.",
+      "rating": 87,
+      "rating_reason": "You get a reproducible ZFS benchmark, configuration commands, and the write-path rationale: copy-on-write avoids ext4/XFS’s in-place rewrite costs, while compressed ARC and record-size limits determine actual savings.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:54:23.660955+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:54:23.660955+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8379",
+      "original_url": "https://tapoueh.org/blog/2026/12/what-changes-for-sql-in-postgresql-19/",
+      "title": "What Changes for SQL in PostgreSQL 19",
+      "summary": "Dimitri Fontaine compares PostgreSQL 19.0 with 18.6 using f1db example queries. PostgreSQL 19 turns NOT IN and outer-join anti-tests into anti joins when NOT NULL constraints allow, and lowers eager aggregation below joins.",
+      "rating": 88,
+      "rating_reason": "Reading the piece gives EXPLAIN plans for NULL-sensitive anti joins and eager aggregation, plus upgrade SQL for function shadowing, json_array() behavior, JIT role settings, and full-text reindexing.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:48:20.033867+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:48:20.033867+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8378",
+      "original_url": "https://startdebugging.net/2026/12/fix-supplied-proguard-configuration-does-not-exist-in-a-flutter-release-build/",
+      "title": "Fix: Supplied proguard configuration does not exist: .../default_proguard_files/global/proguard-android-optimize.txt in a Flutter release build",
+      "summary": "A Flutter/AGP 9 release build can lose R8’s default ProGuard file when an old root `subprojects` block configures `:app` before redirecting its build directory. Splitting the block into two stages fixes it across AGP 9.0.1 and 9.5.2; disabling missing-file checks merely exposes missing AndroidX classes.",
+      "rating": 89,
+      "rating_reason": "Reading this gives a reproducible Gradle evaluation-order diagnosis: how `evaluationDependsOn(':app')` captures AGP’s eager ProGuard path before Flutter redirects the build directory, plus exact fixes and failure modes.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:46:50.097246+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:46:50.097246+00:00",
+      "image": {
+        "url": "https://startdebugging.net/og/2026/12/fix-supplied-proguard-configuration-does-not-exist-in-a-flutter-release-build.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "Fix: Supplied proguard configuration does not exist: .../default_proguard_files/global/proguard-android-optimize.txt in a Flutter release build - Start Debugging"
+      }
+    },
+    {
+      "article_id": "article:8377",
+      "original_url": "https://sjramblings.io/running-pi-on-aws-agentcore/",
+      "title": "Running pi on AWS: a durable agent on AgentCore for under a cent a turn",
+      "summary": "A developer ported the pi agent harness to AWS Bedrock AgentCore with a durable DynamoDB storage backend, publishing @sjramblings/pi-durable-dynamodb on npm and measuring a 10-call session at $0.055. Restored AgentCore microVM snapshots share RNG state: crypto.randomUUID() produced only four distinct values across ~30 sessions, breaking writer fencing.",
+      "rating": 86,
+      "rating_reason": "Gives you AgentCore specifics worth copying: JWT-over-WebSocket subprotocol auth, the snapshot RNG duplication bug, DynamoDB-vs-S3 latency measurements, and the sequence-fenced durable storage design.",
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:41:25.694058+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:41:25.694058+00:00",
+      "image": {
+        "url": "https://sjramblings.io/images/2026-12-01-running-pi-on-aws-agentcore/og-card.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8376",
+      "original_url": "https://routerjockey.com/lacp-keys-and-selection/",
+      "title": "Link Aggregation Deep Dive, Part 3: Two Keys and Nobody Gets Elected",
+      "summary": "The post decodes an Arista LACPDU and compares Cisco, Arista, and Linux key handling. Its hardest rule: the system with the lower combined system-priority plus MAC selects active ports using only its own port priorities; key values are strictly local and the admin/oper split rarely appears.",
+      "rating": 88,
+      "rating_reason": "Decodes a real LACPDU byte-for-byte, explains when admin and oper keys differ, and shows how the lower-System-ID end silently chooses both sides’ active links using its own priorities.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:37:38.518516+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:37:38.518516+00:00",
+      "image": {
+        "url": "https://routerjockey.com/images/og/lacp-keys-and-selection.jpg",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8375",
+      "original_url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+      "title": "TLA+ Model Checking 4,600× Faster on a GPU: PaxosCommit in 3.65 Seconds",
+      "summary": "warpspec compiles TLA+ specs and configs into bit-packed, no_std Rust state machines and checks states on a GPU or CPU with TLC-matching counts. It explores 1,357,590,081 distinct PaxosCommit states in 3.65 seconds on an RTX 5090 versus 4h40m in TLC.",
+      "rating": 85,
+      "rating_reason": "The full piece gives the bit-packed state layout, the two-phase GPU kernel fix that cut stalls, and the TLC count-matching methodology.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:33:02.510620+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:33:02.510620+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8374",
+      "original_url": "https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/",
+      "title": "Anatomy of… #2: a Banco BPM phish that passes DMARC",
+      "summary": "A Banco BPM‑branded phishing email was sent via Brivity’s CRM and SendGrid, letting SPF, DKIM and DMARC pass. The chain passes through four hosts and ends on a DigitalOcean kit that encodes the visitor’s User‑Agent, IP and date in a base64 token.",
+      "rating": 88,
+      "rating_reason": "It reveals the full redirect chain, decodes the base64 token leaking the clicker’s IP, and provides a ready Sigma rule for detecting SaaS‑abuse phishing that passes DMARC.",
+      "labels": [
+        "CyberSecurity"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:29:16.958727+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:29:16.958727+00:00",
+      "image": {
+        "url": "https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/og.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "A bank phish that passes DMARC — Anatomy of… #2"
+      }
+    },
+    {
+      "article_id": "article:8373",
+      "original_url": "https://lukeparker.dev/your-app-feels-awful-on-windows/",
+      "title": "Your App Feels Awful on Windows (And the MacBook Blind Spots Killing It)",
+      "summary": "Across 154 Electron, OpenCode, Rune, Cap, Hex, and Bun PRs, the author documents measured Windows fixes for Defender, GPU pipelines, timers, process spawning, and updates. Bundling DXC cut pipeline creation from 26,207 ms to 255 ms; launcher splitting cut launch from 5,542 to 1,768 ms.",
+      "rating": 89,
+      "rating_reason": "You get reproducible Win32/Electron fixes backed by controlled before/after measurements: Defender warming, DXC shading, timer granularity, GPU idle power, update staging, and process-spawn cleanup.",
+      "labels": [
+        "Tech",
+        "Sysadmin",
+        "AI"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:14:34.831496+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:14:34.831496+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8372",
+      "original_url": "https://lucaswiman.github.io/research/chaotic-sat-benchmarking/",
+      "title": "Taming the Trajectory Lottery: Bayesian Benchmarking of Chaotic CDCL SAT Solvers",
+      "summary": "Across 2,536 controlled runs, Kissat 4.0.4 and CaDiCaL 3.1.0 showed up to 207× runtime spread under equivalent SAT encodings, while unpinned hybrid-core scheduling produced 1.37×–1.49× spreads. The study combines CPU affinity, repeated semantic-preserving perturbations, right-censored Bayesian models, and fixed-budget allocation.",
+      "rating": 88,
+      "rating_reason": "You get a reproducible protocol for controlling Linux CPU placement, generating semantically equivalent CNF trajectories, modeling right-censored heavy-tailed runtimes, and allocating a fixed measurement budget.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:12:46.269597+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:12:46.269597+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8371",
+      "original_url": "https://kcsrk.info/ocaml/verification/llm/2026/12/02/vibeproving-for-bug-finding/",
+      "title": "The Unreasonable Effectiveness of Vibeproving for Bug Finding",
+      "summary": "KC Sivaramakrishnan used coding agents to vibecode Veil and Lean models of the OCaml 5 garbage collector, yielding 124 runtime issues including concurrency races. Six Veil-derived bugs included a Weak.set loss reproduced 50 of 50 with a sweep delay hook and zero of 50 after making the clearer conditional.",
+      "rating": 88,
+      "rating_reason": "It gives concrete GC execution races, the conditional Weak.set fix, and a precise 256-action Lean model with scaling lessons beyond the blog summary.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:08:25.238100+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:08:25.238100+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8370",
+      "original_url": "https://jamesst.one/posts/free-multi-cdn",
+      "title": "A free multi-CDN, jsDelivr style",
+      "summary": "The cdn.jamesst.one project routes DNS among Fastly, Gcore CDN, and Cloudflare Pages using Globalping measurements and Go automation. Its policy served three CDNs across 12 locations; three consecutive failures remove one, but certificate renewals remain unresolved.",
+      "rating": 86,
+      "rating_reason": "You get the DNS-picker architecture, probe-scoring method, cache-header differences, and failure-removal logic for building a three-CDN setup. Measurements expose resolver-geolocation traps, Chromium-only NEL limits, and unresolved certificate renewals.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-02T13:02:29.784547+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-01T13:02:29.784547+00:00",
+      "image": {
+        "url": "https://jamesst.one/og/free-multi-cdn.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "A free multi-CDN, jsDelivr style"
+      }
+    },
     {
       "article_id": "article:8369",
       "original_url": "https://idov31.github.io/posts/ppldetention-ppl-process-detection",
