@@ -1,7 +1,70 @@
 {
-  "updated_at": "2026-12-03T18:00:01.051793+00:00",
-  "total_items": 881,
+  "updated_at": "2026-12-03T19:00:00.355210+00:00",
+  "total_items": 883,
   "items": [
+    {
+      "id": 8409,
+      "source_id": 29,
+      "original_url": "https://github.com/ShreshthRajan/syncsan",
+      "title": "Show HN: Syncsan – a race detector for GPU kernels that sync across blocks",
+      "summary": "Syncsan is a new open-source race detector that runs CUDA megakernels unchanged under NVBit, checking the PTX memory model across blocks; adversarial mode feeds racy loads stale values. It finds 25 racing pairs in Hazy Research's Llama-1B megakernel and confirmed bugs in SuperLU_DIST and DeepGEMM.",
+      "ideas": [
+        "Adversarial mode hands racy loads the stale value PTX permits, exposing real impact",
+        "Most common megakernel bug: spin-then-read on a counter with no fence after the spin",
+        "atomicAdd(c,0) is relaxed in PTX, not the acquire some code comments claim",
+        "DeepGEMM rewrote TMA tensor maps in global memory while in-flight TMA loads still read them",
+        "Hazy Llama-1B megakernel: TMA store, relaxed atomicAdd counter, volatile spin — no gpu-scope fence",
+        "Making counters release/acquire fixed the LLM races at 9% latency cost",
+        "Magni VM admission race survived 3,200 passing test runs",
+        "CUTLASS 3.6.0's known Stream-K race is flagged; the fixed 3.7.0 reports clean",
+        "SuperLU_DIST fix kept consumer acquire but dropped producer release; adversarial error 0.7 vs 6e-15",
+        "Validation shows 78/81 agreement with Dartagnan's PTX litmus models on H100",
+        "Detection costs roughly 4x slowdown: 54 s vs 14 s for a 4-token decode",
+        "NaN-poisoned buffer: buggy kernel reads NaN in all 1,000 generations, fixed kernel in none"
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading the full page gives the exact buggy handoff pattern with line-level SASS reports, per-project adversarial outputs, the 78/81 litmus validation, CI flags, and reproduction scripts for every confirmed race.",
+      "source_type": "rss",
+      "source_name": "Hacker News Show",
+      "published_at": "2026-12-04T04:41:43.043906",
+      "image_url": "https://opengraph.githubassets.com/9902ae7c43278e4ff0a6bafc0fa4a1404dc9593d3d8c1def407d941d83464db1/ShreshthRajan/syncsan",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Finds data races in GPU megakernels and shows what each one does to your output. - ShreshthRajan/syncsan"
+    },
+    {
+      "id": 8408,
+      "source_id": 15,
+      "original_url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "title": "How Perplexity defended against an autonomous AI attacker",
+      "summary": "Perplexity disclosed an autonomous LLM‑driven attack that swept its cloud services seeking credentials. The attacker launched roughly 48 000 API requests in just 13 minutes, rotating over 40 disposable accounts and 290 proxies.",
+      "ideas": [
+        "Autonomous LLM-driven agent probed infrastructure seeking cloud and AI-service credentials.",
+        "Attack used over 40 disposable accounts and about 290 proxies.",
+        "Tested server‑side URL fetching endpoints for SSRF and bypass techniques.",
+        "Guessed S3 keys such as .env.production to exfiltrate data.",
+        "Generated roughly 48,000 API requests within 13 minutes.",
+        "Used tools like crt.sh and Playwright for discovery and interaction.",
+        "Perplexity's defensive controls blocked every attempted credential theft."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 84,
+      "rating_reason": "Reading the full write‑up reveals the exact tactics an LLM‑powered attacker used and the specific defensive controls that stopped each attempt, from credential rotation to SSRF blocking.",
+      "source_type": "newsletter",
+      "source_name": "tl;dr sec",
+      "published_at": "2026-12-04T04:32:50.809429",
+      "image_url": "https://cdn.sanity.io/images/aqo64vfr/production/1922192b2673557f167a2a3615f5820766f6cc76-1320x740.jpg?rect=0,24,1320,693&w=1200&h=630&fm=jpg&q=80&fit=crop",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 8407,
       "source_id": 4,
