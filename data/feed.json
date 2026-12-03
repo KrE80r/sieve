@@ -1,7 +1,281 @@
 {
-  "updated_at": "2026-12-03T07:00:00.368828+00:00",
-  "total_items": 868,
+  "updated_at": "2026-12-03T08:00:00.702139+00:00",
+  "total_items": 879,
   "items": [
+    {
+      "id": 8405,
+      "source_id": 34,
+      "original_url": "https://vivianvoss.net/blog/pf-ruleset",
+      "title": "pf Keeps the Only Ruleset",
+      "summary": "The piece contrasts Docker's multi-layer host firewall behavior with FreeBSD pf's single administrator-controlled ruleset, using NewsBlur and CVE evidence. On the author's FreeBSD 15.1 server, pf.conf is 95 lines with 22 filter and 10 translation rules after loading.",
+      "ideas": [
+        "Docker's published ports add DNAT and ACCEPT before ufw rules.",
+        "pf anchors only evaluate if named in pf.conf.",
+        "Author's pf.conf has one blocklistd anchor with one block rule.",
+        "CVE-2025-54388 exposed ports after firewalld reload.",
+        "Podman FreeBSD needs rdr pass and is experimental."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Beyond the summary, you get Docker's exact chain layout, firsthand pfctl counts, the incident timeline, and Podman's pass caveat.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:59:17.252918"
+    },
+    {
+      "id": 8404,
+      "source_id": 34,
+      "original_url": "https://ronangaillard.com/posts/understanding-the-fuzix-filesystem/",
+      "title": "Understanding the Fuzix filesystem",
+      "summary": "It walks through the Unix V7-derived Fuzix filesystem on a tiny toy disk, including superblock fields, inode structures, directories, and indirect block traversal. Key fact: Fuzix keeps 18 direct inode addresses, then single and double indirect levels, with 16-bit block numbers and 64-byte inodes.",
+      "ideas": [
+        "Fuzix inherits Unix V7's inode-plus-free-list design, only changing field sizes and limits.",
+        "A 512-byte Fuzix block holds eight 64-byte inodes; block zero is never allocated.",
+        "Eighteen direct inode addresses give 9,216 bytes before indirect blocks are needed.",
+        "Free blocks are tracked through a superblock stack plus chained free blocks, not a bitmap."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "It exposes the complete Fuzix/V7 on-disk layout, from superblock and direct/indirect inode addressing to free-block chaining, with real toy-disk bytes and interpretations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:46:40.695131"
+    },
+    {
+      "id": 8403,
+      "source_id": 34,
+      "original_url": "https://research.veryserious.systems/inside-the-dprks-overlord-campaign/",
+      "title": "Inside the DPRK's Overlord campaign",
+      "summary": "The author uncovered a DPRK‑linked Overlord campaign that compromised GitHub repos, injected a pre‑build hook that downloads OS‑specific payloads, and routes traffic through a public GitLab dead‑drop config. The C2 domain can be switched by a 22‑byte config.json, and the operator issues screenshot commands to harvested developer machines within seconds.",
+      "ideas": [
+        "Forged commit 2aa8504 adds prebuild.js that fetches OS‑specific payloads from icagllmbt.space.",
+        "C2 address is read from a 22‑byte config.json in a public GitLab repo, enabling live rotation.",
+        "Operator controls infected machines via a console that sends periodic screenshot requests."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full write‑up reveals the exact supply‑chain attack chain—forge commits, OS‑specific loaders from icagllmbt.space, a GitLab dead‑drop config, and the operator’s screenshot‑based control panel.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:44:32.023903",
+      "image_url": "https://research.veryserious.systems/content/images/size/w1200/2026/11/banner-inside-the-dprk-s-overlord-campaign.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8402,
+      "source_id": 34,
+      "original_url": "https://renatobudinich.com/shepherd/",
+      "title": "A shepherd for your agent PRs: review profiles on GitHub, step by step",
+      "summary": "review-shepherd, an open-source GitHub App and workflow system, routes agent PRs through risk profiles, tests, AI review, and targeted human approval. Its trusted decision workflow runs only from main, uses a 30% classifier threshold, and prevents PRs from self-authorizing merges.",
+      "ideas": [
+        "Separate untrusted PR analysis from trusted merge decisions on main.",
+        "Match YAML risk profiles by paths and semantic yes/no classifier answers.",
+        "Require code-familiar reviewers when agents modify unfamiliar paths.",
+        "Keep model jobs read-only and sandboxed; reserve the App key.",
+        "Enforce merge eligibility with draft status and trusted branch rulesets.",
+        "Escalate to humans after three consecutive AI-review blocks."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a concrete GitHub Actions/App architecture for gating agent PRs: trusted-main rule evaluation, path-and-LLM risk profiles, least-privilege App permissions, draft-state enforcement, and recovery limits. The YAML and workflow split make the security model implementable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:44:22.776333",
+      "image_url": "https://renatobudinich.com/wp-content/uploads/2026/12/a-shepherd-for-your-agent-prs.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8401,
+      "source_id": 34,
+      "original_url": "https://ramimac.me/aof-intent-ids",
+      "title": "Inside Agentic Offensive Frameworks: Intent IDs",
+      "summary": "Agentic offensive harnesses ARTEX and Cairn leak internal Intent ID counters into victim artifacts, letting defenders link and deconflict campaigns. One ARTEX installation reached i808807, with intents, facts, findings, and hints sharing one BIGSERIAL, making consecutive IDs rare.",
+      "ideas": [
+        "ARTEX stores intents, facts, findings, hints in one PostgreSQL BIGSERIAL, so consecutive intent IDs rarely appear",
+        "Cairn zero-pads i%03d and resets counters per project, keeping numbers small and gapless",
+        "Pacing intent IDs links attacks across rotating proxies and AWS-to-Azure cloud pivots",
+        "Duplicate intent IDs across unrelated victims indicate separate installations, not operators",
+        "Pair noisy i<N> with anchors like artex- or canary in account names and User-Agents",
+        "Denied API calls still leak attacker-chosen names inside error messages"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "Gives the harness code paths — ARTEX's BIGSERIAL in exploration_nodes, agent/worker.go, Cairn's i%03d — plus hunting anchors, pacing and deconfliction methods, and where the signal breaks down.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:43:02.618841"
+    },
+    {
+      "id": 8400,
+      "source_id": 34,
+      "original_url": "https://peng.fyi/post/gomaxprocs-for-small-go-programs/",
+      "title": "Set GOMAXPROCS for small Go programs on big hosts",
+      "summary": "A benchmark study measures how GOMAXPROCS inflates Go runtime overhead for small programs on large hosts, with reproducible code. On a 64-core host, 100 sidecar copies used 684 MiB and 2,240 threads at GOMAXPROCS=64 versus 503 MiB and 476 at GOMAXPROCS=2.",
+      "ideas": [
+        "100 Go sidecars: 684 MiB/2,240 threads at GOMAXPROCS=64 vs 503 MiB/476 at 2",
+        "Per-P state (mcache spans, P structs, stacks, GC mark workers) scales with GOMAXPROCS",
+        "GC ran nearly twice as many cycles at GOMAXPROCS=64 (308 vs 165) for identical work",
+        "Go 1.25 auto-detects cpu.max limits but ignores cpu.weight-only containers",
+        "Tokio current-thread runtime: 16 MiB for 100 copies vs 502 MiB Go GOMAXPROCS=2",
+        "Calling runtime.GOMAXPROCS stops the runtime's periodic cgroup-driven updates"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading gives the full benchmark method, per-P runtime attribution (mcache, spans, stacks, GC cycles), Go 1.25 cgroup gaps, and the exact GOMAXPROCS-setting code plus Rust comparisons.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:40:48.132936"
+    },
+    {
+      "id": 8399,
+      "source_id": 34,
+      "original_url": "https://oskargroth.com/blog/rule-rot",
+      "title": "Rule Rot: How Long-Running AI Agents Calcify Your Own Instructions",
+      "summary": "The author traced how casual agent corrections calcify into permanent rules across instruction files, skills, scripts, and auto-memory. A three-model audit found 517 memory files in one repo and a local main 788 commits behind origin; the mitigation hook fast-forwards only on clean main.",
+      "ideas": [
+        "One-off corrections can harden into permanent bans across docs, skills, checkers.",
+        "Stale local checkouts can silently load outdated agent instruction files.",
+        "Cross-provider review caught false positives that in-harness audits missed.",
+        "Deterministic checks should guard hard invariants, not fluid copy or taste."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives failure-case taxonomy, memory-rot evidence, cross-model audit roles, and a SessionStart git-freshness hook beyond the summary.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:38:36.171799",
+      "image_url": "https://oskargroth.com/blog/rule-rot/social.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8398,
+      "source_id": 34,
+      "original_url": "https://oguzpastirmaci.com/posts/how-a-cloned-machine-id-gave-two-nodes-the-same-vf-macs/",
+      "title": "How a Cloned Machine ID Gave Two Nodes the Same VF MACs",
+      "summary": "A cloned /etc/machine-id made systemd hash identical SR-IOV VF MAC addresses across two OKE nodes, causing seven of 16 RoCE rails to fail. A sub-60-ms udev/operator race selected which addresses persisted; unique machine IDs or a custom udev link restored all 16 rails.",
+      "ideas": [
+        "systemd persistent MACs hash machine-id with stable device path names",
+        "Cloned machine IDs produced identical SR-IOV VF addresses across Kubernetes nodes",
+        "A udev-versus-SetVfAdminMac race persisted addresses on only seven rails",
+        "ARP self-delivery and NIC counters confirmed duplicate-MAC RDMA failure",
+        "Unique machine IDs or custom udev link rules restored all rails"
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "You get a reproducible root-cause chain: cloned machine IDs feed systemd’s persistent-MAC hash, an SR-IOV operator race freezes colliding addresses, and packet traces plus counters connect them to RDMA failure and two tested fixes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:36:51.394071",
+      "image_url": "https://oguzpastirmaci.com/images/og/how-a-cloned-machine-id-gave-two-nodes-the-same-vf-macs.png",
+      "image_width": 1200,
+      "image_height": 627,
+      "image_alt": ""
+    },
+    {
+      "id": 8397,
+      "source_id": 34,
+      "original_url": "https://nullpt.rs/amc-graphql-introspection",
+      "title": "Please Turn Off Your GraphQL Introspection Before the Movie Begins",
+      "summary": "Author reverse-engineered AMC's production GraphQL API to bot IMAX 70mm tickets using introspection. The endpoint exposed 4205 lines of schema, 281 object types, 108 mutations, and accepted orderCreate with no account or Turnstile check.",
+      "ideas": [
+        "Production GraphQL introspection dumped a 4205-line schema with 108 mutations",
+        "orderCreate required no account, login, or Turnstile captcha",
+        "GraphQL aliases batched thousands of seat states into one rate-limited request",
+        "Request racing increased the odds of winning a contested seat",
+        "orderCreate accepted arbitrary quantities despite a UI limit of one"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Documents a real exploit chain against AMC's GraphQL endpoint: schema dump via introspection, captcha-free order creation, alias-based rate-limit bypass, and request racing, with queries and Python code.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:36:13.617347"
+    },
+    {
+      "id": 8396,
+      "source_id": 34,
+      "original_url": "https://nand2mario.github.io/posts/2026/z86/",
+      "title": "Building z86: Lessons from Implementing an Out-of-Order x86 CPU on FPGA",
+      "summary": "nand2mario built z86, the first open-source superscalar out-of-order x86 (Pentium Pro-class) core, booting Windows 95/98/NT4 and 32-bit Linux on ZCU104 and Kria KV260. It reaches 1.03 DMIPS/MHz, 3× the in-order z486, with a 512 KiB URAM L2 costing 3,802 LUTs.",
+      "ideas": [
+        "Validate the µop ISA in a sequential C simulator before writing speculative out-of-order RTL",
+        "Microcode patches invoked via a custom CPUID leaf reveal µop semantics on real P6 silicon",
+        "DSP-accelerated divider retires 7 quotient bits per clock; FDIV in 13-14.5 cycles",
+        "512 KiB URAM L2 with stride prefetcher costs only 3,802 LUTs",
+        "Partial-register stalls avoided by merging upper-byte-zero knowledge into ALU and load paths"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Full P6-class OOO x86 design specifics beyond the summary: BRAM predictor configs, DSP divider cycle counts, URAM L2 cost, p6.c sim-first methodology, and p6mon probes executed on live Pentium Pro silicon via RS-232.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:34:17.039587"
+    },
+    {
+      "id": 8395,
+      "source_id": 34,
+      "original_url": "https://mh0pe.github.io/blog/where-the-proof-stops/",
+      "title": "TurboLean compiler proof coverage",
+      "summary": "The author unified TurboLean's LCNF-to-LNIR lowerer and measured declaration coverage across C1 tests and Batteries. The theorem only equates modeled source and target runs; under those assumptions, 880 of 902 targeted declarations were proved, versus 53 of 10,658 Batteries declarations.",
+      "ideas": [
+        "One LCNF-to-LNIR lowerer makes code and proof refer to same translation.",
+        "A theorem's statement can stay fixed while its proof body changes.",
+        "Local-call proof coverage follows and requires every callee in chain.",
+        "Batteries proved count corrected from 59 to 53 declarations.",
+        "Native execution remains outside theorem's value and heap comparison.",
+        "React would not have passed this check."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it shows how the theorem only covers modeled source/target runs, why local call chains must fully qualify, and why coverage moved from 59 to 53 Batteries declarations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:32:16.749372",
+      "image_url": "https://mh0pe.github.io/social/where-the-proof-stops.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "An illustrated path shows one compiler translation from Lean's LCNF input to TurboLean's LNIR output."
+    },
     {
       "id": 8394,
       "source_id": 34,
