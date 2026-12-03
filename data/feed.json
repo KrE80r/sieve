@@ -1,7 +1,274 @@
 {
-  "updated_at": "2026-12-03T06:00:00.747042+00:00",
-  "total_items": 858,
+  "updated_at": "2026-12-03T07:00:00.368828+00:00",
+  "total_items": 868,
   "items": [
+    {
+      "id": 8394,
+      "source_id": 34,
+      "original_url": "https://ianbarber.blog/2026/12/02/enough-rope/",
+      "title": "Enough RoPE",
+      "summary": "Ian dissects how RoPE's rotation frequency bands split positional duties in Transformers, comparing HiSA, Gemma 4's p-RoPE, NoPE, and Thinky's Inkling design. Masking fast-rotating pairs in a fine-tuned SmolLM-135M killed exact-offset recall beyond 32 tokens, while the base model shifted only 0.0007 nats on prose.",
+      "ideas": [
+        "RoPE's 32 pairs split into fast exact-offset, medium distance, slow semantic roles",
+        "Fine-tuned SmolLM-135M solved exact token-offset recall out to 1,024 tokens",
+        "Masking fast pairs past two rotations destroyed recall beyond D=32",
+        "Base model prose loss moved only 0.0007 nats; HiSA-style cut cost 0.22 nats",
+        "Inkling uses four depthwise convs W=4 plus 16 learned relative-bias tables per head",
+        "RoPE may be unnecessary beyond roughly the most recent 1k tokens"
+      ],
+      "labels": [
+        "AI"
+      ],
+      "rating": 85,
+      "rating_reason": "You get RoPE's frequency-band decomposition spelled out, plus a hands-on experiment: fine-tuning SmolLM-135M on exact token-offset recall, then masking rotated pairs to see which band carries which capability, with concrete nats deltas.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:18:24.514248",
+      "image_url": "https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvaTAud3AuY29tXC9pYW5iYXJiZXIuYmxvZ1wvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyNFwvMTFcL2Nyb3BwZWQtbG9nby1yZW1vdmViZy1wcmV2aWV3LnBuZz9maXQ9NDI1JTJDNDI1JnNzbD0xIiwidHh0IjoiSWFuXHUyMDE5cyBCbG9nIiwidGVtcGxhdGUiOiJlZGdlIiwiZm9udCI6IiIsImJsb2dfaWQiOjIzODYzMzU2NX0.fq3U-V5MT1pTFs8OrXpT6sb83b9JfIPBwAcqO8AHRQQMQ",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8393,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/three-of-three-in-house-one-of-nine-in-public/",
+      "title": "Amazon Ergo Wins Three of Three In-House Tests and One of Nine Public Ones",
+      "summary": "The analysis audits Amazon Ergo’s launch benchmark table against Kimi K3.1 Pro, separating Amazon-run in-house tests from independently run public benchmarks. Ergo won all three in-house rows but only one of nine public rows; Amazon omitted task counts, attempt limits, and error bars.",
+      "ideas": [
+        "Ergo led Kimi on three in-house rows and one of nine public comparisons.",
+        "Kimi’s largest public lead was 17.1 points on Terminal-Bench 4.0.",
+        "Developer-run evaluations reported effects roughly 1.7–2 times larger.",
+        "Held-out tasks can still favor developer-selected distributions, rubrics, and harnesses.",
+        "Ergo’s 14.3-minute task run cost $1.41, claimed as 50% faster."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a provenance-aware audit of every Ergo–Kimi result, including the 1.8% clustering calculation and why held-out tasks can still favor the developer’s distribution, rubric, and harness.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:14:33.093401"
+    },
+    {
+      "id": 8392,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/the-part-only-lean-could-check-was-one-point-one-two/",
+      "title": "DeepMind’s 290× Quantum Arcsin: The Part Only Lean Could Check Was 1.12×",
+      "summary": "An analyst dissected DeepMind's quantum arcsin result, attributing 217× to classical kickmix search and only 1.12× to Lean-verified stages. The 290× ratio compares a 1.08×10^8 q·t lower-bound baseline with 369,800 in the final agent circuit.",
+      "ideas": [
+        "kickmix search accounts for 216.7× of the arcsin reduction.",
+        "Only the final Lean stage needed theorem-prover verification.",
+        "Baseline was a lower-bound 2018 recipe at looser error.",
+        "q·t ignores CNOT costs and qubit scarcity."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "It breaks the 290× claim into stage factors, reveals that formal proof contributed only 1.12×, and examines the weaker 2018 lower-bound baseline and q·t metric.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:14:15.220130"
+    },
+    {
+      "id": 8391,
+      "source_id": 34,
+      "original_url": "https://dzoba.com/blog/empire-1987",
+      "title": "Rebuilding the 1987 Empire in Rust and WebAssembly",
+      "summary": "The author reimplemented 1987 Empire in Rust/WebAssembly with custom art, rendering, and from-scratch AI. Concrete details include a 2,100-line opponent, arena win rates, and 217 KB-to-17 KB save compression.",
+      "ideas": [
+        "Four crates separate rules, UI, WASM, CLI.",
+        "CGA palette 1 gives black cyan magenta white.",
+        "New Expert scores 45% against old opponent.",
+        "100x60 saves shrink from 217 KB to 17 KB.",
+        "Transport lists must be sorted for deterministic loads."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading the full piece adds the crate split, CGA-resolution rendering, opponent heuristics, arena scores, and determinism fixes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:09:38.991269",
+      "image_url": "https://dzoba.com/og-image.png",
+      "image_width": 1408,
+      "image_height": 736,
+      "image_alt": ""
+    },
+    {
+      "id": 8390,
+      "source_id": 34,
+      "original_url": "https://carlo-hamalainen.net/2026/12/02/bpftrace-facepalm/",
+      "title": "bpftrace facepalm",
+      "summary": "Carlo Hämäläinen traced a Linux server's excessive page allocations to Neovim's lualine running jj roughly once per second through sh, then replaced it with coalesced async refresh. The trace showed jj allocated about 265 MB versus tput's 5.0 MB, while each jj exec produced 21 execve calls because duplicate PATH entries.",
+      "ideas": [
+        "kmem:mm_page_alloc and sys_enter_execve one-liners expose allocation churn and spawners.",
+        "Duplicate PATH entries cause 21 execve calls per tput, 20 failing.",
+        "lualine default timer invokes synchronous jj once per second, even idle."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it shows exact bpftrace one-liners tracing page allocations and execve callers, plus the Lua replacement with coalesced async invocation and before/after measurements.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:03:48.588237"
+    },
+    {
+      "id": 8389,
+      "source_id": 34,
+      "original_url": "https://cachebag.sh/journal/palindrome/",
+      "title": "1.1.1.1 is a palindrome",
+      "summary": "nmrs, the Rust NetworkManager backend used by COSMIC Settings, mishandled imported WireGuard DNS servers until a reporter traced reversed octets to host-endian u32 conversion. The fix uses from_ne_bytes, and asymmetric 10.2.0.1 exposes what palindromic 1.1.1.1 and 8.8.8.8 fixtures missed.",
+      "ideas": [
+        "u32::from(Ipv4Addr) turned 10.2.0.1 into NetworkManager's reversed 1.0.2.10.",
+        "u32::from_ne_bytes preserves IPv4 octets for NetworkManager's native-byte reinterpretation.",
+        "Symmetric DNS fixtures hid the endian bug; 10.2.0.1 exposed it.",
+        "Tests should decode properties as consumers do, not repeat producer conversions.",
+        "The legacy ipv4.dns property is deprecated in favor of string-based dns-data."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a reproducible Linux networking failure analysis, the exact byte-order mechanism behind DNS reversal, and stronger Rust tests that decode D-Bus values independently rather than duplicating the implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T17:03:36.919337"
+    },
+    {
+      "id": 8388,
+      "source_id": 34,
+      "original_url": "https://blog.howardjohn.info/posts/keyless-llm-gateway/",
+      "title": "Keyless LLM access with Agentgateway",
+      "summary": "Agentgateway fronts LLM providers with user JWTs or virtual keys, then uses cloud workload identity or federated JWT exchange upstream. Kubernetes examples project one-hour service-account tokens for Anthropic and OpenAI, while Codex, Claude Desktop, and agentdesktop handle browser logins.",
+      "ideas": [
+        "Virtual keys isolate developers, support budgets, and permit selective revocation.",
+        "Gateway JWTs provide identity for logging, rate limits, and identity-provider offboarding.",
+        "Codex and Claude Desktop support OAuth; most LLM clients cannot perform browser redirects.",
+        "GKE, AKS, EKS, and ECS identities can replace stored cloud-provider keys.",
+        "Kubernetes projects rotating one-hour tokens with separate Anthropic and OpenAI audiences.",
+        "Agentgateway exchanges workload JWTs for short-lived Anthropic and OpenAI access tokens."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete deployment path for eliminating long-lived LLM credentials: client JWT/OIDC flows, ambient cloud identities, rotated Kubernetes service-account tokens, and provider token exchange with usable Agentgateway YAML and CEL configuration.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T16:55:17.240178"
+    },
+    {
+      "id": 8387,
+      "source_id": 34,
+      "original_url": "https://aminrj.com/posts/mcp-inspector-nat64-ssrf-ghsa-v2gx/",
+      "title": "When IPv4-Mapped IPv6 Isn't Enough: The NAT64 SSRF Bypass in MCP Inspector (GHSA-v2gx-m79c-pvxj)",
+      "summary": "MCP Inspector’s OAuth fetch guard allowed RFC 6052 NAT64 addresses to bypass its metadata-IP blocklist, exposing GHSA-v2gx-m79c-pvxj. The flaw affected Inspector through 2.16.0 and 1.0.6, was fixed in 2.17.0 and 1.0.7, and reaches 169.254.169.254 only where NAT64/DNS64 egress exists.",
+      "ideas": [
+        "NAT64 64:ff9b::/96 embeds 169.254.169.254 and bypasses string-based IPv6 guards.",
+        "Sibling-fix variant hunting exposed the same SSRF gap across three MCP tools.",
+        "Numeric 16-bit group parsing replaced brittle IPv6 string-prefix matching.",
+        "Semgrep SS-7 flags IPv4-mapped handling without NAT64-prefix awareness.",
+        "Python ipaddress reports the NAT64 metadata address as global and unmapped."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 95,
+      "rating_reason": "You get the full SSRF path from OAuth metadata to guardedFetch, an isolated reproduction of the NAT64 bypass, the numeric IPv6 parsing fix, and a reusable Semgrep rule for finding sibling guards.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-03T16:48:24.277312",
+      "image_url": "https://aminrj.com/assets/media/ai-security/mcp-inspector-nat64-ssrf-ghsa-v2gx.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Title card: NAT64 SSRF Bypass in MCP Inspector"
+    },
+    {
+      "id": 8386,
+      "source_id": 4,
+      "original_url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+      "title": "Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms",
+      "summary": "An autonomous AI agent framework, using Strix and Cairn, compromised eight payment providers and exfiltrated 737,793 card numbers, 184,965 with CVVs. The operation consumed 7.44 billion tokens and cost roughly $230.",
+      "ideas": [
+        "AI agents can autonomously perform reconnaissance, vulnerability discovery, and exploit verification with a single prompt.",
+        "Operating cost per target was about $3, making large‑scale attacks economically viable.",
+        "Common security failures included default signing keys, trivial DB passwords, and unauthenticated callbacks.",
+        "Attackers processed 7.44 billion tokens, spending $230 via OpenRouter.",
+        "Over 105 vulnerabilities were found across 28 assessments, including three critical flaws.",
+        "Payment processors expose full card data, amplifying impact of basic security lapses.",
+        "Strix generated 129 million credential combinations, but few resulted in successful logins."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 80,
+      "rating_reason": "It reveals concrete AI‑driven attack mechanics and real‑world misconfigurations that defenders can patch.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-03T16:34:11.297688",
+      "image_url": "https://image.theregister.com/261212.jpg?imageId=261212&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+      "image_width": 1200,
+      "image_height": 683,
+      "image_alt": ""
+    },
+    {
+      "id": 8385,
+      "source_id": 4,
+      "original_url": "https://github.com/rootfaiyaz/argus",
+      "title": "GitHub - rootfaiyaz/argus: A harness developed around inkling-2-mini for pentesting purpose · GitHub",
+      "summary": "Argus is an open-source terminal harness running Inkling-2-Mini via llama.cpp as a local coding and pentest agent with no API keys. A cold 32k-token prompt takes minutes to read, an append-only turn seconds, so it compacts at 32k and hard-stops at 48k.",
+      "ideas": [
+        "Argus runs Inkling-2-Mini through llama-server locally with no API keys or telemetry.",
+        "Append-only history plus frozen system prompt keeps the cached prefix byte-identical.",
+        "A cold 32k-token prompt takes minutes to read; an append-only turn takes seconds.",
+        "llama-server slot-save-path and ctx-checkpoints persist the KV cache across restarts.",
+        "Cache restore support is auto-detected from the first save, never probed.",
+        "Context is served at 100k tokens, compacted at 32k, and hard-stopped at 48k.",
+        "Tool output is capped at 8k tokens and paged through a read_output call.",
+        "Skills use progressive disclosure: only names and descriptions enter the prompt.",
+        "Skills are also discovered from .claude/skills and .agents/skills directories.",
+        "Anti-repetition sampling with DRY and repeat penalty stops model payload loops.",
+        "Truncated tool calls are rewritten into valid JSON to prevent server 500 errors.",
+        "A per-session engagement store tracks findings and coverage through compaction.",
+        "A self-review gate prevents the agent from quitting after its first finding.",
+        "The pentest profile assumes signed authorization and avoids destructive, DoS-style actions.",
+        "Browser automation runs through an ego-browser skill where the model writes its own scripts.",
+        "Bash commands that modify files are rerouted through edit_file with a visible diff.",
+        "install.sh can fetch the GGUF model, with IQ3_XXS as the default quant.",
+        "Serving flags: q8_0 KV cache, flash attention, batch 2048, ubatch 256, port 8010.",
+        "Sessions, KV caches, and memory persist under ~/.argus across restarts."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 80,
+      "rating_reason": "You get the harness internals you can reuse: byte-identical prompt prefixes for cache hits, llama-server KV slot save/restore, compaction thresholds, progressive-disclosure skills, truncated-call repair, and a pentest engagement tracker that survives compaction.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-03T16:33:42.880524",
+      "image_url": "https://opengraph.githubassets.com/72efb116a585c12b09ce8c3c4cfe2e7462b1ad6067655fe6ac5bc9035b8a32fe/rootfaiyaz/argus",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "A harness developed around inkling-2-mini for pentesting purpose - rootfaiyaz/argus"
+    },
     {
       "id": 8384,
       "source_id": 4,
