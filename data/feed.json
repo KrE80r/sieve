@@ -1,7 +1,269 @@
 {
-  "updated_at": "2026-12-04T12:00:00.660534+00:00",
-  "total_items": 836,
+  "updated_at": "2026-12-04T13:00:00.347435+00:00",
+  "total_items": 846,
   "items": [
+    {
+      "id": 8421,
+      "source_id": 34,
+      "original_url": "https://jhm.nz/blog/eufy-2k-enhanced/",
+      "title": "Enhancing Eufy's cheap 2K cameras",
+      "summary": "Custom firmware patches Eufy's running binary so HomeKit, RTSP, and SD recording run concurrently, with 2K, HEVC, 48 kHz audio, plain MP4, ONVIF, and HomeKit Talk. Installation hijacks the update client with a fake Eufy cloud and flashes only the application partition.",
+      "ideas": [
+        "RTSP and HomeKit normally share H.264 encoder; two encoders enable concurrency",
+        "T31X hardware encoder supports HEVC although Eufy does not use it",
+        "Plain MP4 SD recordings can be downloaded over Wi-Fi without removing card",
+        "Installer spoofs Eufy cloud and flashes application partition via MD5-checked update",
+        "Firmware falls back to stock streaming after failed health checks"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 93,
+      "rating_reason": "Patching Eufy's process in memory to run HomeKit, RTSP and SD recording concurrently, plus HEVC, 48 kHz audio, plain MP4, ONVIF, and HomeKit Talk; install details and exact instruction rewrites are included.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T23:22:33.178162",
+      "image_url": "https://jhm.nz/assets/social-preview.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "White jhm logo on a dark background"
+    },
+    {
+      "id": 8420,
+      "source_id": 34,
+      "original_url": "https://james-carr.org/posts/2026-12-03-earning-the-201-group-commit-in-ankusa/",
+      "title": "Earning the 201: Group Commit in Ankusa",
+      "summary": "Ankusa implements webhook group commit with per-partition Elixir batchers, a single sequencing writer, and a dedicated WAL syncer. Groups cap at 4 MiB or 1,024 records, writes use sync: false, and acknowledgements wait for fsync while failed syncs fence and remove unacknowledged groups.",
+      "ideas": [
+        "One writer drains mailbox calls into groups capped by bytes and records.",
+        "Dedupe keys are revalidated centrally before sequence assignment.",
+        "Failed syncs fence writes and delete every unacknowledged group.",
+        "Queue limits reject excess webhooks with 503 before storage.",
+        "An empty partition admits a record exceeding the aggregate byte limit.",
+        "Durable acknowledgements preserve at-least-once delivery semantics."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the concrete Elixir/OTP control flow, queue limits, WAL visibility boundary, dedupe race handling, and crash/fsync recovery path for turning webhook batches into durable 201 acknowledgements.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T23:20:25.256551",
+      "image_url": "https://james-carr.org/images/ankusa-sketch-group-commit.jpg",
+      "image_width": 1440,
+      "image_height": 1080,
+      "image_alt": ""
+    },
+    {
+      "id": 8419,
+      "source_id": 34,
+      "original_url": "https://healeycodes.com/fingerprinting-chess-players-by-their-move-timings",
+      "title": "Fingerprinting Chess Players by Their Move Timings",
+      "summary": "Andrew Healey trained small transformers to fingerprint unseen titled chess players from 20 blitz games using move and clock features. Under time-ordered tests with no shared opponents, the combined model identified players 75.5% of the time.",
+      "ideas": [
+        "Titled-player clock-only identification reaches 34.1% among 1,490 unseen players.",
+        "Fair tests require unseen players, ordered games, and no shared opponents.",
+        "Move order boosts clock identification from 9.9% to 23.4%.",
+        "Fast and premove-driven play carries strongest clock signal.",
+        "Combined move/clock model reaches 75.5%, beating move-only 51.5%."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the full transformer design, exact clock and move features, and fair test controls; results include 34.1% clock-only and 75.5% combined identification, plus clock signal persisting into endings.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T23:15:39.278358",
+      "image_url": "https://healeycodes.com/posts/fingerprinting-chess-players-by-their-move-timings/og.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": ""
+    },
+    {
+      "id": 8418,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/seventy-eight-tokens-and-a-ceiling-of-102/",
+      "title": "DeepSeek’s 748B Model at 78.76 Tokens a Second on One RTX 4090. The Memory Ceiling Is About 102.",
+      "summary": "Gautam Parab analyzes Axel Labs' one-RTX-4090 DeepSeek-V4.1-Flash run by deriving throughput from MoE expert bandwidth. Its key figures are a ~102-token DDR5 ceiling, a ~14-token PCIe-offloading cap, and 42.81 tokens per second on short requests.",
+      "ideas": [
+        "EPYC 9534 DDR5 bandwidth sets ~102 tok/s ceiling",
+        "Each decoded token reads 8.49B params = 4.51GB",
+        "PCIe 4.0 expert shipping caps decode near 14 tok/s",
+        "Speculation distinct experts grow from 6 to 29.1",
+        "Short requests pooled at 42.81 tok/s vs filmed 78.76",
+        "Prefill of 127,993 tokens delayed first token 196.9s"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading the full piece shows how MoE expert bandwidth yields a ~102-token ceiling, why 4.51 GB/token keeps PCIe offloading near 14 tokens/s, and how speculation costs grow with distinct routed experts.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T23:14:23.731977"
+    },
+    {
+      "id": 8417,
+      "source_id": 34,
+      "original_url": "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/",
+      "title": "If you use Tokio, you should override the default allocator",
+      "summary": "A Rust/Tokio service cut Ion serialization median latency by over half by replacing glibc with jemalloc after production profiling exposed cross-thread allocator contention. In a synthetic cross-thread test, glibc handled 32 requests/s versus jemalloc's 85, while same-thread throughput was much closer.",
+      "ideas": [
+        "Tokio task migration can make cross-thread frees dominate allocator contention.",
+        "Production flame graphs showed allocator frames beneath 63% of Ion samples.",
+        "Cross-thread benchmarks exposed glibc's roughly 2.5-times throughput deficit.",
+        "jemalloc reduced median serialization latency over 50% and p99 about 40%.",
+        "Allocator tuning did not eliminate intermediate Ion tree allocation costs."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn how to diagnose cross-thread allocator contention in Tokio, reproduce it with producer-consumer benchmarks, and connect flame-graph samples to allocator internals, including practical configuration and profiling caveats.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T23:06:57.711059"
+    },
+    {
+      "id": 8416,
+      "source_id": 34,
+      "original_url": "https://caseywest.com/designed-for-flexibility-part-5-three-regions-and-a-stockout/",
+      "title": "Designed for Flexibility, Part 5: Three Regions and a Stockout",
+      "summary": "A Gemma-2B LoRA fine-tune remained pending after GKE refused L4 Spot capacity across three regions for about 36 hours, despite capacity-advice scores of 0.90. The remedy records refusals in a ledger and probes rungs live, with a 0.05 floor and 30-minute half-life suppressing dry zones.",
+      "ideas": [
+        "A 0.90 obtainability score stayed unchanged through 36 hours of allocator refusals.",
+        "Failure evidence recovers exponentially from a 0.05 floor with a 30-minute half-life.",
+        "Negative caching and live probes counter stale advisory capacity scores.",
+        "g2-standard-8 succeeded after g2-standard-4 requests were repeatedly refused.",
+        "Kueue admission, autoscaling, and GCS checkpoints formed a Spot-to-flex recovery ladder."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a concrete GKE capacity-planning failure analysis, Go scoring and evidence code, YAML parameters, and a pattern for turning allocator refusals into expiring negative-cache evidence.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T23:00:33.044037",
+      "image_url": "https://caseywest.com/images/posts/designed-for-flexibility-part-5-three-regions-and-a-stockout/hero.jpg",
+      "image_width": 2752,
+      "image_height": 1536,
+      "image_alt": ""
+    },
+    {
+      "id": 8415,
+      "source_id": 34,
+      "original_url": "https://britter.dev/blog/2026/12/03/nix-maven-bootstrap/",
+      "title": "Bootstrapping Apache Maven: Building Maven Without Maven",
+      "summary": "The article explains nix-maven-bootstrap, which compiles all 51 jars in Apache Maven's distribution from source with Nix. The hardest detail: its generated META-INF/plexus/components.xml for maven-compat is byte-identical to upstream's descriptor.",
+      "ideas": [
+        "Plexus utils is first jar; Nix compileDependencies explicitly flattens transitive declarations.",
+        "Sisu index requires annotation processing; without it annotated components are invisible.",
+        "maven-compat needs legacy components.xml generated by custom plexus-metadata-generator.",
+        "Modello and filter-resources run via setup hooks, not Maven plugins."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "Reading it shows exact Nix builder conventions, Maven reactor reassembly, setup hooks, annotation processing, and metadata generation used to build Maven without Maven.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T22:57:33.781081",
+      "image_url": "https://britter.dev/og/2026-12-03-nix-maven-bootstrap.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8414,
+      "source_id": 34,
+      "original_url": "https://blog.gopfert.eu/examples-in-prompts",
+      "title": "Don't Use Examples When Prompting Large Language Models",
+      "summary": "A 5,376-call experiment on 128 meals tests whether prompt examples bias Claude Haiku 5.5 and Sonnet 5.5 during multimodal structured extraction. Doubled versus halved examples shifted estimated energy by 13.9% and 8.5%, with 95% resampling intervals excluding zero.",
+      "ideas": [
+        "Prompt examples measurably bias LLM nutrient estimates, even when labeled wrong.",
+        "Doubling versus halving one example shifts estimated energy by up to 13.9%.",
+        "A Claude Code hook can block new example markers in rule files.",
+        "A distillation skill converts concrete discussion into mechanisms and consequences."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece provides a controlled prompting benchmark with paired resampling and runnable Claude Code hook and skill implementations, though the evidence covers only meal-image structured extraction.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T22:50:27.592293",
+      "image_url": "https://blog.gopfert.eu/images/examples-in-prompts-card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8413,
+      "source_id": 34,
+      "original_url": "https://blog.anaskhan.me/should-your-agent-have-an-agent",
+      "title": "Should Your Agent Have an Agent?",
+      "summary": "Anas Khan surveys four multi-agent coding topologies backed by Hermes, Anthropic, and Google/MIT postmortems and benchmarks. The Hermes single-run postmortem cost $19,302.59 across 1,393 descendants, with depth-2 sessions accounting for 65% of spend.",
+      "ideas": [
+        "Flat depth-1 sub-agents fit most multi-agent coding jobs.",
+        "Multi-agent setups underperformed single agents on SWE-bench.",
+        "DeLM blackboard improved scores up to +17.5 percentage points.",
+        "Nested depth-2 delegation drove 65% of Hermes run cost.",
+        "Google/MIT found single-agent gains vanish above 45% baseline."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "It hands you the verified Hermes $19k postmortem numbers, Google/MIT multi-agent threshold benchmarks, and copy-paste topology configs you won't find summarized elsewhere.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-04T22:48:22.371410",
+      "image_url": "https://cdn.hashnode.com/uploads/covers/624dca9b375c2653317a1bc3/2a115f8d-c048-42f3-940c-d4f44fc9533c.png",
+      "image_width": 1600,
+      "image_height": 900,
+      "image_alt": ""
+    },
+    {
+      "id": 8412,
+      "source_id": 4,
+      "original_url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+      "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+      "summary": "Rapid7 disclosed a delegation bypass in Zimbra Collaboration Suite that lets attackers retain mailbox access after password changes. The flaw (CVE‑2026‑137843) has a CVSS score of 8.1 and remains unpatched.",
+      "ideas": [
+        "The loginAs right can be granted via a script in a victim’s webmail session.",
+        "Delegation grant persists despite password reset and session revocation.",
+        "Four stored XSS flaws in Zimbra web clients enable the delegation exploit.",
+        "Calendar XSS flaws allow forged meetings, RSVP changes, and meeting cancellations without interaction.",
+        "CVE‑2026‑93648 is a high‑severity (9.3) stored XSS in Classic Scheduler.",
+        "Zimbra 10.1.22 only patches NGINX issues, leaving nine other flaws unaddressed.",
+        "Administrators should audit mailbox ACLs for unexpected loginAs entries.",
+        "Proof‑of‑concept exploits are publicly available on Rapid7’s GitHub repository.",
+        "Earlier SNMP injection (CVE‑2026‑73570) was used to plant web shells in Zimbra.",
+        "The highest‑scoring vulnerability (CVSS 9.8) concerns OnlyOffice document integration."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 82,
+      "rating_reason": "It shows how the loginAs delegation bypass works, the XSS chain that creates it, and the exact CVEs and remediation steps needed to protect Zimbra servers.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-04T22:32:17.323609"
+    },
     {
       "id": 8411,
       "source_id": 29,
