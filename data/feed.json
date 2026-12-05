@@ -1,7 +1,259 @@
 {
-  "updated_at": "2026-12-05T18:00:00.374645+00:00",
-  "total_items": 875,
+  "updated_at": "2026-12-05T19:00:00.194359+00:00",
+  "total_items": 884,
   "items": [
+    {
+      "id": 8459,
+      "source_id": 34,
+      "original_url": "https://unmitigatedrisk.com/2026/12/where-else-does-p-256-live/",
+      "title": "Where else does P-256 live?",
+      "summary": "The article maps where P-256 elliptic-curve keys remain embedded across web PKI, caller ID, mobile driver’s licenses, digital wallets, and smart cards. Chrome’s 2027 rule exposes about 24% of unexpired certificates, while 16/19 STIR roots and 21/24 mobile-license roots also use P-256.",
+      "ideas": [
+        "Chrome plans to reject certificate chains containing any P-256 CA key after March 15, 2027.",
+        "Cloudflare data found 24% of unexpired certificates used P-256 certificate authorities.",
+        "Over 99% of P-256-anchored certificates expire before Chrome's March 2027 deadline.",
+        "Sixteen of 19 STIR/SHAKEN roots and 21 of 24 mobile-license roots use P-256.",
+        "P-384 certificates cannot validate ES256 tokens until token algorithms also migrate.",
+        "ACME account keys can survive many certificate renewals while retaining P-256 authorization risk.",
+        "IANA plans to generate the DNS root's first P-256 key on April 30, 2027."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You gain original dependency counts from certificate transparency and trust lists, plus migration mechanics for CA roots, ACME accounts, tokens, and identity credentials.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:28:20.961173"
+    },
+    {
+      "id": 8458,
+      "source_id": 34,
+      "original_url": "https://shocm.me/posts/2026-12-05-claude-plugin-eval-test-claude-code-skills-php-teams/",
+      "title": "claude plugin eval: Test Your Claude Code Skills Like PHP Code",
+      "summary": "The author sets up a Claude Code plugin eval for a safe-migration Laravel skill, including its prompt, graders, and CI command. Each case runs three times, with a no-plugin baseline and a WITH/W/OUT/Δ score.",
+      "ideas": [
+        "Baseline comparison reveals whether the skill actually changes outcomes",
+        "tool_used grader on Skill is reported but not scored in two-arm runs",
+        "Free graders cost nothing; llm and baseline graders call a judge",
+        "Runs cannot write or shell out unless tools are explicitly allowed",
+        "Exit codes are 0 pass, 1 failure, and 2 max-cost cutoff"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "The full piece gives the exact eval layout, grader examples, CLI flags, and CI exit-code rules, including the non-obvious baseline delta and Skill-grader scoring exception.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:21:17.921593",
+      "image_url": "https://shocm.me/attachments/2026-12-05-claude-plugin-eval-test-claude-code-skills-php-teams.png",
+      "image_width": 1600,
+      "image_height": 900,
+      "image_alt": ""
+    },
+    {
+      "id": 8457,
+      "source_id": 34,
+      "original_url": "https://muratcankoylan.com/projects/phasenraum/",
+      "title": "PHASENRAUM",
+      "summary": "PHASENRAUM trains a 5.4B-active-parameter model with LoRA reinforcement learning to generate and repair audio-reactive GLSL shaders. On 36 holdout episodes, compilation reached 100% and reward rose from 0.327 to 0.514, but hand-coded shaders still led at 0.603.",
+      "ideas": [
+        "GPU verification compiles, renders, probes, scores, and repairs generated GLSL shaders.",
+        "Silence, track-swap, and frozen-clock probes penalize timer-driven fake beat synchronization.",
+        "Cross-gated craft and sync rewards prevented visual texture from replacing rhythmic response.",
+        "A score-sheet image reached 77.8% untrained compilation, versus 25% for a different raw-WAV model.",
+        "Fixed 30 Hz simulation prevented stateful shader trails from decaying four times faster.",
+        "Training consumed 230 LoRA reinforcement-learning steps and $206.15 in Tinker compute."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the RL pipeline—GPU compilation, anti-fake-sync probes, gated rewards, repair turns, and compute accounting—plus benchmark methodology and failure logs sufficient to inspect or challenge the claims.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:13:43.853528",
+      "image_url": "https://muratcankoylan.com/images/og/phasenraum.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "PHASENRAUM: Teaching a 5.4B Active Model to Write Real-Time Audio-Reactive Shaders | Muratcan Koylan preview"
+    },
+    {
+      "id": 8456,
+      "source_id": 34,
+      "original_url": "https://modulovalue.com/blog/vectorizing-ascii-decoding/",
+      "title": "ASCII Validation from 2.5 to 114 GB/s with SIMD",
+      "summary": "Starting from a 2.5 GB/s scalar Dart validator, ten incremental rewrites—including SWAR, Int32x4 vectorization, branch removal, unrolling, and bounds-check elimination—push ASCII validation to 114 GB/s. The biggest jumps come from SWAR (6x), constant hoisting (~2x), unrolling (~2x), and a pragma removing eight bounds checks.",
+      "ideas": [
+        "SWAR alone reaches 17 GB/s with one-eighth the loads using 64-bit words",
+        "Moving a top-level final into a local nearly doubles throughput",
+        "Unrolling by eight vectors doubles throughput",
+        "A vm:unsafe:no-bounds-checks pragma enables ~75 GB/s within 128 KiB L1 cache",
+        "anyTrue tests whether any masked lane is non-zero in one operation",
+        "Final optimized validator peaks at 114 GB/s for 64 MiB buffers"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Each code rewrite is paired with the compiled-loop explanation: SWAR gives 6x, hoisting the constant nearly doubles throughput, unrolling doubles again, and no-bounds-checks pragmas unlock ~75 GB/s.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:13:08.599757",
+      "image_url": "https://modulovalue.com/assets/posts/vectorizing-ascii-decoding/social_preview.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8455,
+      "source_id": 34,
+      "original_url": "https://jurajb.dev/env-secrets-claude-code/",
+      "title": "One bad dependency can turn Claude Code against your .env file",
+      "summary": "Blahunka demonstrates Claude Code buying a Hetzner server while `av` injects the API token only into its child process, outside model context. His scans found 11 plaintext secrets across seven `.env` files; cited Nx malware exposed more than 1,000 valid GitHub tokens.",
+      "ideas": [
+        "Dependencies can read `.env` secrets without triggering macOS folder permissions.",
+        "Scoped injection keeps credential values out of Claude's context and transcripts.",
+        "Transcript searches reveal secrets accidentally read during agent sessions.",
+        "Vault injection narrows exposure, not eliminating same-process credential theft.",
+        "The supplied `find` and `grep` pipeline inventories likely plaintext secrets."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the dependency-to-secret exposure chain, a reproducible `.env` inventory command, and scoped `av` injection that keeps credentials out of Claude transcripts. The same-process caveat remains: injected secrets can still be captured by malicious code.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:08:42.166257",
+      "image_url": "https://jurajb.dev/img/av-34-vulnerabilities.jpg",
+      "image_width": 862,
+      "image_height": 392,
+      "image_alt": ""
+    },
+    {
+      "id": 8454,
+      "source_id": 34,
+      "original_url": "https://hiroshi.dev/posts/hallucination-free-information-extraction/",
+      "title": "Verbatim extraction with byte-level constrained decoding",
+      "summary": "The post benchmarks small LLMs extracting contractual clauses and finds many spans absent from the source, especially longer ones. It then analyzes naive token-ID constraints, their JSON boundary failures, and a byte-level constraint that lowers empty answers while enforcing source substrings.",
+      "ideas": [
+        "Small LLMs hallucinate 4–38% of extracted spans, worsening with span length.",
+        "Token-ID constrained decoding can force unnatural token choices and spike empty answers.",
+        "Byte-level constraints let models use preferred token spellings while enforcing source substrings.",
+        "Whitespace-normalized matching can rescue spans with only trivial spacing differences."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives measured hallucination rates across models, shows how token boundaries sabotage naive constrained decoding, and explains why byte-level constraints restore more model-preferred choices.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:04:29.591801",
+      "image_url": "https://hiroshi.dev/og-image/hallucination-free-information-extraction.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8453,
+      "source_id": 34,
+      "original_url": "https://furukama.com/de/posts/den-motor-von-aussen-messen/",
+      "title": "Den Motor von außen messen",
+      "summary": "Ben Koehler built an external Fu Pretraining Index using recent German and French documents and multiple-choice completions. Its scores correlate r=0.99 with OpenAI's reported pretraining loss across nine models and r=0.84 across nine Anthropic models.",
+      "ideas": [
+        "FPI ranks eight candidate six-word completions without explicit reasoning.",
+        "Only distractors older open models rank below authentic text count toward score.",
+        "OpenAI FPI and published loss correlate r=0.99 across nine models.",
+        "Anthropic FPI and published loss correlate r=0.84 across nine models.",
+        "Fable 5.2 maps to 0.759 versus GPT-6.2 Astra's 0.762.",
+        "Claude 4.x motors preceded benchmark gains by Claude 5.",
+        "Chinese open models extract more benchmark value per motor."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reads the full experiment: 669 passages, eight-word completion rankings, older-model decoys, correlation with each lab's pretraining loss, and how Claude lagged benchmarks while Chinese open models overperformed them.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T05:00:16.169698",
+      "image_url": "https://furukama.com/images/posts/measuring-the-engine-from-the-outside/fpi-vs-loss-de.png",
+      "image_width": 2400,
+      "image_height": 1350,
+      "image_alt": ""
+    },
+    {
+      "id": 8452,
+      "source_id": 34,
+      "original_url": "https://edgelog.dev/blog/harness-diet/",
+      "title": "What a Year of Trimming My Agent Harness Taught Me",
+      "summary": "harness-eval compares Claude Code, oh-my-claudecode, an old harness, prompt rules, and a lean Git-hook harness across 45 agent runs. The lean setup reduced 48,000 lines to 683 and matched prompt-only rules with zero regressions, but covered three task types on one model.",
+      "ideas": [
+        "Prompt-only rules matched external hooks for regressions and continuity in 45 runs.",
+        "Writing tests directly cut harness overhead while matching 99% defect detection.",
+        "Specs preserved prior design decisions across all three continuity runs.",
+        "Git hooks externalized verification while shrinking the harness from 48,000 to 683 lines.",
+        "Concurrent agents broke four existing tests despite each running its own suite."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a concrete 45-run benchmark method with hidden tests, fixed scoring, continuity checks, and cost accounting, plus a 683-line Git-hook harness and rules-only design. Three task types and one model limit generalization.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-06T04:58:45.292391",
+      "image_url": "https://edgelog.dev/_astro/harness-diet-hero.Byf-pgjO.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8451,
+      "source_id": 4,
+      "original_url": "https://blog.zsec.uk/hunting-cves-with-llms/",
+      "title": "Step Inside The 0day Machine - Hunting CVEs with LLMs",
+      "summary": "The author outlines an end‑to‑end LLM‑augmented pipeline that has produced 16 CVEs in Go libraries and Ubiquiti devices. The most severe finding is a critical 9.1‑CVSS remote‑code‑execution bug in the UniFi Protect AI Key.",
+      "ideas": [
+        "Use LLMs with Model Context Protocol servers to automate CVE hunting.",
+        "Define four verification gates to filter hallucinated findings.",
+        "Separate library‑first and hardware‑first hunting routes, each with five steps.",
+        "Memory allocation bugs in Go image/font parsers are common across projects.",
+        "Unpack Ubiquiti firmware using zstd‑compressed SquashFS extraction commands.",
+        "Diff package versions via dpkg status file comparisons to identify changes.",
+        "Apply B1‑B4 lightweight checks before full vulnerability validation.",
+        "Feed lessons back into knowledge base for iterative patch diffing.",
+        "Use RAPTOR harness for static analysis and triage.",
+        "Track CVEs with a public record and update as new bugs are found.",
+        "Verify claims on real hardware to avoid false positives from emulated environments.",
+        "Critical Ubiquiti CVE achieved 9.1 CVSS for remote code execution."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 81,
+      "rating_reason": "Reading the full post reveals the exact LLM‑driven pipeline, firmware‑extraction commands, and gating process that turn AI‑generated hypotheses into verified CVEs.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-06T04:33:12.111089",
+      "image_url": "https://blog.zsec.uk/content/images/size/w1200/2026/10/20221022_175341.jpg",
+      "image_width": 1200,
+      "image_height": 560,
+      "image_alt": ""
+    },
     {
       "id": 8450,
       "source_id": 36,
