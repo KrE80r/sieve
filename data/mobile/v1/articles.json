@@ -1,11 +1,188 @@
 {
   "schema_version": 1,
-  "sequence": 2502,
-  "revision": "sha256:4fa60328350b3e836f469810736a95aa9cf0795ed5c1012a35030470e198a2e7",
-  "generated_at": "2026-12-05T07:20:07.256226+00:00",
+  "sequence": 2503,
+  "revision": "sha256:3f6a53bd0aed66eb7104d8a1dc64c6c82428281fdafd0bcfcdf5e272a2b8101f",
+  "generated_at": "2026-12-05T08:00:00.224125+00:00",
   "complete": true,
-  "total_items": 807,
+  "total_items": 815,
   "items": [
+    {
+      "article_id": "article:8449",
+      "original_url": "https://www.gilesthomas.com/2026/12/gradscaler-implosion-nans-from-filtered-nans",
+      "title": "The GradScaler implosion: how filtered-out NaN gradients became NaN weights",
+      "summary": "A weight-tied model trained with AMP had every parameter norm finite through step 17,186, then NaN simultaneously. The post traces GradScaler loss scaling, inf/NaN filtering, backoff, and growth behavior that can turn filtered NaN gradients into NaN weights.",
+      "rating": 85,
+      "rating_reason": "The full piece gives the norm logging around step 17186 and the GradScaler scale/backoff mechanics behind an all-at-once NaN weight transition.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:56:16.506040+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:56:16.506040+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8448",
+      "original_url": "https://vigji.github.io/blog/olmo-reward-seeking/",
+      "title": "Does RLVR make Olmo a reward seeker? No",
+      "summary": "A partial replication tests whether RLVR makes Olmo-3-32B-Think preferentially satisfy a grader after synthetic-document finetuning. On 800 plain coding answers per copy, no grader-ward gap appeared; naming any evaluator produced a roughly 1.3–1.7× post-RL preference shift.",
+      "rating": 85,
+      "rating_reason": "The full write-up provides a concrete contrastive-belief-update replication: corpus adaptation, 800-sample evaluation, bootstrap confidence intervals, checkpoint comparisons, and released artifacts. The narrow one-model, one-style experiment limits how far its negative result generalizes.",
+      "labels": [
+        "AI"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:52:14.739656+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:52:14.739656+00:00",
+      "image": {
+        "url": "https://vigji.github.io/blog/olmo-reward-seeking/writeup_fig3_named.png",
+        "width": 2224,
+        "height": 954,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8447",
+      "original_url": "https://vivekdhami.com/blog/model-version-provenance-inference-logs/",
+      "title": "Which weights answered this? Model version provenance in every inference log line",
+      "summary": "A guide builds per-request LLM provenance: one pod annotation, CI-resolved to an immutable HF commit SHA or OCI digest, drives both vLLM load args and X-Model-Artifact response headers. vLLM's response model field echoes only the first served-model-name, so middleware headers are the reliable carrier.",
+      "rating": 85,
+      "rating_reason": "Reading the piece yields the full Deployment YAML driving vLLM args from one annotation, the dozen-line async middleware module, the APIM Bicep diagnostic, and a KQL query joining headers to the LLM log on CorrelationId.",
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:52:12.813885+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:52:12.813885+00:00",
+      "image": {
+        "url": "https://vivekdhami.com/blog/model-version-provenance-inference-logs/index.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8446",
+      "original_url": "https://taisho.design/en/blog/zero-inline-styles-strict-csp",
+      "title": "What a strict CSP blocks in inline styles, and what it lets through",
+      "summary": "The author measured nine ways to apply inline styles under a style-src 'self' CSP across Chromium, Firefox, and WebKit, documenting which methods are blocked or allowed. The hardest fact: only el.style.left and CSSStyleSheet APIs pass without violations in all three engines.",
+      "rating": 88,
+      "rating_reason": "You’ll get a precise map of which JavaScript‑based style writes evade a strict style‑src CSP, plus measured browser differences and a reusable ESLint rule to enforce the pattern.",
+      "labels": [
+        "CyberSecurity"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:48:49.924486+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:48:49.924486+00:00",
+      "image": {
+        "url": "https://taisho.design/_app/immutable/assets/cover.Mq0sBHP3.png",
+        "width": 2400,
+        "height": 1260,
+        "alt": "TaishoDS Core"
+      }
+    },
+    {
+      "article_id": "article:8445",
+      "original_url": "https://lilting.ch/en/articles/tailscale-1-106-post-quantum-hybrid-handshake/",
+      "title": "What Tailscale v1.106 Post-Quantum Key Exchange Protects and What Remains Classical",
+      "summary": "Tailscale v1.106 adds ML-KEM-768 hybrid key exchange to WireGuard handshakes between v1.106+ peers with no configuration change, while control plane, signatures, certificates and SSH stay classical. A hybrid session reports \"hybrid-pq\" in tailscale status --verbose only when both ends run v1.106.4+.",
+      "rating": 87,
+      "rating_reason": "You get the Noise IKhfs token diff (e1/ekem1 over X25519), capability-version 152 gating with a panic-switch nodecap, the v1.106.4 status labels, and a precise inventory of what stays classical (control plane, Ed25519 signatures, cert, SSH) verified against named commits.",
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:36:27.889735+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:36:27.889735+00:00",
+      "image": {
+        "url": "https://lilting.ch/og/images/tags/security.ogp.jpg",
+        "width": 1200,
+        "height": 630,
+        "alt": "What Tailscale v1.106 Post-Quantum Key Exchange Protects and What Remains Classical | lilting channel"
+      }
+    },
+    {
+      "article_id": "article:8444",
+      "original_url": "https://grison.me/2026/12/04/kotlin-to-rust-paraige/",
+      "title": "Paraige - App rewrite from Kotlin to Rust",
+      "summary": "Grison used Fable 5.2 and Opus 5.5 to plan and implement Paraige, a Rust/GPUI rewrite of a Kotlin/Spring finance app using a 32-module plan. Replacing materialized views with an in-memory snapshot cut daily valuation from 3.4 seconds to 4.5 milliseconds on a million-transaction benchmark.",
+      "rating": 85,
+      "rating_reason": "You get a concrete agent-development protocol, Rust constraints that reduced compiler friction, transcript-derived error counts, and benchmarks comparing SQLite with in-memory snapshots, plus candid build-time and disk-cost measurements.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:28:48.486657+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:28:48.486657+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8443",
+      "original_url": "https://glaforge.dev/posts/2026/12/04/reviving-bluesky-topic-trends-with-gemini-decision-1-antigravity-and-cloud-run/",
+      "title": "Reviving My 🦋 Bluesky Topic Trends App with Gemini Decision 1, Antigravity, and Cloud Run",
+      "summary": "Laforge rebuilt his Bluesky topic-trends prototype as a Micronaut 5/Java 25 streaming service on Cloud Run, combining Jetstream, Gemini Decision 1, LangChain4j, SSE, and six D3.js views. The exact-DBSCAN rewrite reportedly preserves cluster assignments while cutting 4,000-post runs from 1.1–1.6 seconds to 19–28 milliseconds.",
+      "rating": 88,
+      "rating_reason": "You get a runnable streaming design, Gemini safety-batch bisection, and the exact DBSCAN rewrite with Cauchy–Schwarz pruning and parity tests: 4,000 posts cluster in 19–28 ms versus 1.1–1.6 seconds, with unchanged assignments.",
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:27:51.738140+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:27:51.738140+00:00",
+      "image": {
+        "url": "https://glaforge.dev/img/bluesky/revival-banner.jpg",
+        "width": 1376,
+        "height": 768,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8442",
+      "original_url": "https://chrisbanes.me/posts/gpu-power-not-just-jank/",
+      "title": "Measuring GPU power, not just jank",
+      "summary": "Chris Banes profiles Haze Glass merged-container GPU power on a Pixel 8a, showing containers can nearly double GPU power while frame timing stays normal. After optimization PRs, two-member power fell from 103.3 mW to 79.5 mW and four-member power from 144.5 mW to 106.9 mW.",
+      "rating": 88,
+      "rating_reason": "Provides reproducible Perfetto and Macrobenchmark configuration for ODPM GPU rails, plus practical Android pitfalls such as unit mismatches, thread-slice counting, and paired-build comparison.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-05T07:22:34.394729+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-04T07:22:34.394729+00:00",
+      "image": null
+    },
     {
       "article_id": "article:8441",
       "original_url": "https://ai.satyajit.si/articles/apple-neural-engine-m2-rtl",
