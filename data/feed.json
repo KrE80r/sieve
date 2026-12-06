@@ -1,7 +1,268 @@
 {
-  "updated_at": "2026-12-06T18:00:00.387860+00:00",
-  "total_items": 789,
+  "updated_at": "2026-12-06T19:00:00.185213+00:00",
+  "total_items": 799,
   "items": [
+    {
+      "id": 8483,
+      "source_id": 34,
+      "original_url": "https://vanja.io/anthropic-openai-cryptography/",
+      "title": "Found, Not Made",
+      "summary": "Anthropic and OpenAI disclosed that AI models found cryptographic weaknesses in mathematics underlying today's public-key cryptography, coordinating with NSA and CISA. The author's own testing shows all eleven lab hosts negotiate hybrid X25519MLKEM768, yet all still use P-256 server keys.",
+      "ideas": [
+        "Elimination argument points the weakness at factoring or discrete log, not symmetric ciphers or hashes",
+        "Chrome will stop trusting ECDSA P-256 CA keys from 15 March 2027",
+        "Six of eleven lab hosts chain through Google Trust Services' P-256 intermediate WE1",
+        "Hybrid X25519MLKEM768 keeps recorded sessions secure via the ML-KEM half if curves fall",
+        "Chrome's root program plans Merkle Tree Certificates; Chrome 150 supports ML-DSA in private PKI",
+        "A one-line openssl s_client pipeline reveals any host's certificate key types in seconds"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "Beyond the news summary you get a careful elimination argument narrowing the weakness to factoring or discrete logarithm, Chrome's P-256 deadline, and original TLS measurements of eleven lab hosts with a reusable openssl command.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T05:26:32.165341"
+    },
+    {
+      "id": 8482,
+      "source_id": 34,
+      "original_url": "https://tobilg.com/posts/duckdb-polyglot-input-dialects/",
+      "title": "Speaking other SQL dialects to DuckDB with the polyglot extension",
+      "summary": "Polyglot 0.7.0 adds a DuckDB parser-override extension that executes T-SQL, MySQL, PostgreSQL, BigQuery, Snowflake, and Spark input as DuckDB SQL per connection. A bind-time typed-division helper preserves PostgreSQL integer division, while untranslatable statements fail instead of being retried as native DuckDB.",
+      "ideas": [
+        "DuckDB 2.0 parser overrides translate dialects before native PEG parsing.",
+        "Per-connection settings enable mixed SQL dialects against one DuckDB database.",
+        "Bind-time typed division preserves source-dialect integer division semantics.",
+        "Prepared parameters retain identity through LIMIT reordering and translation.",
+        "Unsupported T-SQL and MySQL variables produce explicit translation errors.",
+        "Parser-hook extensions require an exact compatible DuckDB build."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the extension setup, parser-override flow, per-connection settings, prepared-statement code, and semantic traps such as integer division and NULL ordering.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T05:26:13.062778"
+    },
+    {
+      "id": 8481,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-failed-to-fetch-dynamically-imported-module-razor-class-library-blazor/",
+      "title": "Fix: Failed to fetch dynamically imported module when importing a JS module from a Razor class library in Blazor",
+      "summary": "A Blazor Razor class library’s JavaScript modules return 404 when the host consumes only its DLL instead of a project or package reference. On .NET SDK 10.0.302, ProjectReference and PackageReference produced HTTP 200; DLL-only references produced 404s, requiring a BLAZOR106-safe workaround.",
+      "ideas": [
+        "Plain DLL references omit Razor static-web-asset manifests, causing JavaScript and CSS 404s.",
+        "The _content path uses PackageId, not necessarily the assembly name.",
+        "Runtime manifests omit _content entirely for plain DLL references.",
+        "Copy tasks and PhysicalFileProvider serve collocated .razor.js without BLAZOR106.",
+        "DLL-only hosting loses fingerprinting, precompressed assets, and automatic scoped CSS imports."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a reproducible .NET 10 diagnosis showing how static-web-asset manifests, PackageId, and Razor SDK targets control JavaScript delivery, plus deployable fixes for DLL-only libraries.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T05:22:31.665412",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-failed-to-fetch-dynamically-imported-module-razor-class-library-blazor.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: Failed to fetch dynamically imported module when importing a JS module from a Razor class library in Blazor - Start Debugging"
+    },
+    {
+      "id": 8480,
+      "source_id": 34,
+      "original_url": "https://gshell.dev/blog/qwen4-35b-rtx-5060-ti/",
+      "title": "Qwen4-35B-A3B on two RTX 5060: llama.cpp, vLLM and Strata",
+      "summary": "Benchmarked Qwen4-35B-A3B across llama.cpp, vLLM NVFP4, and Strata on two 16GB GPUs for speed, context, concurrency, and agent tasks. Strata reads 233K tokens in 37.6-38.2s, NVFP4 in 49-51s; a GGUF plus n-gram draft profile rewrites a 4K file at 605 t/s.",
+      "ideas": [
+        "NVFP4 vLLM reads 233K tokens in ~50s vs 228s for prior default.",
+        "Strata reads 233K in ~38s and 421K in 78s.",
+        "Tensor split is 18% faster than layer split in VRAM.",
+        "vLLM requires fixed KV cache memory and a 512-token prefill step.",
+        "GGUF q4_0 KV reaches full 262K at no measurable speed cost.",
+        "MTP plus n-gram drafting yields 605 t/s rewriting a 4K file.",
+        "Qwen4 solved 29 of 30 core agent tasks on best profile.",
+        "High effort uses 2-4x more reasoning tokens with no grade gain."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "It gives working engine and quant recipes, day-0 vLLM KV-accounting workarounds, per-client missing-medium-effort fixes, and speculative-decoding tweaks yielding 605 t/s file rewrites, with agent-task results across four clients and engines.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T05:01:12.080710",
+      "image_url": "https://gshell.dev/blog/qwen4-35b-rtx-5060-ti/og.jpg",
+      "image_width": 1200,
+      "image_height": 504,
+      "image_alt": "Cover image for “Qwen4-35B-A3B on two RTX 5060: llama.cpp, vLLM and Strata”"
+    },
+    {
+      "id": 8479,
+      "source_id": 34,
+      "original_url": "https://fzakaria.com/2026/12/05/huge-binaries-one-code-model-to-rule-them-all",
+      "title": "Huge binaries: one code-model to rule them all",
+      "summary": "Farid Zakaria describes a new progressive x86-64 code-model for binaries exceeding 2GiB of .text, built around multiple GOTs, zero-register thunks, and section demotion. Code chunks use a nearby GOT roughly every 1.5GiB, while only calls crossing 2GiB pay a six-byte indirect thunk.",
+      "ideas": [
+        "-mcmodel=large adds movabs GOT computations and >20% microbenchmark regressions.",
+        "Multiple GOTs keep every code chunk within ±2GiB of its GOT.",
+        "Zero-register thunks use GOT indirect jumps, clobbering no registers.",
+        "32-bit relocations demote touched large sections into small regions.",
+        "TLS loads work because each TPOFF GOT stays within 2GiB."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "It gives the progressive model's concrete mechanisms—partitioned GOTs, zero-register thunks, and section demotion—alongside the actual limitations and code-generation costs that make plain -mcmodel=large unusable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T04:59:04.419465"
+    },
+    {
+      "id": 8478,
+      "source_id": 34,
+      "original_url": "https://explainanalyze.com/p/mysql-replication-part-3-what-stops-a-replica-and-the-fixes-that-hold/",
+      "title": "MySQL Replication, Part 3: What Stops a Replica, and the Fixes That Hold",
+      "summary": "A MySQL 8.4.13 lab reproduces stopped replicas from direct writes, drift, and purged logs, then compares repairs. Injecting empty transaction 5b0653b9-e232-11f1-b16c-52e853ecb9cb:1 cleared the failover error without changing rows.",
+      "ideas": [
+        "root can insert despite read_only and create an errant GTID",
+        "Deleting duplicate row with sql_log_bin=0 does not remove errant GTID",
+        "Skipping update transaction can cause permanent replica checksum drift",
+        "Targeted mysqldump with --replace repairs known drifted rows",
+        "Clone plugin records donor GTID set after file copy"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "It gives exact MySQL 8.4.13 replica failure diagnostics, GTID errant-transaction propagation, and repairs that avoid silent drift.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T04:57:01.874803",
+      "image_url": "https://explainanalyze.com/p/mysql-replication-part-3-what-stops-a-replica-and-the-fixes-that-hold/cover_hu_f756eca70e7e7a71.jpg",
+      "image_width": 1200,
+      "image_height": 670,
+      "image_alt": ""
+    },
+    {
+      "id": 8477,
+      "source_id": 34,
+      "original_url": "https://doug.sh/posts/qwen4-35b-a3b-r9700-benchmarks/",
+      "title": "Running Qwen4-35B-A3B at 1M Context on Two Radeon AI PRO R9700s",
+      "summary": "The author benchmarks Qwen4-35B-A3B at up to 950K-token prompts on two Radeon AI PRO R9700s using the radiance 2.5.0 engine and publishes a full Docker/YAML/systemd setup. At 950K tokens prefill ran about 7,900 tok/s, reading roughly 700,000 words in two minutes.",
+      "ideas": [
+        "Drafter at 7 speculative tokens changed greedy output on 11 of 16 prompts (radiance issue 816)",
+        "Raising checkpoint-slots from 32 to 128 restored cache hits for twelve concurrent agent sessions",
+        "TP4 cannot split the merged drafter; two TP2 pairs gave 55% more total output",
+        "Radiance's lossy 6-bit TP wire format recovered prefill speed lost to four-card synchronization",
+        "max-num-batched-tokens 8192 fails at 1M context with a QSA score-plane sizing error",
+        "Disabling the drafter on tool-heavy agent traffic yielded 14% more output and faster first token"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece gives the complete runnable config plus measured pitfalls: the drafter hurting tool-heavy agent traffic, checkpoint-slot counts that restore cache hits, and TP4's drafter limitation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T04:55:25.124569",
+      "image_url": "https://doug.sh/images/og/qwen4-35b-a3b-r9700-benchmarks.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Running Qwen4-35B-A3B at 1M Context on Two Radeon AI PRO R9700s"
+    },
+    {
+      "id": 8476,
+      "source_id": 34,
+      "original_url": "https://blog.victorsilva.com.uy/aws-credential-daemon-ai-agents/",
+      "title": "AWS Credential Daemon: Scoped AWS Credentials for AI Agents",
+      "summary": "The author installed and exercised AWS Credential Daemon (credsd) on macOS, configuring scoped IAM boundaries for an AI coding agent. Sessions are limited to one hour and boundary files must stay under 2,048 bytes.",
+      "ideas": [
+        "Boundary policies enforce effective permissions via sts:GetScopedCredentials.",
+        "Reading a credential is never gated, allowing an agent to obtain the human token for an hour.",
+        "The daemon logs config drift and blocks service until revalidation with approval."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You’ll get exact install commands, policy JSON, and step‑by‑step CLI tests that prove how boundary policies limit an AI agent’s AWS permissions and where the daemon still leaks credentials.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T04:50:08.669120",
+      "image_url": "https://blog.victorsilva.com.uy/assets/images/previews/aws-credential-daemon-ai-agents.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8475,
+      "source_id": 34,
+      "original_url": "https://blog.hagebols.com/posts/action-led-strip-follows-the-screen/",
+      "title": "A €7.98 LED strip from Action now follows my kids' screens",
+      "summary": "The author reverse-engineered a Battletron Tuya LED strip and built a SignalRGB plugin plus Rust daemon for Raspberry Pi. It supports 16 color segments, while optimized Wayland sampling reduced compositor CPU from 16.8% to 6.0%; each power-up still required one Tuya cloud handshake.",
+      "ideas": [
+        "Battletron strips expose a Tuya UDP protocol on port 40001.",
+        "Frames reliably support 16 segments; 32 or 72 can hang the controller.",
+        "Wayland edge sampling cut Raspberry Pi compositor CPU from 16.8% to 6.0%.",
+        "Local operation still needs one Tuya cloud handshake after each power-up.",
+        "Smart Life QR login exposes the strip’s local key for script-based pairing.",
+        "The controller board may use a BK7231N targeted for OpenBeken flashing."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the UDP handshake and frame format, a Rust frame builder, screen-to-16-segment mapping logic, and reproducible CPU measurements, plus a concrete plan to eliminate the strip’s mandatory cloud dependency.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T04:45:42.901537"
+    },
+    {
+      "id": 8474,
+      "source_id": 34,
+      "original_url": "https://be7a.de/where-the-code-lands/",
+      "title": "It depends where the code lands",
+      "summary": "Deep dive into how byte-level placement of a Cranelift-compiled sieve loop changes performance across Zen 3, Zen 4, Zen 5, and Emerald Rapids. Zen 5 indexes branch entries by bit 8, bit 1, and XOR of pairs 7-6, 5-4, 3-2, colliding je/ja entries raising je mispredicts from 0.5% to 6.5%.",
+      "ideas": [
+        "Same instructions vary 3.96 to 6.5 cycles per trip solely by starting offset",
+        "Zen 5 predicts je poorly at 6.5% when sharing an entry with ja",
+        "Emitter shrinks loops 123 to 117 bytes with no algorithmic change",
+        "Branch predictor indexes addresses without knowing instruction boundaries",
+        "Line-crossing inner loops add one fetch chunk per trip on Zen 3",
+        "Best compromise offset is byte 29, 2% above Zen 5's best"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "You'll get Zen 5's reverse-engineered predictor-index bits and exact address pairs where je and ja collide, with offset-by-offset cycle and mispredict data reproducible on your cores.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-07T04:42:19.669672",
+      "image_url": "https://be7a.de/where-the-code-lands/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The same Wasmtime change makes the sieve benchmark 31% faster or 45% slower, depending on where its function starts in a 64-byte line."
+    },
     {
       "id": 8473,
       "source_id": 7,
