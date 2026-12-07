@@ -1,7 +1,156 @@
 {
-  "updated_at": "2026-12-07T19:00:00.175143+00:00",
-  "total_items": 767,
+  "updated_at": "2026-12-07T20:00:00.273659+00:00",
+  "total_items": 773,
   "items": [
+    {
+      "id": 8505,
+      "source_id": 34,
+      "original_url": "https://signal11.io/blog/2026-12-07-omega-cves/",
+      "title": "No User-Agent, No Worries",
+      "summary": "Signal 11 disclosed three critical Omega 5000 flaws: a missing-User-Agent auth bypass, unrestricted PHP logo upload, and 2FA endpoint command injection. Proofs of concept use curl requests and the listed fixes ship in versions 10.8.2, 10.10.0, 10.11.0 and above.",
+      "ideas": [
+        "Omitting User-Agent skips Omega 5000's authentication check due to PHP condition logic.",
+        " Logo upload accepts attacker-controlled extensions; omit submit to skip image validation.",
+        "SMS 2FA endpoint concatenates user input into shell_exec without escaping.",
+        "Unauthenticated command injection writes output into a web-served file.",
+        "Operators should patch, remove internet exposure, and audit logs for missing User-Agent requests."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "The full piece gives PHP snippets, curl proofs of concept, Git history, impact notes, and operator checks for three chained Omega 5000 vulnerabilities.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T06:00:37.827388",
+      "image_url": "https://signal11.io/_astro/blog-placeholder-3.vOYNv1So.jpg",
+      "image_width": 3200,
+      "image_height": 1312,
+      "image_alt": ""
+    },
+    {
+      "id": 8504,
+      "source_id": 34,
+      "original_url": "https://psrikanthm.github.io//emudhra-certs/",
+      "title": "Broken Trust",
+      "summary": "A fictionalized account traces eMudhra’s weak intermediate-CA keys to a migration script that retained one byte of each private key, enabling forged certificates and credential theft. Eight CAs reduced P-384 private keys to 255 possibilities, though Chrome’s Certificate Transparency checks would have blocked the attack.",
+      "ideas": [
+        "A one-byte truncation in an HSM migration script created exploitable intermediate-CA private keys.",
+        "Eight affected eMudhra CAs reduced P-384 private keys to only 255 possibilities.",
+        "CCADB disclosure enabled systematic scanning for publicly exposed weak intermediates.",
+        "Chrome’s default Certificate Transparency checks would have rejected the forged certificate."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn how a CA migration bug became a TLS impersonation chain: truncated HSM-exported keys, cross-signed intermediates, DNS redirection, and browser acceptance. Certificate Transparency is shown as the control that breaks the chain.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:52:10.641218"
+    },
+    {
+      "id": 8503,
+      "source_id": 34,
+      "original_url": "https://olivernguyen.io/w/json.shorten/",
+      "title": "Shortening a JSON log line without breaking it",
+      "summary": "An interactive Go design shortens oversized JSON log lines without exceeding a byte budget, preserving important fields and valid JSON. It uses containerd's 16 KB stdout-record boundary, safe UTF-8 and escape cuts, head-and-tail retention, and water-filling under 64/256 KB limits.",
+      "ideas": [
+        "containerd fragments stdout records beyond 16 KB",
+        "Budgeted rendering preserves valid JSON and exact byte limits",
+        "String cuts avoid broken UTF-8, escapes, and surrogate pairs",
+        "Containers recursively retain children from both ends",
+        "Water-filling shrinks large children while preserving minimum floors",
+        "Field tiers protect trace context before payloads and errors"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get an implementable Go renderer that preserves valid JSON under hard byte budgets, with safe UTF-8 and escape handling, recursive retention, water-filling, and production guidance for Kubernetes log pipelines.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:48:37.565330",
+      "image_url": "https://olivernguyen.io/og/base_hu_71bd403e3c2e8316.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Shortening a JSON log line without breaking it"
+    },
+    {
+      "id": 8502,
+      "source_id": 34,
+      "original_url": "https://memo.mx/posts/apple-intelligence-vs-gemma/",
+      "title": "Apple Intelligence vs. Gemma 4 on the same lab sheet",
+      "summary": "The author benchmarked Apple’s on‑device model against Google’s Gemma 4 (E2B/E4B) for extracting lab‑report tables. Apple ran 3–4× faster but produced zero perfect reports, while Gemma E4B achieved nine perfect reports with 16.6 s latency.",
+      "ideas": [
+        "Token caps caused hidden reasoning to consume ~927 of 1,131 tokens, truncating JSON output.",
+        "Disabling model reasoning drops exact‑row accuracy dramatically for both Gemma variants.",
+        "Deterministic OCR + binary classifier outperforms vision‑enabled LLM for table extraction."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full article reveals exact token‑budget failure modes, latency trade‑offs, and reproducible benchmark scripts for on‑device LLM vision pipelines that the summary omits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:40:55.787031"
+    },
+    {
+      "id": 8501,
+      "source_id": 34,
+      "original_url": "https://k5602.github.io/blog/toy-raft-typestate-consensus-core/",
+      "title": "toy_raft: a Rust sketch of the Go consensus core",
+      "summary": "toy_raft is a small Rust Raft core that pins interfaces and invariants before a production Go implementation. Its hardest limits include a u64 term saturating at MAX and wire appends bounded by L entries.",
+      "ideas": [
+        "Terms are logical epochs; wall time stays outside the core.",
+        "Rust typestate makes wrong-role events fail to compile.",
+        "A u64 term saturates instead of wrapping at MAX.",
+        "AppendReply stale and equal-term checks must stay ordered.",
+        "merge_entries truncates from the first mismatched index.",
+        "Snapshot install advances base, commit, and applied together."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives concrete Rust Raft construction details: the driver boundary, typestate roles, fixed-capacity logs, term saturation, and trap handling.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:31:02.219119",
+      "image_url": "https://k5602.github.io/share/post-toy-raft-typestate-consensus-core-59d63d34.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "toy_raft: a Rust sketch of the Go consensus core"
+    },
+    {
+      "id": 8500,
+      "source_id": 34,
+      "original_url": "https://junaidqadir.com/blog/denizen-run-android-flutter-apps-as-mac-apps/",
+      "title": "Denizen: run Android Flutter apps as real Mac apps",
+      "summary": "Denizen 0.1.0 runs Flutter-built Android apps as native Apple Silicon macOS processes and provides an emulator-free integration-test runner and adb-like device target. Its Dart runtime compatibility is narrow: Flutter 3.50.0 is bundled, and 64% of 390 sampled F-Droid apps used an unmatched Dart version.",
+      "ideas": [
+        "Denizen loads Flutter AOT Dart code into a macOS-native Flutter engine.",
+        "Android plugins and permissions use native macOS stand-ins.",
+        "Integration tests run as native processes with failure screenshots.",
+        "Test startup took zero seconds versus 10.2 seconds for a cold-booted emulator.",
+        "Memory was 78–104 MB versus 2.6–3.0 GB for the emulator.",
+        "Only Flutter 3.50.0 is bundled; 64% of sampled apps need another runtime.",
+        "Java/Kotlin apps, platform views, and Google Play Services remain unsupported."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn how Denizen loads Flutter's AOT Dart library into a macOS engine, implements Android-facing shims, exposes an adb-like test device, and where its runtime assumptions break.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:30:32.826314"
+    },
     {
       "id": 8499,
       "source_id": 34,
