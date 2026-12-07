@@ -1,7 +1,406 @@
 {
-  "updated_at": "2026-12-07T18:00:00.340337+00:00",
-  "total_items": 753,
+  "updated_at": "2026-12-07T19:00:00.175143+00:00",
+  "total_items": 767,
   "items": [
+    {
+      "id": 8499,
+      "source_id": 34,
+      "original_url": "https://gshell.dev/blog/claude-qwen-codex-local-llm/",
+      "title": "Claude Code, Qwen Code and Codex on the same local model",
+      "summary": "Claude Code, Qwen Code, and Codex CLI were benchmarked on identical local Qwen models via LiteLLM v1.111.0 with effort, tools, and permissions equalized. Scores: 88/90, 86, 82 core runs; but prompt tokens were 88K, 69K, 61K and deletion behavior differed 15/5/1 times.",
+      "ideas": [
+        "Qwen Code alwaysLoadTools raised MoE core score from 21 to 25 of 25",
+        "LiteLLM sends Claude Code and Codex via /v1/responses, bypassing chat-only effort fixes",
+        "Claude Code refused all 15 refactor runs; headless 'ask' blocked tests and rm",
+        "Identical weights and rules: Qwen Code deleted logs 15/15, Codex 1/15",
+        "Claude Code's 16.9K-token system prompt and 88K per run vs Codex's 12.2K and 61K",
+        "Failed tool calls over 105 runs: Codex 29, Claude Code 55, Qwen Code 63"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "The full piece hands you request logs behind a controlled agent benchmark: how each client silently changes reasoning effort, tool visibility, and headless permission handling, plus exact token, latency, and failed-tool-call counts over 315 runs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:21:33.072391",
+      "image_url": "https://gshell.dev/blog/claude-qwen-codex-local-llm/og.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Cover image for “Claude Code, Qwen Code and Codex on the same local model”"
+    },
+    {
+      "id": 8498,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-06.html",
+      "title": "Optimizing .NET: Day 6",
+      "summary": "A patch to .NET's XAttribute.ToString() adds a string.Concat fast path for unqualified attributes with printable-ASCII values free of \"&<>. Latency fell from 609.91 ns to 18.49 ns and allocations from 14,176 B to 96 B per attribute.",
+      "ideas": [
+        "Plain XML attributes can skip StringWriter/XmlWriter entirely via string.Concat",
+        "Fast path rejects xmlns, namespaced names, and values containing \"&<> or non-ASCII",
+        "EscapedLate control shows fallback path gains nothing, confirming guard correctness",
+        "Patched library pinned to dotnet/runtime commit deae2e32 for exact reproduction"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "The full fast-path condition, escape-character set, and BenchmarkDotNet before/after numbers for replacing XmlWriter in XAttribute.ToString(), with a reproducible benchmark pinned to a dotnet/runtime commit.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:19:01.176110",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-06.png?v=6b513c4b4ac187a7",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8497,
+      "source_id": 34,
+      "original_url": "https://dave.cheney.net/2026/12/07/avent-of-tinygo-go-inline",
+      "title": "Avent of TinyGo: //go:inline",
+      "summary": "TinyGo's //go:inline hint is shown to affect LLVM inlining differently across optimization levels. In TinyGo 0.45 with LLVM 22, -opt=z ignores it because minsize wins, while -opt=s expands the threshold from 50 to 325.",
+      "ideas": [
+        "TinyGo's inlinehint is overridden by minsize under -opt=z.",
+        "At -opt=s, //go:inline raises LLVM's threshold from 50 to 325.",
+        "TinyGo 0.45 defaults every target to size-oriented -opt=z.",
+        "At -opt=0, LLVM's inliner is disabled entirely."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get exact LLVM inliner thresholds across TinyGo optimization modes, including why minsize defeats inlinehint and where //go:inline materially changes binary-size tradeoffs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:12:49.774474"
+    },
+    {
+      "id": 8496,
+      "source_id": 34,
+      "original_url": "https://blok.storagebits.workers.dev/blog/sayo-rea/",
+      "title": "usb-rea on a 3-key Sayo macropad: recorded sequences, replayed, then an AI creation studio",
+      "summary": "Researchers reverse-engineered the undocumented Sayo O3C protocol and built 3-Key Studio, where Claude answers appear on the pad and its keys launch generated games. Frames use a 16-bit word-sum checksum; screen layers are 56 bytes, and persistence requires command 0x0d.",
+      "ideas": [
+        "Intercept WebHID reports and convert them into valid Linux usbmon captures.",
+        "Recover the O3C protocol’s 16-bit checksum across all 116 captured frames.",
+        "Replay modified frames through hidapi, verify echoes, and restore original key records.",
+        "Screen layers use 56-byte records; flash persistence needs command 0x0d.",
+        "Claude Code builds resumable, self-contained HTML apps controlled by three keys.",
+        "Speculatively prefetch next answers by app version and choice history."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full piece yields the WebHID interception and usbmon conversion method, the reverse-engineered 16-bit checksum and frame layout, replay implementation, and Claude Code workflow for building and revising pad-specific apps.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:04:44.646278"
+    },
+    {
+      "id": 8495,
+      "source_id": 34,
+      "original_url": "https://blog.tiltastech.com/projects/looped-qwen4-controlled-reanalysis/",
+      "title": "Did Looping Qwen 4 Actually Work? What Held Up (and What Didn’t) When We Re-Tested Properly",
+      "summary": "The author retrained a Qwen4-35B loop adapter and reran eight benchmarks with fair evaluation. At three passes, general accuracy tied stock at 82.6% versus 82.0% while structured planning and bug repair used about half the thinking tokens.",
+      "ideas": [
+        "Fair wrap-up prompt raised stock LiveCodeBench from 57.8% to 65.0%.",
+        "Removing layer LoRAs opened loop gates from 1.9% to 24.7%.",
+        "Three passes tied stock overall at 82.57% versus 81.98%.",
+        "Structured planning cut thinking tokens 48.9% at same 97.5% accuracy.",
+        "Open-ended math kept flat average tokens despite 24% median drop."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "It shows how to build the loop adapter, why removing layer LoRAs opens the gates, and how budget forcing changes benchmark outcomes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T05:04:18.288906",
+      "image_url": "https://blog.tiltastech.com/projects/looped-qwen4-controlled-reanalysis/01_qwen4_v22_controlled_reanalysis.png",
+      "image_width": 3438,
+      "image_height": 1680,
+      "image_alt": ""
+    },
+    {
+      "id": 8494,
+      "source_id": 34,
+      "original_url": "https://blog.gaborkoos.com/posts/2026-12-07-Your-Test-Clock-Is-Lying-to-You/",
+      "title": "Your Test Clock Is Lying to You",
+      "summary": "A Vitest 5.1.2 test suite demonstrates checkout-reservation expiration and delayed payment retries under fake time. `setSystemTime()` changes wall time without running work, while `advanceTimersByTimeAsync()` flushes promise continuations before firing due timers.",
+      "ideas": [
+        "`setSystemTime()` advances wall time without running scheduled callbacks.",
+        "Timer advancement moves both fake clocks and executes due callbacks.",
+        "`advanceTimersByTimeAsync()` flushes promise continuations before firing timers.",
+        "Copied `Date.now` references bypass Vitest’s global fake clock.",
+        "Import-time timestamps and singleton state invalidate pinned-time tests."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn the exact failure modes of Vitest fake timers: clock changes affect different APIs unequally, while async advancement, retained clock references, and import-time state create subtle test bugs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T04:59:01.230701"
+    },
+    {
+      "id": 8493,
+      "source_id": 34,
+      "original_url": "https://bengreenberg.dev/blog/your-mcp-server-can-pass-verification-without-the-skill-you-shipped-it-for/",
+      "title": "Your MCP server can pass verification without the skill you shipped it for",
+      "summary": "MCP Inspector 2.17.0 now rejects empty skill catalogs, yet still accepts a catalog containing the wrong valid skill. Two support-desk server builds demonstrate the gap, while per-skill JSON reports enable jq assertions in CI.",
+      "ideas": [
+        "Inspector 2.17.0 rejects empty catalogs with exit code 13 and skills_empty.",
+        "A catalog containing the wrong valid skill still passes verification.",
+        "CI can assert expected skill names from Inspector’s JSON reports using jq.",
+        "Misconfigured skill directories can silently produce empty catalogs.",
+        "Inspector 2.17.0 also patches a cloud-metadata request guard."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You learn why MCP skill verification can bless the wrong release, including Inspector’s exit-code behavior and a jq-based CI assertion for the expected skill set.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T04:56:27.610852"
+    },
+    {
+      "id": 8492,
+      "source_id": 34,
+      "original_url": "https://aliirz.com/eslint-stays-in-javascript",
+      "title": "ESLint is staying in JavaScript, so I timed the JavaScript fixes",
+      "summary": "The author benchmarks ESLint’s performance work, confirming a typed-array token index cut memory from 94.5 MB to 38.9 MB while end-to-end speed stayed near noise. On 744 files, --concurrency=auto cut runtime from 7.25 to 3.36 seconds; oxlint remained 5.8× faster with eight threads.",
+      "ideas": [
+        "Int32Array token indexes cut measured map memory from 94.5 MB to 38.9 MB.",
+        "Dense typed arrays fall back to Map beyond 32 characters per token.",
+        "ESLint auto-concurrency reduced a 744-file run from 7.25 to 3.36 seconds.",
+        "oxlint remained 5.8 times faster than threaded ESLint on identical rules.",
+        "Whole-run benchmarks rejected agent-proposed optimizations that only improved microbenchmarks.",
+        "An indexed loop beat for-of by roughly 3.5 times in V8.",
+        "ESLint releases since September improved median runtime by roughly eight percent."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 94,
+      "rating_reason": "You get a reproducible benchmark harness, the typed-array/Map tradeoff, whole-run measurements that reject microbenchmark wins, and concrete ESLint/oxlint and concurrency comparisons, including where reported gains vanished into noise.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T04:51:51.197193",
+      "image_url": "https://aliirz.com/images/eslint-js-speed-header.jpg",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_alt": ""
+    },
+    {
+      "id": 8491,
+      "source_id": 34,
+      "original_url": "https://alexander.holbreich.org/posts/2026/agent-session-tree/",
+      "title": "Pi's /tree and the KV cache: what going back in a session costs",
+      "summary": "Pi 1.8.0 stores sessions as a JSONL tree; the author measured KV-cache reuse after /tree moves against Qwen3.6-35B-A3B on llama.cpp. Jumping back to a labeled hub reused 17,924 tokens and took 5.9s versus 65s cold; /compact reset the prefix.",
+      "ideas": [
+        "Pi /tree reuses a 17,924-token prefix; first post-jump request takes 5.9s.",
+        "Compaction resets prefix cache; subsequent request reused 0 tokens.",
+        "Hybrid recurrent layers save checkpoints near prompt ends, killing mid-prompt cache reuse.",
+        "/compact leaves an 8,358-token cold prompt after 23,847 tokens before compaction."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the walk-edit-convert path construction, single-slot measurements across /tree and /compact, and why hybrid recurrent checkpoints prevent prefix reuse for mid-context edits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T04:51:09.473825",
+      "image_url": "https://alexander.holbreich.org/posts/2026/agent-session-tree/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8490,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/flung-8b",
+      "title": "FLUNG 8B: a language model that pulls 128 tokens out of noise at once, and what its 6.5 tokens per step counts",
+      "summary": "FLUNG 8B is a diffusion-style 8B language model that denoises 128-token blocks in parallel before caching each block for autoregressive continuation. Its reported 6.5 tokens per forward implies about 19.7 block-wide 8B passes per committed token, excluding extra cache work.",
+      "ideas": [
+        "Fixed-radius embeddings place the token-decodability boundary near t*=0.197.",
+        "The 6.5 tok/fwd metric counts block positions, not token latency.",
+        "Commit and prefill forwards are omitted from FLUNG's nfe_per_block tally.",
+        "Distillation cuts steps but initially reduces GSM8K and MATH accuracy.",
+        "DPO and GRPO restore the seven-benchmark mean from 41.4 to 56.8."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "The full piece reconstructs FLUNG’s sampler from released code, derives its decodability boundary, and audits benchmark accounting. It exposes omitted cache/prefill passes and explains why 6.5 tokens/forward is not an end-to-end latency comparison.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T04:48:49.297463",
+      "image_url": "https://ai.satyajit.si/articles/flung-8b/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
+    {
+      "id": 8489,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/anthropic-pretraining-loss-pacing",
+      "title": "Anthropic and OpenAI both published a pretraining loss curve, and they do not say the same thing",
+      "summary": "An analysis compares OpenAI's and Anthropic's published pretraining loss curves and AECI relationships using their embedded points. The reported exact ranges run from 0.986 to 0.732 for OpenAI and 0.3133 to 0.2246 for Anthropic.",
+      "ideas": [
+        "OpenAI's curve dips to 0.876 then rises to 0.902 for GPT-4.1/o3.",
+        "Anthropic's line plots lowest loss so far; four released models sit off it.",
+        "Published pace ratios vary heavily with floor, included points, and split date.",
+        "Loss-only limits invert capability ordering in 6 of 190 Anthropic model pairs."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "It independently rebuilds each lab's published loss points and shows pace ratios swing with the unpublished floor, selected points, and split date.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-08T04:48:48.894806",
+      "image_url": "https://ai.satyajit.si/articles/anthropic-pretraining-loss-pacing/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
+    {
+      "id": 8488,
+      "source_id": 4,
+      "original_url": "https://simonkoeck.com/writeups/google-formbox-django-template-rce",
+      "title": "How I Found an RCE on www.google.com | Simon Koeck",
+      "summary": "Simon Koeck exploited Google Formbox to turn unauthenticated form submissions into Python execution inside Google’s App Engine environment. The chain crossed SSTI, generator-frame introspection, a Datastore-scoped service-account token, and eval, with 58 cloud permissions exposed.",
+      "ideas": [
+        "A YouTube CSP exposed Formbox's separate App Engine backend at services.google.com/fb/.",
+        "Unauthenticated GET and POST routes revealed live form identifiers and validation behavior.",
+        "Django arithmetic and conditional tags executed, proving server-side template injection.",
+        "The csp_render tag compiled a second POST parameter without HTML escaping.",
+        "A pathlib.Path object exposed Formbox templates, system files, and embedded production credentials.",
+        "Path.iterdir returned a generator whose execution frame exposed pathlib's globals.",
+        "Django method-call rules allowed traversal from gi_frame and f_globals into sys.modules.",
+        "The form_meta Datastore record exposed other forms, protected settings, and integration secrets.",
+        "Garbage-collector introspection located a valid application credential among live Python objects.",
+        "Starting and rolling back a Datastore transaction refreshed the service account's access token.",
+        "The exposed service account held 58 granted permissions across major Google Cloud services.",
+        "A stored form_definition reached Python eval, converting Datastore write access into code execution.",
+        "A single-expression lambda payload chained imports, execution steps, and the expected field dictionary.",
+        "Deleting the Datastore and cache entries made the proof payload self-erasing after one request.",
+        "Rendered fields proved execution context with uid 99, gid 99, pid 4, and hostname localhost.",
+        "Potential internal Stubby access exceeded the measurable impact of exposed cloud permissions.",
+        "Google's fix rendered form answers as plain text on both affected domains.",
+        "The chain combined template injection, dangerous context objects, eval, and broad credentials.",
+        "Google accepted the report in five days and fixed it eight weeks after acceptance.",
+        "The bug bounty reward reached $75,000 for Tier 2 application impact.",
+        "Difference testing across missing, invalid, and valid form paths exposed the unauthenticated API structure.",
+        "Django blocked underscore-prefixed attributes and alters_data methods but permitted other callables.",
+        "Direct Path reads bypassed Django's template include-loader path restrictions.",
+        "The source read exposed production credentials independently of the garbage-collected token.",
+        "The author stopped before issuing internal Stubby calls, leaving that impact speculative."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 96,
+      "rating_reason": "You learn a complete SSTI-to-RCE chain: abusing Django template context, Python generator frames, garbage-collected credentials, Datastore writes, and eval-based form loading.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-08T04:36:20.776395",
+      "image_url": "https://simonkoeck.com/og/google-formbox-django-template-rce.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8487,
+      "source_id": 4,
+      "original_url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/",
+      "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+      "summary": "The article documents how threat actors leveraged the GTA VI launch to distribute fake cloud‑gaming services, installers, and cryptocurrency scams that deliver credential‑stealing malware. It reveals a 59‑account GitHub operation that pushed Cobalt Strike beacons and exfiltrated over 9,000 cookies and 152 credentials.",
+      "ideas": [
+        "Fake cloud gaming sites harvest credit‑card data without tokenization.",
+        "Cryptocurrency‑only payment scams disguise game purchases as legit services.",
+        "Malicious GTA VI installer uses Electron and zero VirusTotal detections.",
+        "Phishing kit “GTA VI LEAKS” exfiltrates credentials via Discord webhook.",
+        "Vidar and Blank Grabber infostealers are distributed through GTA VI‑themed downloads.",
+        "XWorm and Meterpreter provide remote access from fake game packages.",
+        "GitHub repository delivered Cobalt Strike beacon hidden in release files.",
+        "Attackers mapped 59 GitHub accounts and 124 repositories for the lure.",
+        "Stolen data included 9,162 browser cookies and active Microsoft 365 tokens.",
+        "Employer risk rises when gamers’ PCs contain saved work passwords and session cookies."
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 88,
+      "rating_reason": "It shows the full phishing kit flow, the Electron‑based installer payload, and the GitHub‑driven Cobalt Strike delivery chain.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-08T04:33:41.079015",
+      "image_url": "https://www.bleepstatic.com/content/posts/2026/12/07/gaming-consoles.jpg",
+      "image_width": 1456,
+      "image_height": 816,
+      "image_alt": ""
+    },
+    {
+      "id": 8486,
+      "source_id": 4,
+      "original_url": "https://github.com/dinosn/CVE-2026-42897",
+      "title": "GitHub - dinosn/CVE-2026-42897: PoC for CVE-2026-42897: script injection in Outlook on the web through Reply all by meeting on Exchange Server SE RTM (a regex rewrite of the sanitized body exposes an ...",
+      "summary": "A Playwright PoC demonstrates CVE-2026-42897, Outlook on the web script injection triggered by Reply all by meeting on Exchange Server SE. Its regex rewrite converts inert image-title text into an executable onload handler; build 15.02.2562.043 replaces the regex with DOM handling.",
+      "ideas": [
+        "CVE-2026-42897 is an Outlook on the web script-injection vulnerability rated CVSS 8.1.",
+        "A crafted email hides JavaScript inside an inline image's title attribute.",
+        "Exchange sanitization initially leaves the malicious title-attribute text inert.",
+        "Reply all by meeting triggers a client-side regex rewrite of the sanitized body.",
+        "The regex prematurely closes the image tag, converting onload text into an executable attribute.",
+        "Payload JavaScript executes in OWA's origin with the victim's authenticated session.",
+        "Affected releases include Exchange SE before 15.02.2562.043, Exchange 2016 CU23, and 2019 CU14/CU15.",
+        "June 2026 SU KB5094139 fixes SE by replacing regex with DOM-based body rewriting.",
+        "EOMT's script-src-attr 'none' CSP rule blocks inline-handler execution without repairing the flaw.",
+        "Attribution relies on matching build boundaries, payload structure, and corresponding client changes.",
+        "Microsoft has not confirmed the exact code path despite the PoC's high-confidence assessment.",
+        "The PoC requires Python 3, Playwright with Chromium, SMTP, HTTPS callbacks, and oracle logging.",
+        "Exit codes distinguish successful execution, CSP blocking, and operational failure.",
+        "Mailbox exfiltration via --impact reads messages and sends them to the callback server.",
+        "Testing leaves sent emails and possibly autosaved meeting drafts because cleanup is absent.",
+        "Lab tests confirmed title, alt, and toriginalSrc payload shapes executed on unpatched SE.",
+        "CSP permitted handler creation while patched builds prevented the handler from being created.",
+        "Builds 15.02.2562.44 through .56 and Exchange 2016/2019 remain untested.",
+        "CVE-2026-145693 targets patched builds but is not reproduced by this PoC.",
+        "The vulnerability is claimed to have been exploited in the wild."
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 91,
+      "rating_reason": "This gives you the exact sanitizer-to-regex exploit chain, build-level exposure and patch boundaries, CSP behavior, PoC execution criteria, and observed lab results for authorized Exchange testing.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-08T04:33:29.971481",
+      "image_url": "https://opengraph.githubassets.com/801512ddd30f7f5f683a9210fcc8155dfbd1e2865fe6fc341a203775f016abde/dinosn/CVE-2026-42897",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "PoC for CVE-2026-42897: script injection in Outlook on the web through Reply all by meeting on Exchange Server SE RTM (a regex rewrite of the sanitized body exposes an onload attribute); fixed in 1..."
+    },
     {
       "id": 8485,
       "source_id": 26,
