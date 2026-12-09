@@ -1,7 +1,37 @@
 {
-  "updated_at": "2026-12-09T12:00:00.476171+00:00",
-  "total_items": 716,
+  "updated_at": "2026-12-09T13:00:00.220722+00:00",
+  "total_items": 717,
   "items": [
+    {
+      "id": 8547,
+      "source_id": 4,
+      "original_url": "https://github.com/dinosn/CVE-2026-142748",
+      "title": "GitHub - dinosn/CVE-2026-142748: PoC for CVE-2026-142748 (NemesIIS): unauthenticated RCE in IIS + ASP.NET Framework. One GET request against a stock IIS site; the injected VB.NET prints NEMESIIS-RCE:<...",
+      "summary": "dinosn's working PoC repo for CVE-2026-142748 (NemesIIS), unauthenticated RCE in IIS plus .NET Framework classic ASP.NET. One GET exploits unescaped #ExternalSource path injection; patched KB5137287 (4.8.4813.0) returns 400 Bad Request.",
+      "ideas": [
+        "VBCodeGenerator writes the page physical path into #ExternalSource unescaped; curly quotes and U+2028 break out.",
+        "Legacy path traversal plus cookieless path/query confusion gets a WinSxS .aspx compiled as VB.NET.",
+        "A stock IIS install with no application files is enough for unauthenticated RCE via one GET request.",
+        "The AppContextSwitchOverrides UseLegacyPathHandling=false mitigation failed in lab; targetFramework 4.6.2+ actually disabled exploitation.",
+        "Affected are .NET Framework 3.5 and 4.6.2 through 4.8.1; fixed in the 2026-12-08 updates; ASP.NET Core unaffected.",
+        "Response decoding: 400 means rejected, 404 means legacy handling off, 500 means module failure; fresh nonce forces fresh page compile.",
+        "The RCE marker appears in the body or the X-NemesIIS nonce header, surviving proxies that rewrite response bodies.",
+        "WinSxS aspx directory names vary by .NET build and Windows version; enumerate locally and pass via --winsxs."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the full #ExternalSource escape chain, exact KB and patch versions, a lab result matrix per Windows build, and proof the official web.config mitigation silently fails - with runnable poc.py.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-09T22:33:40.903710",
+      "image_url": "https://opengraph.githubassets.com/f02c05d6d900f9dba5a1c52f4ace4276c630bea34f51e32f0ba4c788d046472e/dinosn/CVE-2026-142748",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "PoC for CVE-2026-142748 (NemesIIS): unauthenticated RCE in IIS + ASP.NET Framework. One GET request against a stock IIS site; the injected VB.NET prints NEMESIIS-RCE:&lt;hostname&gt;. Fixed in the ..."
+    },
     {
       "id": 8546,
       "source_id": 25,
