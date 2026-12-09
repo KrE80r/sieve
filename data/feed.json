@@ -1,7 +1,318 @@
 {
-  "updated_at": "2026-12-08T02:00:00.272691+00:00",
-  "total_items": 776,
+  "updated_at": "2026-12-09T01:00:00.257242+00:00",
+  "total_items": 787,
   "items": [
+    {
+      "id": 8519,
+      "source_id": 4,
+      "original_url": "https://www.theregister.com/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371",
+      "title": "Nine-year-old Linux kernel bug could let attackers snoop, hijack network traffic",
+      "summary": "Researcher Juan Agustin Niccolini disclosed CVE‑2026‑143532, a Linux kernel TCP port‑binding bug that enables traffic hijacking. The flaw has persisted since kernel 4.11 (2017) and is patched in kernels 7.4‑rc4 and recent stable releases.",
+      "ideas": [
+        "Kernel caches a single socket during TCP port binding for faster future binds.",
+        "An attacker can submit a matching socket request to bypass conflict checks.",
+        "Exploit requires target service listening on 0.0.0.0 and not on IPv6 same port.",
+        "Attacker must have permission to bind the target port.",
+        "Hijack lets attacker read and take over TCP connections.",
+        "No mitigation exists besides updating to patched kernel versions.",
+        "Affected kernels 4.11‑7.4‑rc3; patches in 7.4‑rc4, 6.1.194, 6.6.164, etc.",
+        "Bug discovered using AI while searching for other kernel issues."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 80,
+      "rating_reason": "Reading the full article reveals the exact socket‑caching flaw, the precise conditions needed for hijacking, and which kernel releases contain the fix.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-09T11:26:01.966564"
+    },
+    {
+      "id": 8518,
+      "source_id": 4,
+      "original_url": "https://www.righto.com/2026/12/intel-8087-logarithm-microcode.html",
+      "title": "Inside the Intel 8087 chip: logarithm algorithms",
+      "summary": "The Intel 8087 used a hybrid CORDIC and rational-polynomial logarithm algorithm, with its datapath controlled by 1,648 micro-instructions. Its constant ROM held only 42 values, and division required 64 subtract-and-shift iterations.",
+      "ideas": [
+        "The 8087 exposed two logarithm instructions, both unusually slow and algorithmically complex.",
+        "Its logarithm combined CORDIC iteration with rational-polynomial correction for speed and accuracy.",
+        "The coprocessor accelerated floating-point operations by roughly 100 times over the 8086.",
+        "A dedicated ROM stored the chip's 1,648 micro-instructions.",
+        "Its datapath combined 80-bit temporary-real arithmetic with adders, shifters, and constant ROM.",
+        "Only 42 constants fit, sharply limiting feasible CORDIC loops.",
+        "During CORDIC, a shift register retained 16 quotient bits.",
+        "Division required 64 subtract-and-shift iterations, whereas power-of-two scaling used dedicated shifting hardware.",
+        "Booth multiplication handled two bits per iteration but remained slower than power-of-two shifts.",
+        "The wide parallel adder also implemented multiplication, division, and square-root loops.",
+        "Henry Briggs spent 15 years producing 15-digit base-10 logarithm tables.",
+        "More than 400 human computers recalculated logarithm tables during the Great Depression.",
+        "Briggs' radix method factorized numbers into 1+qᵢ/10ⁱ terms, then summed their logarithms.",
+        "Digit-by-digit processing, easy multiplication, and precomputed constants defined Briggs' technique.",
+        "Jack Volder developed binary CORDIC in 1956 for trigonometric calculations on the B-58.",
+        "CORDIC means COordinate Rotation DIgital Computer, reflecting its vector-rotation implementation.",
+        "Vector rotation through shifts and additions eliminated general multiplication from CORDIC.",
+        "John Meggitt's 1962 pseudo-division represented numbers using repeated 1+10⁻ⁿ factors.",
+        "Pseudo-multiplication weighted logarithm constants by pseudo-quotient digits to compute results.",
+        "Pseudo-division approximated 5.6 with factors 2, 0.1, and 0.01 weighted by 2, 3, and 5.",
+        "Reusing factors multiple times let Meggitt reduce lookup-table size compared with Briggs' method.",
+        "An Wang's 1964 patent calculated base-10 logarithms through shifts, additions, and lookups.",
+        "Hewlett-Packard cited Briggs' Latin tables as prior art against Wang's patent claim.",
+        "In 1965, HP's Athena calculator demonstrated CORDIC before the 1968 HP 9100A.",
+        "The HP 9100A launched for $4,900, equivalent to roughly $35,000 today.",
+        "John Walther's 1971 unified CORDIC paper influenced the 8087's transcendental-function design.",
+        "Walther's hyperbolic-arctangent method differed fundamentally from the 8087 logarithm.",
+        "Although developed independently, CORDIC and pseudo-division share shifts, additions, and constant tables.",
+        "Feynman's alleged Los Alamos invention conflicts with the decimal arithmetic of IBM punch-card machines.",
+        "Los Alamos logarithm tasks used table lookup and interpolation, making a custom routine unlikely.",
+        "By 1983, the logarithm algorithm already appeared in calculators and published CORDIC literature.",
+        "Feynman implemented the logarithm for Thinking Machines' Connection Machine using a shared constant table.",
+        "The Connection Machine routine completed faster than division through shifting and constant accumulation.",
+        "The Feynman attribution likely reflects misinterpretation rather than documented Los Alamos invention.",
+        "Briggs' algorithm is the more historically defensible name for the bitwise logarithm method."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn how pseudo-division, constant tables, and circuit constraints interacted, plus why evidence contradicts Feynman's supposed Manhattan Project invention.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-09T11:25:53.886139",
+      "image_url": "https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_uq_VQuT4PdgcUoZn9b_SLLX_QGU8wtHsnqVtYpdu8f9bmBK5wQpYgbTNf3xpmLSzdsYu1jRyM50fzKer8lrhI7LXXTI4C2Fi1sgb3JEQ6kGO9rhea7nN_1J76C_517zuhKOQBSZyy1Ud57pg=w1200-h630-p-k-no-nu",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8517,
+      "source_id": 27,
+      "original_url": "https://github.com/jaredpalmer/kev",
+      "title": "jaredpalmer/kev",
+      "summary": "Kev is a family of small decision‑making LLMs built on Qwen that can be served via a compatible TypeSafe API. It uniquely supports simultaneous yes/no, multiple‑choice, and rating questions per request with calibrated probabilities and runs on CUDA, ROCm, and Apple Silicon via MLX.",
+      "ideas": [
+        "Run multi‑type decision queries locally with calibrated confidence on CPU, GPU, or Apple Silicon"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Kev lets you run compact, calibrated decision models locally or on cloud, handling yes/no, choice, and scoring queries in a single request, unlocking cheap, on‑premise support‑ticket automation.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-09T11:24:38.507878",
+      "image_url": "https://opengraph.githubassets.com/22518125c0c2352d7261f932c6571a3eb441232773c53787ff9f6008c240983f/jaredpalmer/kev",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Jev-like family of decision models built on top of Qwen3.5/3.8 you can train and run on your own - jaredpalmer/kev"
+    },
+    {
+      "id": 8516,
+      "source_id": 27,
+      "original_url": "https://github.com/DefectDojo/django-DefectDojo",
+      "title": "DefectDojo/django-DefectDojo",
+      "summary": "DefectDojo is an open‑source vulnerability management and application security posture management platform. It uniquely combines automated deduplication, risk scoring, and integrations with over 50 scanning tools in a single UI.",
+      "ideas": [
+        "Automated import and correlation of scan results from dozens of security tools with risk‑based prioritization"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 83,
+      "rating_reason": "It provides an integrated, production‑ready platform to ingest, deduplicate, track, and report vulnerabilities across many tools, streamlining DevSecOps workflows.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-09T11:24:06.571448",
+      "image_url": "https://opengraph.githubassets.com/e0a58e0996bc5432c49fa0deadc6c3ad997ddcb25d9309a8a327d1f81ab3a07c/DefectDojo/django-DefectDojo",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Open-Source Unified Vulnerability Management, DevSecOps & ASPM - DefectDojo/django-DefectDojo"
+    },
+    {
+      "id": 8515,
+      "source_id": 27,
+      "original_url": "https://github.com/cactus-compute/cactus",
+      "title": "cactus-compute/cactus",
+      "summary": "Cactus is a Python package for running text, speech, and vision models locally, with tool calling, structured extraction, transcription, image understanding, MLX checkpoints, and fine-tuning. Its hardest documented edge is sub-50 MB models across consumer devices, with a local OpenAI-compatible server and telemetry opt-out.",
+      "ideas": [
+        "Local multimodal inference with tool calling and structured extraction",
+        "Speech transcription with word timestamps and embeddings",
+        "Image description and structured visual extraction",
+        "MLX checkpoints and OpenAI-compatible local server",
+        "Optional fine-tuning for Needle and Whistle"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 74,
+      "rating_reason": "The README demonstrates a single local multimodal stack with agent tool calling, transcription, vision, and an MLX/OpenAI-compatible server; check linked references before relying on performance claims.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-09T11:23:22.326221",
+      "image_url": "https://opengraph.githubassets.com/aca7c3d01ee973e24bcfc387ec0e457f15f4f2f7a2616c97cd99d3be910d589f/cactus-compute/cactus",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Sub-50mb agentic, voice and vision intelligence for consumer devices. - cactus-compute/cactus"
+    },
+    {
+      "id": 8514,
+      "source_id": 26,
+      "original_url": "https://github.com/grafana/loki",
+      "title": "grafana/loki",
+      "summary": "Grafana Loki is an open‑source, horizontally‑scalable log aggregation system that stores logs with label metadata instead of full‑text indexes. Its unique label‑centric indexing lets it run cheaply at cloud‑native scale without a separate search engine.",
+      "ideas": [
+        "Label‑based log indexing for cost‑effective, multi‑tenant observability in Kubernetes"
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "Reading this repo reveals how Loki’s label‑based indexing replaces expensive full‑text search, enabling cheap, scalable log observability for Kubernetes environments.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-09T11:22:54.764771",
+      "image_url": "https://opengraph.githubassets.com/82711551bb020e14bc2754a4a58b04af0613b1ba44581191e5039f978980b152/grafana/loki",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Like Prometheus, but for logs. Contribute to grafana/loki development by creating an account on GitHub."
+    },
+    {
+      "id": 8513,
+      "source_id": 4,
+      "original_url": "https://iis2bleed.com/",
+      "title": "iis2bleed (CVE-2026-145705): HTTP/2 over-read in http.sys leaks IIS machineKey",
+      "summary": "Researchers at HWG Sababa and Equixly published iis2bleed, an http.sys HTTP/2 range over-read leaking IIS web.config and enabling unauthenticated RCE via ViewState. In the DNN 10.4.1 lab, the machineKey fell in 36 requests and 0.3 seconds; sub-2 KB over-reads bugcheck Windows with 0x3B.",
+      "ideas": [
+        "Stale range count in http.sys lets HTTP/2 range responses over-read past cached file buffers.",
+        "Requesting web.config's 8.3 short name twice makes IIS cache it before rejecting with 404.",
+        "Five requests: cache a public file, place web.config behind it, over-read via HTTP/2.",
+        "Leaked machineKey enables unauthenticated ViewState deserialization RCE as the application pool identity.",
+        "Over-reads of 2 KB or less hitting uncommitted memory bugcheck Windows (0x3B); fragment cache gives 0x12E.",
+        "IIS caches files before denying them, making URL-authorization-protected files anonymously readable via over-read.",
+        "runAllManagedModulesForAllRequests=true (Umbraco) blocks the web.config route; ASP.NET Core lacks machineKey and IIS file cache.",
+        "Over-read heap metadata includes a pointer that reveals the heap's base address.",
+        "Evicted cached files stay readable until reuse; .bak and .aspx source readable via short name.",
+        "ASP.NET reuses response buffers without clearing, leaking other users' dynamic page content.",
+        "Only disabling HTTP/2/3 stops the over-read; denying '~' just closes the web.config route.",
+        "Every examined build across Server 2022/2025 and Windows 11 is vulnerable; patched 8 December 2026.",
+        "HTTP/1.1 builds ranges in a sibling function correctly, so it escapes the bug.",
+        "Kernel-mode drivers calling http.sys could expose adjacent kernel memory, per code analysis only.",
+        "Short names are created by default on the system volume; disabling later removes none."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 94,
+      "rating_reason": "You get the five-request grooming chain, the 8.3 short-name route into web.config, the machineKey-to-ViewState RCE step, affected build tables, and the registry mitigation matrix with exact coverage per step.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-09T11:22:47.905294",
+      "image_url": "https://iis2bleed.com/og-card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "iis2bleed, CVE-2026-145705: HTTP/2 range over-read in http.sys"
+    },
+    {
+      "id": 8512,
+      "source_id": 26,
+      "original_url": "https://github.com/rancher/rancher",
+      "title": "rancher/rancher",
+      "summary": "Rancher is an open‑source platform that simplifies deployment and management of Kubernetes clusters across any infrastructure. It uniquely combines a multi‑cluster UI, policy engine, and built‑in app catalog to deliver end‑to‑end lifecycle control.",
+      "ideas": [
+        "Unified multi‑cluster management with centralized RBAC, app catalog, and automated upgrades"
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading Rancher shows how to centrally manage multiple Kubernetes clusters with unified authentication, RBAC, and lifecycle automation, enabling reliable production deployments across heterogeneous environments.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-09T11:22:07.581114",
+      "image_url": "https://opengraph.githubassets.com/d0d26a832f925dc10c67c78e5dc7c4995c3e2e343bbe905d2dafabf8a994783e/rancher/rancher",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Complete container management platform. Contribute to rancher/rancher development by creating an account on GitHub."
+    },
+    {
+      "id": 8511,
+      "source_id": 26,
+      "original_url": "https://github.com/fluxcd/flux2",
+      "title": "fluxcd/flux2",
+      "summary": "Flux v2 is an open‑source continuous‑delivery tool that keeps Kubernetes clusters in sync with Git repositories and OCI artifacts. It uniquely leverages Kubernetes CRDs and the GitOps Toolkit to provide multi‑tenant, extensible GitOps pipelines native to the cluster.",
+      "ideas": [
+        "Declarative, multi‑tenant GitOps pipelines using Kubernetes custom resources for automated sync and rollouts."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 99,
+      "rating_reason": "Reading Flux v2 shows how to declaratively manage Kubernetes clusters via GitOps, using custom resources and the GitOps Toolkit to automate deployments, rollbacks, and secret handling.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-09T11:21:36.605956",
+      "image_url": "https://repository-images.githubusercontent.com/258469100/dc74e100-1d18-11eb-8bc8-dc315e8a133e",
+      "image_width": 1386,
+      "image_height": 890,
+      "image_alt": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit. - fluxcd/flux2"
+    },
+    {
+      "id": 8510,
+      "source_id": 26,
+      "original_url": "https://github.com/prettier/prettier",
+      "title": "prettier/prettier",
+      "summary": "Prettier is an opinionated code formatter for many web languages. It parses source into an AST and reprints it with a consistent style, handling line‑length wrapping automatically.",
+      "ideas": [
+        "AST‑based parsing and reprinting for consistent code style across JavaScript, TypeScript, HTML, CSS, and more"
+      ],
+      "labels": [
+        "Productivity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Prettier gives you automatic, language‑aware code formatting that removes style debates and keeps CI clean, leveraging an AST‑based printer to re‑emit code consistently.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-09T11:20:29.008038",
+      "image_url": "https://repository-images.githubusercontent.com/75104123/f6f27280-61e5-11e9-8759-33288e842a50",
+      "image_width": 1200,
+      "image_height": 500,
+      "image_alt": "Prettier is an opinionated code formatter. Contribute to prettier/prettier development by creating an account on GitHub."
+    },
+    {
+      "id": 8509,
+      "source_id": 26,
+      "original_url": "https://github.com/helm/helm",
+      "title": "helm/helm",
+      "summary": "Helm is the Kubernetes package manager that bundles applications into charts—templated, versioned packages fetched from repositories much like apt packages. Distinguishing fact: v4 is now stable while v3 receives bug and security fixes through November 2026, with 857 contributors and 240+ adopters.",
+      "ideas": [
+        "Charts package templated Kubernetes manifests for reproducible installs and sharing",
+        "Client binary runs on laptop, CI/CD, or anywhere",
+        "Charts fetched from remote repositories or stored in OCI registries",
+        "Broad installer support: brew, snap, choco, winget, flox, mise"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading this shows the operating model of a mature CNCF project: staged v4 release engineering, contribution governance, and the chart-templating architecture that made Kubernetes deployments reproducible.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-09T11:20:22.405186",
+      "image_url": "https://opengraph.githubassets.com/1d2db17bbea174d6a8a22ee017118ef2d833c7ebbda4ad558f0dfc938ef10acb/helm/helm",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "The Kubernetes Package Manager. Contribute to helm/helm development by creating an account on GitHub."
+    },
     {
       "id": 8508,
       "source_id": 13,
