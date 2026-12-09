@@ -1,7 +1,323 @@
 {
-  "updated_at": "2026-12-09T01:00:00.257242+00:00",
-  "total_items": 787,
+  "updated_at": "2026-12-09T02:00:00.147948+00:00",
+  "total_items": 799,
   "items": [
+    {
+      "id": 8531,
+      "source_id": 34,
+      "original_url": "https://neospe.github.io/notes/setfit-without-pytorch/",
+      "title": "Serving a SetFit model without PyTorch",
+      "summary": "autofit2 replaced TorchServe with an ONNX Runtime service that runs SetFit embeddings plus NumPy logistic-regression heads without PyTorch. On two GTX 1080 Ti cards, batching raised throughput from 1,200 to 2,900 texts/s, while ONNX Runtime 1.32 required ORT_DISABLE_TELEMETRY=1 before import.",
+      "ideas": [
+        "Exporting SetFit heads as NumPy weights removes pickle code-execution risk.",
+        "Verify ONNX embeddings and classifier probabilities within 1e-4 on every export.",
+        "Batching raised two-GPU throughput from 1,200 to 2,900 texts per second.",
+        "Set ORT_DISABLE_TELEMETRY before importing onnxruntime 1.32 on Linux.",
+        "Sort queued texts by token length to reduce padded GPU inference waste.",
+        "Increase HTTP backlog and disable Nagle for keep-alive JSON latency."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 92,
+      "rating_reason": "The full piece provides runnable ONNX export and serving code, a 1e-4 parity gate, batching and server tuning, and a version-specific ONNX Runtime telemetry finding with a tested mitigation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:28:18.956627"
+    },
+    {
+      "id": 8530,
+      "source_id": 34,
+      "original_url": "https://jaysherby.com/havok-stops-anything-slower-than-01-ms/",
+      "title": "Havok Stops Anything Slower Than 0.1 m/s",
+      "summary": "Havok’s WASM build drains linear speed below 0.1 m/s, and Jay reverse-engineered the behavior in Babylon.js 9.38.1. The drain equals 3% of world gravity (about 0.294 m/s²), while @babylonjs/havok 1.3.14 exposes both constants at known binary offsets for patching.",
+      "ideas": [
+        "Havok drains linear velocity below 0.1 m/s at a gravity-scaled fixed rate.",
+        "The drain preserves direction and angular velocity, unlike Bullet’s additional damping.",
+        "Four Havok substeps cancel steady pushes weaker than the 0.294 m/s² drain.",
+        "Patch offsets 0x1fcf67 and 0x1fcf77 in @babylonjs/havok 1.3.14.",
+        "Tiny world gravity plus large per-body gravity factors bypasses the undocumented drain."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a reproducible Babylon.js harness, the disassembly-derived velocity formula, and two mitigations: patch version-specific WASM constants or rescale gravity per body. Exact offsets and the gravity-factor workaround make the hidden behavior directly actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:17:58.081865",
+      "image_url": "https://bearblog.dev/static/og-image.png",
+      "image_width": 1200,
+      "image_height": 1200,
+      "image_alt": ""
+    },
+    {
+      "id": 8529,
+      "source_id": 34,
+      "original_url": "https://janni.turunen.in/qwen4-35b-a3b-on-strix-halo/",
+      "title": "Qwen4-35B-A3B on Strix Halo: the fastest decode my unit has seen, but it struggles to follow instructions",
+      "summary": "Janni Turunen benchmarked Qwen4-35B-A3B on a 128 GB Ryzen AI MAX+ 395, finding 58.2 tok/s decode but weak instruction adherence. MTP drafting peaked at one token, while a custom llama.cpp fork showed a 30k-context prefill cliff tied by ablation to sparse-attention kernels.",
+      "ideas": [
+        "Limit MTP drafting to one token after measuring 168/213 first-position acceptance.",
+        "Disable flash attention to recover 46% prefill in the affected fork.",
+        "Distinguish single-stream decode from concurrent multi-agent throughput.",
+        "Audit BFCL irrelevant calls and empty completions in raw outputs.",
+        "Test whether 8,192-token caps cause hard-task reasoning failures."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The full writeup exposes reusable measurement details: MTP acceptance collapses beyond one token, disabling flash attention recovers 46% prefill, and raw outputs reveal agentic instruction failures.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:17:04.147711"
+    },
+    {
+      "id": 8528,
+      "source_id": 34,
+      "original_url": "https://harrisonsec.com/blog/the-fix-that-brought-the-bug-back/",
+      "title": "The Fix That Brought the Bug Back",
+      "summary": "Harrison Guo debugged a self-hosted iPhone screen stream whose GPU transcoder silently fell back to passthrough for 17 hours. The failure leaked 500 gpu-bus threads and post-fix first-frame time stabilized at 0.05–0.1 seconds.",
+      "ideas": [
+        "A quiet H.264 stream stalls viewers until the next keyframe.",
+        "GPU-pipeline restarts to replay cache leaked one bus thread each.",
+        "Thread loop never returned when the pipeline was set to NULL.",
+        "Passthrough fallback hid the broken GPU behind one log line.",
+        "Ratelimit GPU restarts to once every five seconds."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Reading it gives the full restart-storm chain, the nonreturning bus-thread loop, and the timed-poll plus five-second restart cap that fixed the leak.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:12:55.815640",
+      "image_url": "https://harrisonsec.com/images/the-fix-that-brought-the-bug-back-cover.webp",
+      "image_width": 1600,
+      "image_height": 900,
+      "image_alt": ""
+    },
+    {
+      "id": 8527,
+      "source_id": 34,
+      "original_url": "https://gamov.io/posts/beyond-ollama/",
+      "title": "Putting local coding models to work",
+      "summary": "A pi benchmark tested Qwen4-35B-A3B, Inkling 2 Mini, and Flint 1.1 on repository repairs and app builds with hidden checks. Inkling passed all; Qwen4 repeatedly missed two hidden tests, while Flint decoded at 225 tokens/s but needed about 36 minutes.",
+      "ideas": [
+        "Visible tests passed while Qwen4 consistently missed two hidden checks",
+        "Flint's 225 tokens/sec still produced a 36-minute median task",
+        "Inkling on oMLX passed every hidden check and application run",
+        "Shell launchers stop competing engines and warn above 12 GB swap",
+        "Local inference still requires offline toolchains and project dependencies"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a reproducible pi coding-agent evaluation with hidden acceptance tests, model-engine combinations, timing data, a false-positive failure case, and launcher code that controls memory contention.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:10:57.446476",
+      "image_url": "https://gamov.io/images/og/beyond-ollama-illustrated.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8526,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/forty-eight-percent-once-six-percent-every-time/",
+      "title": "Forty-Eight Percent Once, Six Percent Every Time",
+      "summary": "AWE-Bench tested 12 LLM editor agents across 69 runs on backdoor removal, fact installation, and sycophancy repair. Only 5.8% passed numeric gates and 1.4% the strict audit; across repeated sessions, 6% of editor-task cells succeeded every time versus 48% at least once.",
+      "ideas": [
+        "AWE-Bench’s strict success rate was 1.4% across 69 runs.",
+        "Repeated-session all-of-three success fell to 6%.",
+        "Single-run ICC was 0.257; averaging seven runs projected reliability of 0.71.",
+        "Floor effects sharply reduced reliability on backdoor-removal tasks.",
+        "Prompt ambiguity let activation simulations pass lenient but fail strict audits."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "It dissects AWE-Bench’s weight-editing protocol and quantifies why one-run leaderboards mislead, using success funnels, repeated-session correlations, ICC, and Spearman–Brown projections. The analysis also isolates floor effects, prompt ambiguity, and vendor-scaffold noise.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:10:43.426111"
+    },
+    {
+      "id": 8525,
+      "source_id": 34,
+      "original_url": "https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html",
+      "title": "Ugly (but fast) dot product",
+      "summary": "On an Apple M4 Pro, a Rust f32 dot product using 16 independent chunk accumulators lets LLVM emit NEON and overlap dependency chains. With 5,120-element vectors, throughput rises from 4.2 to 49.7 GFLOP/s, an 11.7× gain limited by bandwidth, spills, and final horizontal reduction.",
+      "ideas": [
+        "LLVM vectorized products but preserved scalar IEEE-754 reduction order.",
+        "Sixteen independent accumulators exposed four NEON dependency chains.",
+        "M4 Pro throughput improved from 4.2 to 49.7 GFLOP/s.",
+        "Arithmetic intensity approaches 0.25 FLOP/byte for f32 dot products.",
+        "Extra accumulators eventually hit bandwidth, register spills, and horizontal-sum costs.",
+        "cargo-codegen exposes downstream-style assembly and instruction counts."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a reproducible Rust optimization path: inspect LLVM/NEON output, exploit IEEE-754 reduction constraints with lane accumulators, and interpret roofline limits; the M4 Pro measurements quantify the payoff.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:08:37.399034",
+      "image_url": "https://fedemagnani.github.io/assets/images/ugly-but-fast-dot-product-roofline.png",
+      "image_width": 2400,
+      "image_height": 1254,
+      "image_alt": ""
+    },
+    {
+      "id": 8524,
+      "source_id": 34,
+      "original_url": "https://divagr.com/blog/looped-models-can-hide-reasoning-in-their-loops",
+      "title": "Looped models can hide reasoning in their passes",
+      "summary": "Divyansh Agrawal fine-tunes Inkling 2 Mini to solve shuffled link chains without emitting chain-of-thought, showing that recurrent cross-pass messages support latent reasoning. Five passes reached 87% accuracy at 28 steps, while deleting CoT left 99% accuracy on 16-step chains.",
+      "ideas": [
+        "Zeroing cross-pass messages collapses 16-step accuracy from 99% to 33%.",
+        "Five passes solved 28-step chains at 87% without written reasoning.",
+        "Silent training made correct traces omit roughly five of fifteen links.",
+        "Deleting CoT from five-pass models preserved 99% on 16-step chains.",
+        "Message transplant probes located hidden state across all twelve looped layers."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "The full piece gives a well-controlled experimental recipe for probing silent computation in looped models: pass-count ablations, zeroed-message controls, layer probes, message transplantation, and CoT deletion, with granular accuracy data.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:04:32.299507",
+      "image_url": "https://divagr.com/looped-models/og-hidden.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "Looped models can hide reasoning in their passes"
+    },
+    {
+      "id": 8523,
+      "source_id": 34,
+      "original_url": "https://conduition.io/cryptography/sphincs-security-formula/",
+      "title": "My GPU Found a New Generic Security Formula for SPHINCS",
+      "summary": "The author used a local AI coding agent to replace a slow O(μ) sigma computation in SPHINCS+ with a closed‑form k+1 term formula, cutting runtime from minutes to seconds. The new implementation evaluates sigma at ~22 k signatures per second.",
+      "ideas": [
+        "Closed‑form sigma computation uses binomial PGF, reducing complexity to O(k) terms",
+        "AI agent derived exact formula matching authors' results and verified by Lean proofs",
+        "Performance improved from >30 s per set to ~22 k candidates per second"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full article shows the exact closed‑form sigma formula derived by the AI, its proof in Lean, and the resulting 20‑second full‑search speedup versus the original slow implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T12:00:07.113861"
+    },
+    {
+      "id": 8522,
+      "source_id": 34,
+      "original_url": "https://blog.christianposta.com/aws-iam-credential-broker-without-giving-the-agent-the-keys/",
+      "title": "AWS IAM Credential Broker, Without Giving an Agent the Keys",
+      "summary": "An agentgateway v1.7.0 reference architecture on ECS Fargate proxies AWS IAM Credential Broker requests so agents never receive OAuth tokens or API keys. Model 5b combines agent SigV4 signing, a gateway-only PrivateLink endpoint, and aws:SourceVpce; Model 2 trusts gateway-set session tags.",
+      "ideas": [
+        "Default Credential Broker returns reusable bearer credentials directly to agents.",
+        "Model 5b combines agent SigV4, gateway-only PrivateLink, and aws:SourceVpce.",
+        "Model 2 lets a compromised gateway impersonate any agent.",
+        "Unauthorized requests are rejected before broker invocation.",
+        "Credential Broker caches tokens for up to one hour.",
+        "Missing User-Agent triggers an HTML 403 response."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a concrete agentgateway v1.7.0 configuration for keeping OAuth tokens and API keys out of agent memory, including IAM policies, CEL authorization, PrivateLink enforcement, and each model’s trust failure.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T11:50:43.277173"
+    },
+    {
+      "id": 8521,
+      "source_id": 34,
+      "original_url": "https://atymic.dev/blog/laravel-nova-components-with-vite/",
+      "title": "Building Laravel Nova components with Vite instead of Mix",
+      "summary": "The author introduces vite-plugin-nova, replacing Laravel Nova’s Mix-based component pipeline with automated migration and Mix-compatible manifests. Across ten components, dependencies fell from 671–717 to 79–188, Dependabot alerts disappeared, and JavaScript shrank by 5–40%.",
+      "ideas": [
+        "Nova components require Nova’s global Vue instance, not a bundled Vue copy.",
+        "Common Vite configurations can serialize every build environment variable into public JavaScript.",
+        "The plugin maps four Nova packages to globals while externalizing nothing else.",
+        "Automated migration rewrites Mix loaders, scripts, entries, outputs, and public paths.",
+        "Mix-compatible manifests preserve Nova::mix() behavior after migration.",
+        "Ten components dropped from 671–717 dependencies to 79–188."
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 85,
+      "rating_reason": "You learn how to preserve Nova’s shared Vue instance with safe Rollup externals, automate migration, and avoid serializing build-machine environment variables into browser bundles.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-09T11:49:27.465163",
+      "image_url": "https://atymic.dev/og/blog/laravel-nova-components-with-vite.png?v=4aa0b00ad2",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Building Laravel Nova components with Vite instead of Mix"
+    },
+    {
+      "id": 8520,
+      "source_id": 4,
+      "original_url": "https://detectify.com/blog/how-to-hack-apis-in-2026",
+      "title": "How to hack APIs in 2026 | Detectify Labs",
+      "summary": "Luke Stephens (hakluke) published a 2026 update on hacking APIs, covering mapping techniques, tool recommendations, and seven core vulnerability classes. The guide highlights that UUIDs are not random and that JWT alg:none attacks still work.",
+      "ideas": [
+        "APIs are now the primary attack surface across web, mobile, and AI agents",
+        "Use an intercepting proxy (Burp or Caido) with a request builder for API testing",
+        "Discover endpoints with ffuf, feroxbuster, kiterunner, and Assetnote wordlists",
+        "Map APIs by reading client-side JavaScript and leveraging AI code assistants",
+        "Proxy mobile apps to uncover undocumented or older API versions",
+        "Exploit GraphQL introspection when enabled to retrieve full schema",
+        "BOLA/IDOR remains top bug; UUIDs do not guarantee security",
+        "JWT attacks include alg:none, weak secrets, RS256→HS256 downgrade, and ignored expiry",
+        "OAuth/OIDC misconfigurations often involve open redirects, missing state, and non‑rotating refresh tokens",
+        "Mass assignment and excessive data exposure can be tested by adding unexpected fields",
+        "Test for race conditions using parallel request features like Turbo Intruder",
+        "SSRF is critical when endpoints accept URLs; internal metadata endpoints can leak credentials"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It gives you a complete, up‑to‑date workflow for discovering and testing modern APIs, plus concrete exploit techniques for JWT, OAuth, SSRF, and race conditions.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-09T11:30:10.196207",
+      "image_url": "https://d35ayjp87i0qx4.cloudfront.net/blog/labs/2021/08/hack-apis.png",
+      "image_width": 1888,
+      "image_height": 1125,
+      "image_alt": "How to hack APIs in 2026"
+    },
     {
       "id": 8519,
       "source_id": 4,
@@ -26,7 +342,11 @@
       "rating_reason": "Reading the full article reveals the exact socket‑caching flaw, the precise conditions needed for hijacking, and which kernel releases contain the fix.",
       "source_type": "nitter",
       "source_name": "Nicolas Krassas",
-      "published_at": "2026-12-09T11:26:01.966564"
+      "published_at": "2026-12-09T11:26:01.966564",
+      "image_url": "https://image.theregister.com/255452.jpg?imageId=255452&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+      "image_width": 1200,
+      "image_height": 683,
+      "image_alt": ""
     },
     {
       "id": 8518,
