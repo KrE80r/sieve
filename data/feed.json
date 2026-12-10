@@ -1,7 +1,361 @@
 {
-  "updated_at": "2026-12-10T19:00:00.153617+00:00",
-  "total_items": 696,
+  "updated_at": "2026-12-10T20:00:00.235977+00:00",
+  "total_items": 710,
   "items": [
+    {
+      "id": 8574,
+      "source_id": 34,
+      "original_url": "https://m17project.org/2026/12/10/m17-spec-2-2-0-and-a-conformance-suite-for-every-implementation/",
+      "title": "M17 spec 2.2.0 and a conformance suite for every implementation",
+      "summary": "The M17 project released spec 2.2.0 and m17-conformance, a 986-vector RF test suite with adapters for six implementations. It exposed 13 implementation defects and 18 specification ambiguities, while marginal-signal behavior remains partly undefined.",
+      "ideas": [
+        "986 vectors independently validate M17 coding, framing, impairments, and baseband samples.",
+        "Six implementations exposed 13 bugs and 18 specification ambiguities.",
+        "JSON adapters support conformance testing from implementations written in any language.",
+        "The harness pinpoints the first divergent encoding stage rather than only final failures."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the concrete integration path—`make harness`, a JSON stdin/stdout adapter, and `m17harness run -adapter`—plus the edge cases that broke six implementations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:26:41.300936"
+    },
+    {
+      "id": 8573,
+      "source_id": 34,
+      "original_url": "https://liam.rs/posts/inside-the-just-language-server/",
+      "title": "Inside the `just` language server",
+      "summary": "After abandoning a 2022 attempt, the author rebuilt just-lsp atop tree-sitter: ~40,000 lines of Rust, 61 rules, roughly a thousand tests, and no incremental analysis. Across 3,500 GitHub justfiles (median 42 lines), 98% of edits reach fresh diagnostics in 17 ms.",
+      "ideas": [
+        "UTF-16, chars, and bytes diverge on emoji; conversion mistakes silently shift every LSP range until reopen",
+        "Whole-project rebuilds per edit stay feasible without incremental analysis when files are small",
+        "Tree-sitter ERROR nodes keep answering queries on broken buffers; just's parser stops at first error",
+        "Circular imports caught via ancestor path walk; diamond imports loaded once through visited-set dedup",
+        "Vendored grammar tuned until it accepts exactly what just accepts, including CRLF and NUL quirks",
+        "One RwLock over the workspace sufficed; crude design justified by 0.75 ms median edits"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "You get the actual implementation: tree-sitter grammar vendoring, rope/UTF-16/byte offset conversion code, rebuild timing measurements, circular-import detection, and the single-lock design backed by numbers.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:19:16.394853"
+    },
+    {
+      "id": 8572,
+      "source_id": 34,
+      "original_url": "https://jimbobbennett.dev/blogs/is-a-large-context-window-useful/",
+      "title": "Is a large context window actually useful, or just \"one louder\"?",
+      "summary": "Bennett benchmarks SubQ Savant against frontier and open-weight models using the Arize Phoenix repo at up to 3.77M tokens. Savant retrieved every planted needle and matched 0.98-1.00 fact recall, but scored only 5-6 of 8 precision tasks and made 15 incorrect claims.",
+      "ideas": [
+        "TTFT grows linearly, but latency varies widely",
+        "Needle retrieval passes to 3.67M tokens",
+        "Fact recall 0.98 at 825K, 1.00 at 3.24M",
+        "Precision MRCR misses are counting errors",
+        "Six context-rot events across 50 answers",
+        "Fifteen incorrect claims across 60 answers"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It compares long-context models through TTFT scaling, needle retrieval, multi-fact QA, MRCR, and context-rot tests, with per-size scores and concrete failure patterns.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:08:57.886223",
+      "image_url": "https://jimbobbennett.dev/blogs/is-a-large-context-window-useful/cover.png",
+      "image_width": 1920,
+      "image_height": 1080,
+      "image_alt": ""
+    },
+    {
+      "id": 8571,
+      "source_id": 34,
+      "original_url": "https://jdamcd.blog/posts/training-llms-2/",
+      "title": "Training lil' LLMs 2",
+      "summary": "The author post-trains tiny GPT-2-level chat models and inspects learning with logit lens and steering. Deleting 0.3% contradictory SmolTalk raised “Who are you?” accuracy from 54% to 93%; DPO improved chosen answers to 88% but regressed date answers to 8%.",
+      "ideas": [
+        "Deleting 0.3% contradictory SFT data raised identity accuracy from 54% to 93%.",
+        "Fine-tuning on chosen answers matched most DPO gains without major regressions.",
+        "GSM8K RL improved d26 practice to 41%, then collapsed from step 55.",
+        "Logit lens shows answers often emerge only in final transformer layers.",
+        "Activation steering two-thirds deep made 80% of answers programming-themed."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It reports quantified post-training trade-offs, including filtering 0.3% of SFT data, DPO regressions, RL collapse, and interpretability experiments.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:08:18.181698",
+      "image_url": "https://jdamcd.blog/posts/training-llms-2/rl-d24-d26-social.png",
+      "image_width": 1200,
+      "image_height": 628,
+      "image_alt": ""
+    },
+    {
+      "id": 8570,
+      "source_id": 34,
+      "original_url": "https://html-in-canvas.page/cut-sheet/",
+      "title": "Cut a cloth sheet to reveal the page",
+      "summary": "An HTML-in-canvas experiment cuts a Verlet-mesh cloth sheet to reveal a live DOM page, then transfers clicks to buttons underneath. Live checks report 0.57 px max hit-test offset and 164 severed links in Chrome Canary at DPR 2.625.",
+      "ideas": [
+        "One WebGL 2 canvas uploads two drawable HTML children via texElementSubImage2D.",
+        "Severed cloth drops under gravity via BFS-detached Verlet vertices.",
+        "Toggling inert plus updateElementGeometry flushes Chromium hit-test cache.",
+        "Hit-test max offset 0.57 px at DPR 2.625 on 4 controls."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading the full piece exposes the hit-test sync recipe (inert toggling plus updateElementGeometry) and the BFS detachment method for severed cloth, backed by measured pixel offsets and severed-link counts.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:58:19.861770",
+      "image_url": "https://html-in-canvas.page/cut-sheet/social.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The page \"Cut a cloth sheet to reveal the page\" on HTML-in-canvas experiments, with its title on a dark band"
+    },
+    {
+      "id": 8569,
+      "source_id": 34,
+      "original_url": "https://hugo.im/posts/heldbox/",
+      "title": "Testing AI Agent Sandboxes Against Their Own Promises",
+      "summary": "The author released heldbox, a Rust tool that programmatically checks AI coding‑agent sandbox promises across eight products. It exposed a broken masking guarantee in Claude Code 2.1.337, where the real credential leaked despite placeholders.",
+      "ideas": [
+        "heldbox runs three trial executions per promise, marking results Kept, Broken, Documented limit, or Not promised.",
+        "Claude Code’s ‘masked‑key’ feature leaks real credentials when API echoes request payloads.",
+        "Large agents (Claude, Codex) block network, allow file reads; small tools do opposite."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece gives you the Rust‑based heldbox harness, the exact masking flaw in Claude Code, and a detailed comparison of sandbox promise coverage.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:58:08.513806",
+      "image_url": "https://www.hugo.im/images/blog/heldbox.jpg",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": ""
+    },
+    {
+      "id": 8568,
+      "source_id": 34,
+      "original_url": "https://hiraditya.github.io/posts/a-language-spec-has-no-threat-model/",
+      "title": "A Language Spec Has No Threat Model",
+      "summary": "Aditya Kumar demonstrates how standard LLVM optimizations can erase C/C++ security checks, including integer-overflow guards, null checks, and secret erasures. With Clang 22.1.4 at -O2, nsw arithmetic, inlining, and DeadStoreElimination remove the relevant branches, stores, or calls without warnings.",
+      "ideas": [
+        "Signed-overflow division guards disappear under LLVM's nsw poison semantics.",
+        "`-fwrapv` preserves integer checks but not pointer inbounds assumptions.",
+        "LTO attribute summaries let dead-store elimination erase noinline secret-wiping calls.",
+        "Dereferencing before a null guard lets inlining prove the guard redundant.",
+        "Loop idiom recognition can replace byte-exact scans with optimized library calls.",
+        "Pre-formation unsigned pointer arithmetic avoids optimization-triggering undefined behavior."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get reproducible LLVM 22.1.4 IR traces showing how signed overflow, inlining, dead-store elimination, and library-call synthesis can erase overflow guards, null checks, secret wipes, and constant-time behavior, plus concrete compiler-flag guidance.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:57:22.385196"
+    },
+    {
+      "id": 8567,
+      "source_id": 34,
+      "original_url": "https://gnugat.github.io/2026/12/09/blazingly-phpast-symfony-82.html",
+      "title": "Blazingly PHPast Symfony 8.2",
+      "summary": "An unmodified Symfony upgrade from 8.1.11 to 8.2.0 raised throughput from 166 to 187 requests/s in classic mode and 618 to 693 in worker mode. Lazy environment resolution, on-demand bundle loading, and a compiled event dispatcher reduced PHP overhead.",
+      "ideas": [
+        "Symfony 8.2 increased request throughput by roughly 12% without application changes.",
+        "Lazy environment resolution avoids creating SodiumVault when secrets are unused.",
+        "Compiled dispatching replaces closure listener registration with shared arrays.",
+        "Worker garbage collection triggers when the root buffer reaches half capacity.",
+        "Excimer profiles isolate Symfony overhead from Go, Linux, and SQLite."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get benchmark methodology, Excimer CPU profiles, generated-container diffs, and concrete Symfony internals behind a roughly 12% gain, enabling informed upgrades or targeted backports.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:52:30.054657",
+      "image_url": "https://gnugat.github.io/images/blazingly-phpast-users-per-phase-82.png",
+      "image_width": 2080,
+      "image_height": 960,
+      "image_alt": ""
+    },
+    {
+      "id": 8566,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-09.html",
+      "title": "Optimizing .NET: Day 9",
+      "summary": "The patch adds a specialized LINQ iterator for indexed Where over arrays, collecting matches through SegmentedArrayBuilder before allocating the exact-size result. DenseToList4096 fell from 13,777.11 to 10,072.26 ns/op and from 33,152 to 11,280 allocated bytes.",
+      "ideas": [
+        "Array-backed indexed Where bypasses the compiler-generated iterator.",
+        "SegmentedArrayBuilder enables exact-size final list allocation.",
+        "UseSizeOptimizedLinq disables specialized iterators for Native AOT and WebAssembly.",
+        "Tests cover index semantics, array mutation, and predicate exceptions.",
+        "The patched library passed 52,255 System.Linq tests."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the iterator implementation and semantic constraints behind a specialized indexed-Where fast path, plus reproducible benchmarks showing 26.9% lower latency and 66.0% fewer managed allocations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:50:15.828090",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-09.png?v=a68e5c71d9664080",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8565,
+      "source_id": 34,
+      "original_url": "https://fengjiachun.github.io/posts/rust-cargo-build-slots/",
+      "title": "Isolated Worktrees, Shared RAM: Cargo Build Slots",
+      "summary": "The post presents cargo-slots, a standard-library Python Cargo wrapper that coordinates concurrent Rust builds across git worktrees using kernel flock files and agent-visible queue heartbeats. On a 10-core, 16-GB Mac mini, two slots with two Cargo jobs cut five-worktree load average from 69.85 to 5.78–7.32.",
+      "ideas": [
+        "flock-backed Cargo slots prevent concurrent agents from overwhelming host RAM",
+        "CARGO_SLOT_HELD lets nested Cargo calls bypass slot acquisition safely",
+        "Two slots and two jobs reduced load from 69.85 to 5.78–7.32",
+        "Queue heartbeats prevent coding agents from mistaking slot waits for hung builds",
+        "SIGKILL releases flock immediately but may leave orphaned compiler processes",
+        "Per-worktree targets avoid Cargo lock serialization but consume substantial disk"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "The complete implementation reveals kernel-backed locking, nested-Cargo bypass, signal forwarding, queue metadata, and rollback steps, with measured host-load data that can be adapted directly for multi-agent Rust workflows.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:46:55.576258",
+      "image_url": "https://fengjiachun.github.io/posts/rust-cargo-build-slots/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8564,
+      "source_id": 34,
+      "original_url": "https://explainmeasured.com/posts/skip-scan-virtual-columns-null-lookups-pg18/",
+      "title": "Skip scan, virtual columns, NULL lookups and WAL compression on PostgreSQL 18",
+      "summary": "Hollis Varden benchmarked PostgreSQL 18 features with EXPLAIN ANALYZE on a MacBook, publishing scripts and raw results. VIRTUAL generated columns store and insert for free but recompute each row, making an md5 filter ten times slower.",
+      "ideas": [
+        "PG18 skip scan does one index search per distinct a value",
+        "VIRTUAL generated columns store free but recompute per read, tenfold filter slowdown",
+        "pglz WAL compression saved 9% space but quadrupled update time on md5 text",
+        "Bitmap scans beat seq scans up to 20% selectivity when table fits in memory",
+        "EXPLAIN ANALYZE TIMING ON nearly doubled count(*) runtime via per-row clock reads",
+        "COALESCE(x,0) blocks the index; OR rewrite or expression index restores fast lookups",
+        "Rolled-back test rows left dead pages, inflating a table-size measurement to 221 MB"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading gives all thirteen median-of-three benchmarks with buffer counts, index-search counts, planner switchpoints, and rerunnable scripts, including a redo after rolled-back rows poisoned one table-size measurement.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:44:50.308447"
+    },
+    {
+      "id": 8563,
+      "source_id": 34,
+      "original_url": "https://eldermoraes.com/the-anthropic-and-openai-statement-on-cryptography-and-the-tls-in-your-java-service/",
+      "title": "The Anthropic and OpenAI statement on cryptography and the TLS in your Java service",
+      "summary": "The post inventories TLS cryptography for Java services, showing JDK 25.0.5 negotiates X25519MLKEM768 by default while JDK 21.0.13 does not. Chrome intends to stop trusting P-256 CA keys on March 15, 2027.",
+      "ideas": [
+        "JDK 25.0.5 enables X25519MLKEM768 by default",
+        "JDK 21.0.13 still negotiates traditional x25519",
+        "Pinned namedGroups can exclude the hybrid group",
+        "Chrome rejects P-256 CA keys March 15, 2027",
+        "Key exchange and certificates have separate migrations"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives a runnable JDK TLS inventory, observed X25519MLKEM768 versus x25519 negotiation outputs, JDK version limits, and Chrome's P-256 CA deadline.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:40:51.929712"
+    },
+    {
+      "id": 8562,
+      "source_id": 34,
+      "original_url": "https://e-whisper.com/posts/27308/",
+      "title": "From a Fixed-Offset Segfault in libgtk-4 to Switching NVIDIA Driver Branches: An Ubuntu 26.04 Desktop Failure Postmortem",
+      "summary": "An Ubuntu 26.04 desktop suffered repeated Nautilus and GTK4 crashes; NVIDIA driver 595.112.07 failing GPU buffer mappings cascaded through portal file choosers. Installing nvidia-driver-620-open (620.73.04) fixed it; GSK_RENDERER=cairo served as CPU-rendering workaround.",
+      "ideas": [
+        "Fixed-offset libgtk-4 segfault at NULL GPU buffer mapping",
+        "NVIDIA 595.112.07 caused GTK4 crashes across Nautilus and portals",
+        "GSK_RENDERER=cairo workaround avoids NVIDIA GL path",
+        "Switching to nvidia-driver-620-open fixes the crash",
+        "Notify-only systemd timer tracks recommended driver branch"
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It walks through pinning a fixed-offset libgtk-4 segfault to NVIDIA driver 595.112.07 using disassembly, environment controls, portal delegation, and a packaged 620-open fix plus notification script.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:40:32.356815"
+    },
+    {
+      "id": 8561,
+      "source_id": 34,
+      "original_url": "https://dnhkng.github.io/posts/platos-key-attention/",
+      "title": "Plato's Key Doesn't Need Attention",
+      "summary": "The author swaps residual states from RWKV-7 and Falcon Mamba into transformer recipients using a fitted Procrustes rotation. RWKV-7 achieves a 52% donor-fact rate in Llama 3.2 versus an 85% own-key ceiling, while shuffled controls stay near 2-3%.",
+      "ideas": [
+        "A no-attention RNN and SSM transfer facts to transformers via one rotation.",
+        "RWKV-7 swaps into Llama 3.2 at 52% versus an 85% own-key ceiling.",
+        "Fitted rotation, not architecture difference, loses about half of transfers.",
+        "Base-to-fine-tuned pairs need no rotation; fitted rotation halves transfers.",
+        "Middle layers align across architectures at 0.65-0.8 cosine after ~20% depth."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It shows a no-attention RNN and SSM can inject subject facts into transformers through one closed-form rotation, backed by controls, layer sweeps, and rotation-fit diagnostics.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T05:37:28.506068",
+      "image_url": "https://dnhkng.github.io/assets/img/platos-key-attention/swap.png",
+      "image_width": 1600,
+      "image_height": 550,
+      "image_alt": ""
+    },
     {
       "id": 8560,
       "source_id": 34,
