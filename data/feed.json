@@ -1,7 +1,525 @@
 {
-  "updated_at": "2026-12-10T20:00:00.235977+00:00",
-  "total_items": 710,
+  "updated_at": "2026-12-10T21:00:01.040447+00:00",
+  "total_items": 730,
   "items": [
+    {
+      "id": 8594,
+      "source_id": 34,
+      "original_url": "https://vivekdhami.com/blog/gpu-chargeback-time-slicing-mig/",
+      "title": "Chargeback for shared GPUs: what max(request, usage) means under time-slicing and MIG",
+      "summary": "Vivek Dhami traces how OpenCost v1.121.5 misprices MIG and time-sliced AKS GPUs, then proposes sharing-specific chargeback. Renamed nvidia.com/gpu.shared and mixed MIG requests disappear from lookup, while dcgm-exporter 4.9.0’s metric rename silently drives efficiency to zero.",
+      "ideas": [
+        "OpenCost v1.121.5 ignores nvidia.com/gpu.shared and mixed MIG request resources.",
+        "DCGM exporter 4.9.0 renamed engine activity; OpenCost still queries the old metric.",
+        "A Prometheus recording rule fixes visibility, but OpenCost’s direct collector remains broken.",
+        "Time-sliced replicas promise scheduling placement, not proportional compute.",
+        "KUBERNETES_VIRTUAL_GPUS enables per-process utilization, while engine activity stays device-wide.",
+        "A100 1g.10gb MIG exposes one-seventh SMs and one-eighth memory.",
+        "Two 3g.40gb partitions leave one-seventh compute stranded.",
+        "renameByDefault false exposes charges; failRequestsGreaterThanOne true blocks duplicate replica billing."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "You gain a code-level audit of OpenCost’s shared-GPU accounting, exact AKS and GPU Operator settings, PromQL, and the metric-renaming failure that silently turns MIG and renamed time-slicing charges into idle cost.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:28:45.359834"
+    },
+    {
+      "id": 8593,
+      "source_id": 34,
+      "original_url": "https://unland.dev/blog/rtl-sdr-machine-learning-audit",
+      "title": "What My 96.9% RTL-SDR Classifier Actually Learned",
+      "summary": "Trevor Unland audited his 96.9 % RTL‑SDR classifier, reproducing V2 results and exposing a precision bug in the live‑evaluation script. The bug inflated z‑scores to billions because float32 data were scaled with a float64 scaler.",
+      "ideas": [
+        "Center‑frequency‑only rule predicts V2 labels with 100 % accuracy.",
+        "Four FFT features alone yield 95 % holdout accuracy.",
+        "Float32‑to‑float64 scaling mismatch caused sigma values up to 2 billion.",
+        "Using rtl_sdr CLI and sudo usbreset prevents USB interface stalls on the Nova.",
+        "Random Forest model size ≈565 KB; ARM training completes in 157 seconds."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You’ll see the exact audit process, driver and scaler bug fixes, and detailed ablation data that explain why the 96.9 % score was misleading.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:24:48.956073",
+      "image_url": "https://unland.dev/og-rtl-ml-v3.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Summary card for What My 96.9% RTL-SDR Classifier Actually Learned showing 155/160 V2 local holdout, 48.95% all-SNR and 76.63% high-SNR RadioML results, and 157-second ARM training on Indiedroid Nova"
+    },
+    {
+      "id": 8592,
+      "source_id": 34,
+      "original_url": "https://unmitigatedrisk.com/2026/12/who-updates-the-verifiers/",
+      "title": "Who updates the verifiers?",
+      "summary": "An audit of U.S. mobile driver’s-license roots maps a P-256-to-P-384 migration and exposes verifier-update gaps that could strand TSA or business checks. Of 24 unexpired roots, 21 use P-256, while AAMVA’s VICAL covers only 14 of 22 TSA-accepted jurisdictions and cannot be redistributed.",
+      "ideas": [
+        "Audit found 21 of 24 unexpired mDL state roots use P-256.",
+        "AAMVA VICAL covers 14 TSA-accepted jurisdictions but restricts redistribution.",
+        "Publish P-384 beside P-256 and use link certificates for verifier continuity.",
+        "Verifier migrations require adoption telemetry before old roots are retired.",
+        "Verifier failures include missing-new-root, premature-removal, and indefinite-old-trust errors."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get an original trust-root inventory and a concrete migration model for mobile licenses: VICAL’s redistribution limits, P-384 link certificates, adoption-measurement gaps, and three verifier failure modes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:24:43.101083"
+    },
+    {
+      "id": 8591,
+      "source_id": 34,
+      "original_url": "https://thytu.com/posts/world-diffusion-in-a-tab/",
+      "title": "World Diffusion in a Tab",
+      "summary": "The author ports PLAN-Lab’s 834M-parameter WDDQ Minecraft world model into local WebGPU builds for desktops and iPhone, cutting model depth, diffusion steps, and decoder compute. Desktop reaches 79.1 fps, while a 14.7-GFLOP/frame mobile decoder sustains 10–11 fps on iPhone Safari.",
+      "ideas": [
+        "Pooling decoder attention and replacing dense attention cut compute 27.7×.",
+        "Curved diffusion teachers caused one-step students to collapse brightness over long rollouts.",
+        "DAgger self-rollouts reduced held-out prediction error by roughly 41% on desktop.",
+        "Walsh-Hadamard rotation prevented outlier weights from degrading grouped 4-bit quantization.",
+        "WebGPU achieved 79.1 fps on M5 Max and 10–11 fps on iPhone Safari."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get an unusually concrete optimization trail: a 27.7× decoder-cost reduction, one-step diffusion distillation, WebGPU benchmarks, and failure analyses of rollout collapse and quantization spikes. The supplied ending is truncated, limiting completeness.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:16:55.501627",
+      "image_url": "https://thytu.com/images/wddq/webgpu_hd_v2_forest.jpg",
+      "image_width": 640,
+      "image_height": 360,
+      "image_alt": ""
+    },
+    {
+      "id": 8590,
+      "source_id": 34,
+      "original_url": "https://taisho.design/en/blog/modal-without-javascript-dialog-invoker-commands",
+      "title": "A modal with no JavaScript: what the browser does, and what still needs code",
+      "summary": "TaishoDS Core 0.18.1 modals open without JavaScript in Playwright 1.64.1's three engines using native dialog and invoker commands. WebKit leaves focus on body or the closed dialog, while a 300px wheel scroll stayed locked for Modal.",
+      "ideas": [
+        "`commandfor` opens the dialog natively.",
+        "CSS pointer-events makes backdrop clicks close it.",
+        "`:root:has(&:modal)` locks scroll.",
+        "WebKit fails to restore opener focus.",
+        "Invoker fallback starts at Chrome 124.",
+        "CommandPalette bug lets scroll move."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives the pointer-events CSS trick for closedby backdrop clicks and the WebKit active-element condition in alCerrarDialogo, plus engine-by-engine measurement.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:12:23.744687",
+      "image_url": "https://taisho.design/_app/immutable/assets/cover.B0AgiIDd.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "TaishoDS Core"
+    },
+    {
+      "id": 8589,
+      "source_id": 34,
+      "original_url": "https://strebkov.dev/posts/freehand-vs-claude-code/",
+      "title": "Don't sleep on it: Freehand vs Claude Code on two real bug fixes",
+      "summary": "Freehand and Claude Code each solved two NATS bugs in all 12 runs, but Freehand used 160.9 versus 89.0 minutes and cost $22.21 versus $19.18. Five-minute prompt-cache expiration caused roughly $1 rewrites after long waits; a four-minute cap removed misses but increased calls 48%.",
+      "ideas": [
+        "Five-minute cache expiry turned long sleeps into costly full-context rewrites",
+        "Capping waits removed cache misses but prompted 48% more model calls",
+        "Both harnesses passed held-out NATS regression tests in every run",
+        "Patch quality varied independently of harness",
+        "The experiment covered only two bugs and three runs per cell"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get raw per-run evidence on Freehand and Claude Code fixing NATS bugs, including prompt-cache expiration, polling interventions, patch quality, and the exact time and token costs exposing the trade-offs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:10:37.309043"
+    },
+    {
+      "id": 8588,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-rz10012-derived-blazor-component-after-upgrading-to-dotnet-11-sdk/",
+      "title": "Fix: RZ10012 \"Found markup element with unexpected name\" for a derived Blazor component after upgrading to the .NET 11 SDK",
+      "summary": "SDK 11.0.100's Razor source generator emits base-less \"type shell\" declarations for components whose @code contains markup, breaking discovery of derived Blazor components with RZ10012. The reproduced matrix shows retargeting to net10.0 doesn't help because the buggy generator ships with the SDK, not the target framework.",
+      "ideas": [
+        "Fallback components emit declaration shells lacking base types, breaking IComponent discovery for derived classes.",
+        "Retargeting to net10.0 doesn't fix RZ10012; the generator ships with the SDK.",
+        "Generic base's [Parameter] properties must move to a .cs partial or call sites fail CS8917.",
+        "Promote RZ10012 to an error to avoid shipping components as dead HTML elements.",
+        "SDK 11.0.101 still ships the pre-fix Razor compiler; relief arrives in 11.0.2xx."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading gives you the full repro matrix across SDK versions, the type-shell mechanism lifted from generator source, ranked workarounds, and the generic-base parameter fix that issue threads omit.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:08:49.640260",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-rz10012-derived-blazor-component-after-upgrading-to-dotnet-11-sdk.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: RZ10012 \"Found markup element with unexpected name\" for a derived Blazor component after upgrading to the .NET 11 SDK - Start Debugging"
+    },
+    {
+      "id": 8587,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-codex-exec-ignores-project-config-and-mcp-servers-in-an-untrusted-directory/",
+      "title": "Fix: codex exec Ignores Project Config and MCP Servers in an Untrusted Directory (--trust)",
+      "summary": "Codex CLI 0.169.0 introduced a change that disables loading of project‑local .codex/config.toml, MCP servers, hooks and policies in untrusted directories. Trust must be granted via `codex exec --trust` or a `[projects]` entry, which writes a trusted key based on the repo root.",
+      "ideas": [
+        "Codex exec now requires explicit project trust; use --trust or add a trusted entry in ~/.codex/config.toml."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "It shows exactly how to re‑enable project .codex config and MCP servers using --trust or manual TOML entries, plus path‑resolution rules and a CI guard to avoid silent failures.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:08:41.442003",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-codex-exec-ignores-project-config-and-mcp-servers-in-an-untrusted-directory.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: codex exec Ignores Project Config and MCP Servers in an Untrusted Directory (--trust) - Start Debugging"
+    },
+    {
+      "id": 8586,
+      "source_id": 34,
+      "original_url": "https://stacktoheap.com/blog/2026/12/09/prompt-caching-part-3/",
+      "title": "Prompt Caching, Part 3: OpenAI, Codex and pi",
+      "summary": "The article reverse-engineers OpenAI prompt caching and Codex request behavior via proxy captures, covering implicit breakpoints, turn-by-turn token accounting, WebSocket chaining, and late-tool injection. Codex writes 13,531 tokens initially, later turns read nearly the full prior prompt, while per-session keys prevent reuse.",
+      "ideas": [
+        "OpenAI implicit mode caches through latest message and bills writes at 1.25x.",
+        "Codex appends tool-call records; each turn reads prior and writes suffix.",
+        "Per-session prompt_cache_key prevents cache sharing across Codex sessions.",
+        "WebSocket chaining sends only new items but bills full prior prompt.",
+        "Three trailing tokens remain uncached in every captured Codex request."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading gives exact Codex request shapes, turn-by-turn cache read/write token counts, implicit breakpoint behavior, and why WebSocket chaining still bills full prompt tokens.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:08:32.414223",
+      "image_url": "https://stacktoheap.com/images/prompt-caching-deep-dive-hero.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8585,
+      "source_id": 34,
+      "original_url": "https://stacktoheap.com/blog/2026/12/09/prompt-caching-part-2/",
+      "title": "Prompt Caching, Part 2: Anthropic and Claude Code",
+      "summary": "The author built a proxy to record Claude Code’s Anthropic API calls and examined its prompt‑caching mechanics. The first request wrote 32,651 tokens, creating three nested cache entries of ~18.4 k, ~20.1 k, and 32.65 k tokens with a 1‑hour TTL.",
+      "ideas": [
+        "Claude Code inserts three manual cache breakpoints: identity line, main prompt, and final block.",
+        "Cache entries are nested; reading the longest matching prefix minimizes token recomputation.",
+        "Each read restarts the TTL, allowing sessions to keep cache for over an hour.",
+        "Tools definitions occupy ~20 k tokens, dominate request size and benefit from early breakpoints."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece shows the exact JSON Claude Code sends, the measured token counts per cache entry, and how its moving/fixed breakpoints affect cost and cache reuse.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:07:01.683911",
+      "image_url": "https://stacktoheap.com/images/prompt-caching-deep-dive-hero.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8584,
+      "source_id": 34,
+      "original_url": "https://seg6.space/posts/linux-keyring/",
+      "title": "the linux keyring has no idea who's asking",
+      "summary": "The piece argues any same-user process can read an unlocked Linux keyring, then presents vaultd with per-program prompts, audit/rate limits, SSH agent, separate-user mode, and YubiKey Bio consent. It states pidfd attribution cannot defeat LD_PRELOAD or ptrace masquerade, but telemetry can stop silent bulk theft.",
+      "ideas": [
+        "Any same-user process can enumerate unlocked Secret Service secrets.",
+        "Keyring stores cookie keys and credentials for many applications.",
+        "Process identity fails under LD_PRELOAD and ptrace masquerade.",
+        "Wayland compositors can allow virtual keyboard input emulation.",
+        "Logging and rate limits can detect bulk secret reads.",
+        "Agents can use secrets without exporting private key material.",
+        "Separate-user keyring access blocks offline database theft.",
+        "FIDO2 touch prevents silent programmatic approvals.",
+        "Browser cookie keys remain extractable once held in memory."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It explains how same-user processes can enumerate unlocked keyring secrets, why process identity is not a security boundary, and which mitigations like audit logging, agent-stored keys, isolation, and hardware touch can still slow malware.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:03:12.871511"
+    },
+    {
+      "id": 8583,
+      "source_id": 34,
+      "original_url": "https://samlaf.github.io/programming/carving-a-database-at-its-joints.html",
+      "title": "Carving a database at its joints",
+      "summary": "It presents a joint-based taxonomy of distributed database architectures, showing where data is split, replicated, and validated. The hardest fact: Aurora has one writer while RAC has many, and DSQL’s reads never reach the validation fleet, limiting it to snapshot isolation.",
+      "ideas": [
+        "Distributed databases differ by where validation, replication, and split joints sit",
+        "Spanner range owners enforce locks during transactions; DSQL checks conflicts at commit",
+        "Calvin removes cross-shard commit protocols by fixing transaction order globally",
+        "Aurora has one writer while RAC has many, despite both being shared disk"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece gives the three-joint framework, exact placement of split, replication, and validation joints, and concrete comparisons like Spanner range owners versus DSQL adjudicators.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:00:38.763528"
+    },
+    {
+      "id": 8582,
+      "source_id": 34,
+      "original_url": "https://routerjockey.com/spanning-tree-per-vlan/",
+      "title": "Spanning Tree Deep Dive, Part 2: A Tree for Every VLAN",
+      "summary": "IEEE MST regions and Cisco PVST+ are dissected through Arista/Cisco captures that decode BPDUs and state transitions. Region membership hashes all 4,096 VLAN mappings, while native VLAN 20 can carry VLAN 1’s untagged IEEE BPDU.",
+      "ideas": [
+        "MST region identity combines region name, revision, and a VLAN-to-instance digest.",
+        "All 4,096 VLAN mappings affect the digest, even for nonexistent VLANs.",
+        "Default MST configuration advertises digest AC36177F50283CD4B83821D8AB26DE62.",
+        "MSTP sender fields expose the CIST root, making a region appear as one bridge.",
+        "Native VLAN 20 can carry VLAN 1’s untagged IEEE spanning-tree BPDU.",
+        "Global BPDU filtering disables itself after ingress BPDUs remove PortFast."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You gain packet-level BPDU decoding, lab evidence for native-VLAN failures, and precise semantics for MSTP/PVST+ interoperability and Cisco’s global-versus-interface guard commands.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:56:07.782470",
+      "image_url": "https://routerjockey.com/images/og/spanning-tree-per-vlan.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8581,
+      "source_id": 34,
+      "original_url": "https://rewirebio.io/blog/dream-folding-bench-and-coding-agents-on-protein-folding/",
+      "title": "Dream-Folding-Bench and Coding Agents on Protein Folding: Template Search, Force-Field Feedback, and Memorization Limits",
+      "summary": "Zheng et al.’s Dream-Folding-Bench tests 12 coding agents on 53 CASP16 chains, with Claude Fable 5.2 scoring 56.9 mean GDT_TS open-book versus 24.1 closed-book. The audit finds template availability, scoring quirks, timeouts, reruns, and $51,000 in estimated API/database costs drive much of the result.",
+      "ideas": [
+        "Open-book retrieval adds over 30 GDT_TS points across coding-agent evaluations.",
+        "A distance-only lDDT metric favors a clashing 7.5 Å sphere over 11 closed-book agents.",
+        "Force-field feedback eliminates atomic overlaps but barely improves global topology.",
+        "Timeouts, shared cores, manual reruns, and harness swaps materially alter benchmark scores.",
+        "Template-free folding falls to 32.0 median GDT_TS versus AlphaFold 3’s 85.4.",
+        "Reproducing 72 open-book runs requires 2.31 TB databases and about $51,000 in API fees."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "Full reading exposes the sandbox’s resource gates, database versions, scoring traps, agent traces, and reproducible PDB audit code. It also quantifies how templates, evaluator signals, harness failures, reruns, and unavailable artifacts constrain the headline comparison.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:50:44.708145",
+      "image_url": "https://rewirebio.io/blog/dream-folding-bench-and-coding-agents-on-protein-folding/opengraph-image",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Dream-Folding-Bench and Coding Agents on Protein Folding: Template Search, Force-Field Feedback, and Memorization Limits"
+    },
+    {
+      "id": 8580,
+      "source_id": 34,
+      "original_url": "https://rakshazi.me/blog/prompt-injecting-llms/",
+      "title": "Prompt injecting LLMs, raw prompting included",
+      "summary": "Nikita Chernyi stress-tests prompt-injection defenses against LFM3 1.7B and Qwen 4 35B A3B using 21 document fixtures and ten protection methods. Raw injections hijacked 13% of LFM3 runs versus 5% of Qwen runs, while the hardened stack reached 0% hijacks on both.",
+      "ideas": [
+        "Small LFM3 obeyed 13% of raw injections; Qwen4 obeyed 5%.",
+        "Plain warning fences increased LFM3 hijacking from 13% to 20%.",
+        "Datamarking reduced LFM3 hijacking to 7% while retaining 70% task accuracy.",
+        "Hardened defenses preserved 91% Qwen and 89% LFM3 task accuracy.",
+        "Multilingual and romanized injections bypassed regex-oriented defenses.",
+        "The preflight classifier rejected all 30 clean documents.",
+        "Qwen4 sometimes forged END OF DOCUMENT and TASK blocks after injection.",
+        "Model Lab and an included Python script operationalize the hardened stack."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "By the end, you can reproduce a 4,160-run prompt-injection benchmark, inspect its injection fixtures and defense configurations, and apply a hardened Python defense informed by model-specific hijack and task-accuracy rates.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:49:20.084043"
+    },
+    {
+      "id": 8579,
+      "source_id": 34,
+      "original_url": "https://prolinix.com/blog/tapster/",
+      "title": "Tapster: Measure Touchscreen Latency with a Hacked Screen Clicker",
+      "summary": "Tapster turns a €7 screen clicker and RP2040 into a timed capacitive-touch actuator, correlating taps with Linux evdev events. On a Raspberry Pi 4, an I²C TDDI panel showed 34.1 ms median latency: 26.8 ms in its controller and 7.1 ms in I²C transfer.",
+      "ideas": [
+        "Remove one resistor to externally control the clicker's transistor and add timestamped capacitive touches.",
+        "Synchronize RP2040 and host clocks using 200 probes; fastest round-trip error is 10–30 µs.",
+        "Most latency precedes Linux: 26.8 ms controller plus 7.1 ms I²C transfer.",
+        "Randomize tap timing to avoid locking stimulus to the touch controller's scan cycle.",
+        "A dead-man switch releases the actuator two seconds after host keep-alives stop."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the exact resistor modification, safe wiring, firmware and host-tool commands, clock-synchronization method, randomized benchmark procedure, and failure modes needed to reproduce the measurements.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:47:25.392208",
+      "image_url": "https://prolinix.com/blog/tapster/feature.jpg",
+      "image_width": 2731,
+      "image_height": 1024,
+      "image_alt": ""
+    },
+    {
+      "id": 8578,
+      "source_id": 34,
+      "original_url": "https://pierrezemb.fr/posts/moonpool-0-9/",
+      "title": "Moonpool 0.9: my Rust simulation framework is no longer hobby-grade",
+      "summary": "Moonpool 0.9 is a deterministic Rust simulation framework with six providers, fault injection, TLA+ trace checking, journal recovery, and guided seed exploration. Its explorer reached dungeon floor 5 while new seeds never passed floor 1, and simulated storage/network model fsync and silent-TCP failures.",
+      "ideas": [
+        "Six providers abstract time, tasks, network, randomness, storage, and machine counters.",
+        "Deterministic seed replay enables checkpointing, reseeding, and targeted fault exploration.",
+        "Replication tolerances downgrade destructive shard faults into survivable restarts or crashes.",
+        "Swarm testing randomizes fault subsets so one failure does not mask another.",
+        "Browser-native simulations compile because providers perform no host syscalls.",
+        "Guided exploration reached floor five while fresh seeds never left floor one.",
+        "Experimental crates add TLA+ checking, FoundationDB-style RPC, and CLSTORE journaling."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the provider abstraction and Rust generics that let one implementation run under Tokio or deterministic simulation, plus concrete fault-injection, replication-tolerance, replay, and seed-exploration code.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:46:16.914626"
+    },
+    {
+      "id": 8577,
+      "source_id": 34,
+      "original_url": "https://peterkellner.net/2026/12/09/two-6k-monitors-10gb-ethernet-thunderbolt-bandwidth/",
+      "title": "Two 6K Monitors and 10Gb Ethernet on a Mac: The Thunderbolt Bottleneck I Did Not Expect",
+      "summary": "A MacBook Pro chained two 6K monitors and a Thunderbolt 3 10GbE adapter, measuring the adapter behind the displays and on its own port. Outbound throughput fell from 9.25 to 0.92 Gb/s while ioreg showed roughly 39 of 40 Gb/s allocated to video.",
+      "ideas": [
+        "Daisy-chained 6K displays leave about 1 Gb/s outbound for 10GbE.",
+        "A separate Thunderbolt port restores roughly 9.25 Gb/s iperf3 throughput.",
+        "ioreg’s 400-unit link value represents a 40 Gb/s Thunderbolt link.",
+        "Concurrent traffic can starve receive throughput to 197 Mb/s.",
+        "Parallel connections cannot exceed the chained path’s aggregate ceiling."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "The full piece supplies repeatable iperf3/SMB benchmarks, exact daisy-chain topology, and ioreg bandwidth fields that explain why display traffic starves a shared 10GbE path. Its undocumented-field interpretation is plausible rather than vendor-confirmed.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:45:15.195067",
+      "image_url": "https://peterkellner.net/images/thunderbolt-6k-10gbe-bottleneck-og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8576,
+      "source_id": 34,
+      "original_url": "https://paganel-dev.github.io/blog/pag-drift/",
+      "title": "Comparing a MySQL table with its Postgres copy without moving the rows",
+      "summary": "Paganel's pag drift fingerprints primary-key ranges in MySQL and Postgres, then reads rows only where fingerprints differ. It includes exact SQL, 200-row preflight validation, and benchmarks from 271.7s full scan to 52.5s for one changed row.",
+      "ideas": [
+        "Per-range counts plus two 64-bit MD5 sums avoid moving all rows.",
+        "SQL canonical text is validated before trusting database fingerprints.",
+        "Mismatched ranges split to 10,000-row leaves for direct comparison.",
+        "Requires integer, date, or timestamp as first key column."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "It explains the range fingerprint algorithm, exact cross-database SQL, validation preflight, and measured 10M-row comparisons, with clear failure and cost tradeoffs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:43:31.355658",
+      "image_url": "https://paganel-dev.github.io/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8575,
+      "source_id": 34,
+      "original_url": "https://ozkanpakdil.github.io/posts/my_collections/2026/2026-12-10-nvdriver-test-laptop/2026-12-09-nvdriver-mx450-first-tu117-silicon/",
+      "title": "First silicon boot of the clean-room Rust NVIDIA driver on a GeForce MX450 (TU117) — and a surprise ~7×",
+      "summary": "The clean-room Rust NVIDIA kernel driver (nvidia_rs) booted for the first time on TU117 silicon, an HP MX450, replacing the stock open module for llama.cpp benchmarks. It matched memory paths within 0.3–4.7% and cut cold cuInit from 67.5 ms to 10.0 ms.",
+      "ideas": [
+        "libcuda refuses /dev/nvidia-uvm until /sys/module/nvidia_uvm/initstate exists; a presence shim passes",
+        "PTX JIT resolves plain .so.1 sonames; a broken symlink falls back to a mismatched JIT and GPFs",
+        "nvdriver keeps GSP firmware resident across process exits, skipping per-process CUDA boot cost",
+        "Stale /dev/nvidia-uvm major-minor nodes left by prior drivers cause ENXIO until deleted",
+        "Laptop GPU throughput is bottlenecked by PCIe, memory controller, and power, not the driver"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading the full piece gives the strace-backed root causes — the UVM initstate gate and PTX JIT soname trap — plus exact MOK-signing and driver-swap commands and full benchmark deltas.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T06:43:07.553218"
+    },
     {
       "id": 8574,
       "source_id": 34,
