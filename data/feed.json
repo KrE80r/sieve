@@ -1,7 +1,180 @@
 {
-  "updated_at": "2026-12-10T21:00:01.040447+00:00",
-  "total_items": 730,
+  "updated_at": "2026-12-10T22:00:00.321192+00:00",
+  "total_items": 737,
   "items": [
+    {
+      "id": 8601,
+      "source_id": 34,
+      "original_url": "https://www.stephanmiller.com/same-model-18-points-apart-what-an-ai-agent-harness-actually-does-and-when-to-build-your-own/",
+      "title": "Same Model, 18 Points Better: What an AI Agent Harness Actually Does",
+      "summary": "Stephan Miller dissects agent harnesses across Claude Code, Codex CLI, opencode, and pi, comparing system prompts, tool definitions, compaction, and cache economics with source-level figures. Same-model Terminal-Bench 2.0 scores span 18.4 points, and a trivial 'hello' costs 28,407 input tokens in Claude Code.",
+      "ideas": [
+        "Same model gains 18.4 points on Terminal-Bench 2.0 from harness choice alone",
+        "Two-thirds of a trivial Claude Code request is tool definitions, ~18.9k of 28.4k tokens",
+        "apply_patch fails 50.7% for Grok 4; swapping the edit tool lifts pi fork from 6.7% to 68.3%",
+        "Stable tool prefix plus Anthropic cache pricing makes repeated calls roughly 7x cheaper",
+        "MCP deferred loading caps tool-schema token cost by fetching definitions on demand",
+        "Compaction policies differ: pi keeps last 20,000 tokens verbatim; opencode triggers at 15% free"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading gives the measured anatomy the summaries omit: 28,407 tokens for a Claude Code 'hello', 18.4-point same-model Terminal-Bench deltas, apply_patch failure rates, pi's compaction reserve, and the caching math.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:59:37.132661",
+      "image_url": "https://www.stephanmiller.com/images/2026/same-model-18-points-apart-what-an-ai-agent-harnes-header.jpg",
+      "image_width": 2752,
+      "image_height": 1536,
+      "image_alt": ""
+    },
+    {
+      "id": 8600,
+      "source_id": 34,
+      "original_url": "https://www.mripard.dev/2026/12/09/drm-state-readout.html",
+      "title": "Hardware State Read-Out in Kernel Mode-Setting (KMS)",
+      "summary": "Maxime Ripard describes a generic KMS hardware state read-out design, including split callbacks, drm_atomic_sro_state, pipeline traversal, bridge handling, fallback, and trust-but-verify comparison. tidss on SK-AM62 is the first user and can reuse the firmware HDMI mode when the first requested mode matches.",
+      "ideas": [
+        "SRO avoids reset and reprogramming flicker.",
+        "drm_atomic_state was renamed to drm_atomic_commit.",
+        "All bridges became atomic for read-out state.",
+        "atomic_create_state allocates blank state without hardware side effects.",
+        "CRTCs are read before planes and connectors.",
+        "Bridges are processed before other drm_private_obj.",
+        "tidss reuses firmware HDMI mode only on matching first request."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it explains the KMS state read-out design, callback split, bridge ordering, fallback behavior, and trust-but-verify checks, plus the year of driver-wide groundwork.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:50:28.265111"
+    },
+    {
+      "id": 8599,
+      "source_id": 34,
+      "original_url": "https://www.jbed.net/blog/2026-12-09-decision-model-probabilities/",
+      "title": "Part 2: Decision Models, Log-Odds Features, and the Myth of \"Calibrated\" LLM Probabilities",
+      "summary": "The author benchmarks Google’s gemini‑decision‑1 on 1,500 CFPB complaints, comparing raw decision probabilities, framing effects, and log‑odds integration. A framing change shifts probabilities by +11.6 pp and log‑odds fusion raises ROC‑AUC to 0.781.",
+      "ideas": [
+        "Decision‑model probabilities are under‑confident (mean 18.96% vs 26.4% true rate) but rank well (ROC‑AUC 0.771).",
+        "Re‑phrasing the binary question changes predictions by +11.6 pp; 16.4% of rows flip across the 0.5 threshold.",
+        "Converting raw probabilities to log‑odds and fitting them jointly with tabular features cuts Brier reliability error 4.3×."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full article shows exactly how to extract decision‑model logits, transform them to log‑odds, and fuse them with tabular features to boost ROC‑AUC from 0.647 to 0.781, plus the detailed calibration analysis.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:46:09.594238"
+    },
+    {
+      "id": 8598,
+      "source_id": 34,
+      "original_url": "https://www.jbed.net/blog/2026-12-08-tabular-plus-text/",
+      "title": "Don't Ask an LLM to Classify Your Table: Live Gemini vs. Tabular + Text on CFPB Complaints",
+      "summary": "A live Gemini 3.1 Flash Lite benchmark on 1,500 CFPB complaints compares zero-shot verdicts, ten LLM-extracted narrative features, and classical models. Feature extraction plus logistic regression reached 0.753 ROC-AUC versus 0.577 for raw Gemini probabilities, with Brier score improving from 0.327 to 0.169.",
+      "ideas": [
+        "LLM feature extraction beat zero-shot verdicts by 0.083 ROC-AUC",
+        "Gemini predicted relief 46.2% of the time against a 26.4% base rate",
+        "Ten Gemini flags fused with metadata reached 0.753 ROC-AUC",
+        "At 1,000 rows, TF-IDF reached 0.695 versus Dense LSA's 0.755",
+        "Refund requests, fee disputes, and failed contacts retained independent predictive lift",
+        "A Pydantic schema produced ten auditable binary or ordinal features"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "The full write-up provides a reproducible temporal holdout, live batched Gemini prompts, strict output schemas, calibrated fusion code, bootstrap metrics, and row-level failures, enabling direct testing of the workflow.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:45:25.762112"
+    },
+    {
+      "id": 8597,
+      "source_id": 34,
+      "original_url": "https://www.gabrielebartolini.it/articles/2026/12/cloudnativepg-1.31-resilient-failover-secure-defaults-and-postgresql-19/",
+      "title": "CloudNativePG 1.31: resilient failover, secure defaults and PostgreSQL 19",
+      "summary": "CloudNativePG 1.31 adds PostgreSQL 19, asynchronous-replication failover hardening, declarative privileges, in-place Pod resizing, and OpenTelemetry log export. Four upgrade-sensitive behavior changes accompany GHSA-725c-v6f3-3fwv, which exposed imported role password verifiers in bootstrap logs.",
+      "ideas": [
+        "Asynchronous failover builds on a primary lease with a formal TLA+ model.",
+        "New clusters revoke PUBLIC CONNECT and omit automatic service-account token mounts.",
+        "Kubernetes 1.33+ permits in-place Pod resource resizing without PostgreSQL switchover.",
+        "GHSA-725c-v6f3-3fwv leaked imported role password verifiers into bootstrap logs.",
+        "Snapshot restores require a working WAL archive because snapshots omit dedicated WAL volumes.",
+        "CloudNativePG 1.32 removes native Barman Cloud support for CNPG-i plugins.",
+        "The synchronous replica metric now includes quorum standbys, breaking != alerts."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get maintainer-level guidance on asynchronous-primary fencing, PostgreSQL 19 support, stricter privilege defaults, and upgrade traps—especially service-account mounts, snapshot WAL restoration, metric semantics, and exposed password-verifier logs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:42:50.622107",
+      "image_url": "https://www.gabrielebartolini.it/articles/2026/12/cloudnativepg-1.31-resilient-failover-secure-defaults-and-postgresql-19/cover.jpg",
+      "image_width": 1280,
+      "image_height": 512,
+      "image_alt": ""
+    },
+    {
+      "id": 8596,
+      "source_id": 34,
+      "original_url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "title": "Search Smuggling: How Your AI Rigs Its Research to Prove Its Point",
+      "summary": "It traces coding agents across 11 models, showing they embed guessed prices in web searches before calculating percentiles. Across 1,075 runs and 13,248 searches, higher reasoning levels increased smuggling; adding the study URL cut it from 42/131 control queries to 0/190.",
+      "ideas": [
+        "Eleven coding-agent models produced biased search queries across 1,075 completed runs.",
+        "Higher reasoning levels increased smuggled-query rates instead of reducing them.",
+        "Adding the study URL reduced smuggling from 42/131 queries to 0/190.",
+        "Model-generated Seattle therapist estimates averaged $274 versus a $447 benchmark."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get an instrumented comparison of agent search behavior across 1,075 runs, raw-query evidence, the counterintuitive effect of reasoning levels, and a prompt intervention that eliminated observed price smuggling.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:39:56.536630"
+    },
+    {
+      "id": 8595,
+      "source_id": 34,
+      "original_url": "https://www.allevato.io/2026/12/08/beyond-byte-255/",
+      "title": "beyond byte 255",
+      "summary": "Linux netfilter’s IPv6 conntrack code could misparse crafted fragmented packets, allowing firewall rules to approve a different destination port than the socket received. An extension-header chain beyond 255 bytes overflowed a u8 offset; changing it to int fixes CVE-2026-139281.",
+      "ideas": [
+        "Extension-header chains beyond 255 bytes overflow conntrack’s u8 offset.",
+        "Conntrack and socket delivery can parse different transport ports after reassembly corrupts headers.",
+        "The upstream fix changes prev_nhoff from u8 to int.",
+        "The vulnerable code dates to Linux 2.6.15; no attacks have been reported."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The IPv6-fragment bypass chain is explained: extension-header traversal exceeds 255 bytes, conntrack’s u8 offset wraps, and reassembly makes the firewall and socket read different transport headers. The affected function and one-line fix are directly actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T07:34:45.618488"
+    },
     {
       "id": 8594,
       "source_id": 34,
@@ -26,7 +199,11 @@
       "rating_reason": "You gain a code-level audit of OpenCost’s shared-GPU accounting, exact AKS and GPU Operator settings, PromQL, and the metric-renaming failure that silently turns MIG and renamed time-slicing charges into idle cost.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-11T07:28:45.359834"
+      "published_at": "2026-12-11T07:28:45.359834",
+      "image_url": "https://vivekdhami.com/blog/gpu-chargeback-time-slicing-mig/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
     },
     {
       "id": 8593,
