@@ -1,7 +1,185 @@
 {
-  "updated_at": "2026-12-11T13:00:00.518219+00:00",
-  "total_items": 726,
+  "updated_at": "2026-12-11T14:00:00.269429+00:00",
+  "total_items": 733,
   "items": [
+    {
+      "id": 8625,
+      "source_id": 34,
+      "original_url": "https://www.patrickstevens.co.uk/posts/2026-12-11-deterministic-simulation-net/",
+      "title": "A deterministic .NET runtime for simulation testing (F# Advent Calendar)",
+      "summary": "WoofWare.PawPrint, an F#-written deterministic .NET runtime atop a simulated POSIX kernel, replays seeded executions of unmodified programs to expose concurrency bugs. It diagnosed three real flaky tests in five minutes; cyclic F# module initialisation crashes roughly one in ten CoreCLR runs.",
+      "ideas": [
+        "WoofWare.PawPrint controls clock, thread scheduling, filesystem, randomness, and network with replayable seeds",
+        "Async.AwaitTask checks cancellation once, then ignores it until the awaited task completes",
+        "F# <StartupCode$Lib>.$Modules static constructor creates a cyclic initialisation race crashing ~10% of runs",
+        "CoreCLR garbled parallel printfn output in 137 of 300 runs; PawPrint reproduces per seed",
+        "EagerDeadlines clock jitter deterministically catches Thread.Sleep-dependent flaky tests at specific seeds"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "Reading yields runnable reproduction programs, exact scheduler seeds, and jitter configurations for each bug, plus a mechanistic walkthrough of the F# static-initialisation cycle against ECMA-335 II.10.5.3.3.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:58:15.131810"
+    },
+    {
+      "id": 8624,
+      "source_id": 34,
+      "original_url": "https://www.evcreate.com/tesla-gen2-ibooster-can-control/",
+      "title": "Tesla Gen2 iBooster CAN control",
+      "summary": "Actuate Labs reverse‑engineered the Tesla Gen2 iBooster CAN protocol and built a Teensy‑based brake‑by‑wire controller. The flow command maps to 0.0146 mm/s per count, with 0.28 s request‑to‑accept latency and an 18.66 mm stroke limit.",
+      "ideas": [
+        "CAN IDs 0x38B‑0x38F and 0x39D carry ESP↔iBooster commands, positions, and status.",
+        "CRC8/SAE‑J1850 (poly 0x1D, init/xor 0xFF) validates all frames.",
+        "Rod velocity = (flow‑0x7E00) × 0.0146 mm/s, enabling precise speed control."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full write‑up gives you the exact CAN IDs, CRC‑8 parameters, flow‑to‑speed conversion, and bench‑tested latency and stroke limits needed to implement a Tesla iBooster brake controller.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:50:25.764904",
+      "image_url": "https://www.evcreate.com/wp-content/uploads/2026/12/Gen2-iBooster.jpg",
+      "image_width": 1000,
+      "image_height": 400,
+      "image_alt": "Gen2 iBooster"
+    },
+    {
+      "id": 8623,
+      "source_id": 34,
+      "original_url": "https://www.benjoffe.com/fast-hebrew-date",
+      "title": "A 10x Faster Hebrew Date Algorithm",
+      "summary": "Ben Joffe presents a branchless 32-bit Hebrew-date algorithm faster than most Gregorian converters, benchmarked at 2.36 ns per conversion on Apple M4 Pro. It covers the full signed 32-bit rata-die range without lookup tables.",
+      "ideas": [
+        "Month/day extraction uses a 2218 step and 65536 divisor.",
+        "Splitting years at day 88 makes all six lengths branchless.",
+        "Leap and nonleap years coincide for the first 88 days."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Reading it gives the step-by-step EAF derivation, 32-bit year-start math, benchmark comparisons, and branchless conversion code rather than a generic calendar overview.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:48:30.168410",
+      "image_url": "https://www.benjoffe.com/manual-assets/fast-hebrew-socialthumb.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8622,
+      "source_id": 34,
+      "original_url": "https://tauraamui.site/blog/tsv-a-tour-with-real-footage",
+      "title": "TSV: a tour, with real footage",
+      "summary": "TSV is a database-free Linux NVR that stores H.264 footage, event metadata, and vector-search data together. It supports local CLIP retrieval and byte-offset events; one-day queries read 1.5 MiB in 0.7 milliseconds, but cold disk reads took 0.76 seconds.",
+      "ideas": [
+        "Events embed byte offsets inside hourly H.264 files, eliminating a separate event database.",
+        "MobileCLIP-S2 embeddings enable local text search over object-detection crops.",
+        "The first 64 KiB reserves indexes and 1,280 event slots per hourly file.",
+        "Kind masks skip irrelevant hours, with day queries reading 1.5 MiB in 0.7 milliseconds.",
+        "Versioned zone history preserves historical search semantics after edits.",
+        "Cold spinning-disk queries took 0.76 seconds; SQLite comparisons remain limited."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the on-disk event format, search-region layout, detection pipeline, zone semantics, CLI queries, crash recovery, and candid benchmark caveats; the linked Go source makes the design inspectable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:38:55.678920"
+    },
+    {
+      "id": 8621,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-claude-code-aborts-requests-after-5-minutes-with-slow-or-local-models/",
+      "title": "Fix: Claude Code Aborts API Requests After 5 Minutes With Slow or Local Models (\"Request timed out\")",
+      "summary": "Claude Code 2.1.328+ can keep local Ollama-compatible requests alive by disabling its body-idle timeout and extending stream watchdogs to 30 minutes. The hard limit is 30 minutes, while a 134k-token Gemma 4 31B prefill exceeded the old 300-second cutoff.",
+      "ideas": [
+        "Claude Code custom endpoints abort silent streams after 300 seconds by default.",
+        "Version 2.1.328 made CLAUDE_STREAM_IDLE_TIMEOUT_MS also extend body-idle timeouts.",
+        "Set API_FORCE_IDLE_TIMEOUT=0 and CLAUDE_STREAM_IDLE_TIMEOUT_MS=1800000 in settings.json.",
+        "Debug signatures distinguish body, byte, stream, and first-byte timeout paths.",
+        "BUN_CONFIG_HTTP_IDLE_TIMEOUT alone cannot override Claude Code’s independent watchdogs.",
+        "Claude Code retries failed turns eleven times by default, repeating expensive local prefills.",
+        "Reduce MCP tool definitions and prompt size when prefill exceeds 30 minutes."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "You gain a version-specific diagnosis of Claude Code’s five-minute aborts, the distinct idle, stream, header, and retry timers, and an actionable settings.json fix with debug-log signatures for identifying each timeout.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:36:48.495707",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-claude-code-aborts-requests-after-5-minutes-with-slow-or-local-models.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: Claude Code Aborts API Requests After 5 Minutes With Slow or Local Models (\"Request timed out\") - Start Debugging"
+    },
+    {
+      "id": 8620,
+      "source_id": 34,
+      "original_url": "https://stacktoheap.com/blog/2026/12/10/prompt-caching-part-4/",
+      "title": "Prompt Caching, Part 4: Through an AI Gateway",
+      "summary": "Tested prompt caching through LiteLLM 1.113.0 by replaying five-turn conversations for OpenAI and Claude under plain, key, and breakpoint settings. Claude's five breakpoints run cost $0.0029 versus $0.0084 plain; OpenAI cached 11,275+ tokens automatically.",
+      "ideas": [
+        "OpenAI cached plain Chat Completions automatically",
+        "Claude cached only when breakpoints were supplied",
+        "LiteLLM kept Anthropic breakpoints intact",
+        "OpenAI's breakpoints were removed",
+        "prompt_cache_key reached only OpenAI",
+        "Thinking blocks survived the roundtrip",
+        "Gateway can inject breakpoints globally",
+        "OpenAI's breakpoint translated to Claude"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Full piece gives recorder-derived request mappings, exact payloads, and cache counts showing why OpenAI caches plain Chat Completions while Anthropic needs breakpoints.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:35:56.601479"
+    },
+    {
+      "id": 8619,
+      "source_id": 34,
+      "original_url": "https://signal11.io/blog/2026-12-11-iocharger-ev-charger-rce/",
+      "title": "Iocharger: Pre-Auth Bluetooth to Internal Network",
+      "summary": "Researchers discovered nine CVEs in the Iocharger firmware, including pre‑authentication Bluetooth RCE, web‑interface command injection, and an OCPP remote‑shell feature. The Bluetooth exploit triggers root code execution via a crafted adduser command to UUID 0001, and the OCPP shell can be invoked via a DataTransfer message ID Shell.",
+      "ideas": [
+        "Pre‑auth Bluetooth adduser command creates admin without login.",
+        "OCPP DataTransfer “Shell” writes and runs attacker‑supplied script as root.",
+        "Web UI command injection persists via firmware reboot loop.",
+        "Broadcast UDP packet can toggle charging relays on any charger in subnet.",
+        "Default Wi‑Fi hotspot with common password exposes management interface to nearby attackers."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You’ll see the exact Bluetooth GATT UUIDs, the unauthenticated add‑user exploit, and the OCPP DataTransfer shell command chain that give root on the charger.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:32:18.928505",
+      "image_url": "https://signal11.io/_astro/iocharger-hero.BpM1YXZD.png",
+      "image_width": 1672,
+      "image_height": 941,
+      "image_alt": ""
+    },
     {
       "id": 8618,
       "source_id": 34,
@@ -22,7 +200,11 @@
       "rating_reason": "You get the exact GPU pruning algorithm, BlockMax index layout, benchmark methodology, and runnable PyTerrier integration, with concrete guidance on GPU-memory constraints and offloading trade-offs.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-11T23:28:19.870975"
+      "published_at": "2026-12-11T23:28:19.870975",
+      "image_url": "https://retrieval.blog/flash-retr/card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "FlashRetrieve: Searching 100M+ documents in 56 microseconds. Diagram of the CPU sending a query to the GPU, which scores a few blocks of a BlockMax index and skips the rest."
     },
     {
       "id": 8617,
@@ -853,11 +1035,7 @@
       "rating_reason": "Reading gives exact Codex request shapes, turn-by-turn cache read/write token counts, implicit breakpoint behavior, and why WebSocket chaining still bills full prompt tokens.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-11T07:08:32.414223",
-      "image_url": "https://stacktoheap.com/images/prompt-caching-deep-dive-hero.png",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
+      "published_at": "2026-12-11T07:08:32.414223"
     },
     {
       "id": 8585,
@@ -879,11 +1057,7 @@
       "rating_reason": "Reading the full piece shows the exact JSON Claude Code sends, the measured token counts per cache entry, and how its moving/fixed breakpoints affect cost and cache reuse.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-11T07:07:01.683911",
-      "image_url": "https://stacktoheap.com/images/prompt-caching-deep-dive-hero.png",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
+      "published_at": "2026-12-11T07:07:01.683911"
     },
     {
       "id": 8584,
