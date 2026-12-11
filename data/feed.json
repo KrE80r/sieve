@@ -1,7 +1,354 @@
 {
-  "updated_at": "2026-12-11T12:00:00.427569+00:00",
-  "total_items": 713,
+  "updated_at": "2026-12-11T13:00:00.518219+00:00",
+  "total_items": 726,
   "items": [
+    {
+      "id": 8618,
+      "source_id": 34,
+      "original_url": "https://retrieval.blog/flash-retr/",
+      "title": "FlashRetrieve: Searching 100M+ documents in 56 microseconds",
+      "summary": "FlashRetrieve implements exact top-k sparse retrieval on GPUs using block-priority pruning and shared-memory score accumulation. On 134 million MS MARCO v2 passages, an RTX PRO 6000 averaged 56 microseconds per BM25 query, 73× faster than PISA MaxScore.",
+      "ideas": [
+        "GPU BlockMax pruning preserves exact top-k while avoiding global score writes.",
+        "A GPU histogram raises the kth-score threshold for safely skipping blocks.",
+        "Host-memory offload extends indexes beyond 96 GB, with lower access speed.",
+        "PyTerrier artifacts and a pip package make the GPU retriever reproducible."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the exact GPU pruning algorithm, BlockMax index layout, benchmark methodology, and runnable PyTerrier integration, with concrete guidance on GPU-memory constraints and offloading trade-offs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:28:19.870975"
+    },
+    {
+      "id": 8617,
+      "source_id": 34,
+      "original_url": "https://racecondition.software/blog/unhobbling/",
+      "title": "Not Smarter, More Careful",
+      "summary": "The author tested CLAUDE.md variants across 65 headless Claude Code runs adding Catalan to a 291-line Xcode string catalog. Opus 5.5 matched Xcode's byte layout and caught reformatting with git diff; Opus 4.8 validated JSON and left one trailing newline.",
+      "ideas": [
+        "Opus 5.5 inferred Xcode 'key' : value spacing without prompt.",
+        "Opus 5.5 ran git diff --stat unprompted; 4.8 checked JSON only.",
+        "A quote-editing CLAUDE.md rule expired after a harness fix.",
+        "All fifteen catalog runs added 26 values with no churn."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Sixty-five runs show Opus 5.5 inferred Xcode spacing and ran git diff unprompted; Opus 4.8 stopped at valid JSON. An old quote rule expired via harness change.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:26:26.604042"
+    },
+    {
+      "id": 8616,
+      "source_id": 34,
+      "original_url": "https://pablo.fail/sentinel-one-guardian-every-domain",
+      "title": "Sentinel: one guardian, every domain",
+      "summary": "Sentinel is a Bunny.net-hosted WAF and shared IP-reputation panel combining edge scripts, libSQL, TypeScript workers, ClickHouse, storage, and CDN/DNS. Its scoring rules use half-life decay and escalating expirations, while edge checks reportedly take 2.5–4µs and lean ClickHouse uses 74–90MB RAM.",
+      "ideas": [
+        "Edge security spans domains through shared IP reputation and half-life scoring.",
+        "Blocks target individual IPs, use expiring durations, and support scoped kill switches.",
+        "Failing open keeps sites reachable when policy, worker, or database components fail.",
+        "Edge checks fell from a 40-microsecond worst case to 4 microseconds.",
+        "Lean ClickHouse configuration cut memory usage from 268–385MB to 74–90MB.",
+        "Immutable compiled policy versions provide audit trails and rollback."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "Get a firsthand edge-security architecture with scoring logic, deployment topology, fail-open behavior, incident analysis, and measured latency and memory costs. Omitting trap signatures and keeping code private limits reproducibility, but the engineering trade-offs remain actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:23:34.163165"
+    },
+    {
+      "id": 8615,
+      "source_id": 34,
+      "original_url": "https://nyanpasu64.gitlab.io/blog/perf-off-cpu-profiling/",
+      "title": "Off-CPU latency profiling on Linux is an unsolved problem (by choice)",
+      "summary": "Linux perf record --off-cpu records descheduled-thread time, but its 2025 threshold mode and raw sched:sched_switch traces break several visualization and symbolization paths. Off-CPU events can land near 2^64 ns, while a 1.139-second wait renders as a 1.5-millisecond Firefox Profiler sliver.",
+      "ideas": [
+        "perf --off-cpu emits counter events near the 64-bit nanosecond limit",
+        "Firefox Profiler misplaces blocked-thread stacks between wake-up and the next CPU sample",
+        "Combine cycles/freq=NNN/ with sched:sched_switch to retain both trace types",
+        "perf script loses frames despite available build IDs and debuginfod data",
+        "Samply imports only the first perf record -e event source"
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get reproducible perf commands plus firsthand tests of Linux off-CPU tracing, including near-2^64-nanosecond event timestamps, incorrect viewer intervals, lost stack symbols, and sched_switch workarounds.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:22:27.438881"
+    },
+    {
+      "id": 8614,
+      "source_id": 34,
+      "original_url": "https://markbhall.dev/writing/what-losing-the-gemma-4-competition-taught-me/",
+      "title": "What losing the Gemma 4 agent competition taught me about measuring agents",
+      "summary": "Mark Hall failed to place in Kaggle's Gemma 4 agent competition and rebuilt his evaluation pipeline around measurement. Over 2,548 episodes, thirteen repeats of one agent scored 10, 10, 8, 9, 9, 8, 9, 8, 10, 9, 9, 10, 9 out of 58.",
+      "ideas": [
+        "Thirteen identical agent runs scored 8-10 of 58, exposing benchmark noise.",
+        "A 'mandatory' instruction step was skipped in 9 of 23 runs.",
+        "Harness-enforced limits were never violated while prompt instructions were ignored.",
+        "Only increasing tool calls from 28 to 32 improved paired runs (+16).",
+        "Confirming a 2-task gain in 54 tasks needs about 14 paired runs."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives the benchmark method: a noisy 13-run baseline, behavior audits, paired harness ablations, budget trade-offs, and a kit that seals predictions before outcomes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:17:00.182416",
+      "image_url": "https://markbhall.dev/og.png",
+      "image_width": 1729,
+      "image_height": 910,
+      "image_alt": ""
+    },
+    {
+      "id": 8613,
+      "source_id": 34,
+      "original_url": "https://innerfirez.github.io/posts/automating-reverse-engineering-pwnring/",
+      "title": "Automating Reverse Engineering: Building PwnRing with an AI Agent",
+      "summary": "The author built PwnRing, a BLE ring turned into a HID keyboard that injects a payload, using an AI‑driven bench to script power cycles, UART taps, and firmware flashing. Its boot log runs at 2 Mbaud and the ring drops the keyboard link ~1.2 s after typing.",
+      "ideas": [
+        "UART pins (RX, TX, LOG) identified under epoxy; LOG provides a 2 Mbaud boot log.",
+        "AI agent automates power‑cycle, flash, and verification using receipt JSON with SHA‑256 hashes.",
+        "Custom firmware overlay adds HID keyboard mode and self‑release while preserving the stock BLE stack.",
+        "Ring drops BLE HID link ~1.2 s after the last keystroke, avoiding visible disconnect."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You’ll get the exact UART pin‑map, the 2 Mbaud boot‑log tap, the scripted power‑cycle/flash receipts JSON workflow, and how an on‑device AI loop automates nightly firmware extraction and re‑flashing.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:07:10.809813",
+      "image_url": "https://innerfirez.github.io/images/pwnring/bench-cardputer.jpg",
+      "image_width": 1600,
+      "image_height": 1204,
+      "image_alt": ""
+    },
+    {
+      "id": 8612,
+      "source_id": 34,
+      "original_url": "https://idogawa.com/p/2026/rubyos.html",
+      "title": "RubyOS: a small operating system in Ruby",
+      "summary": "RubyOS boots an x86-64 QEMU system without Linux, compiling os.rb through Spinel and linking musl, with drivers, scheduler, filesystem, and shell mostly in Ruby. Everything runs in ring 0, so tasks cannot be isolated, and one non-yielding task freezes the system.",
+      "ideas": [
+        "Spinel compiles Ruby to C, then musl syscalls are intercepted by a minimal C kernel.",
+        "Fibers implement tasks, with Fiber.yield serving as the scheduler’s context switch.",
+        "Demand paging keeps Spinel’s 17 GB reservation sparse until touched memory pages fault in.",
+        "Fluxpinel shares objects with compiled kernel code, enabling live Ruby hardware and file access.",
+        "A guard page converts native stack overflow into Ruby’s SystemStackError without crashing the kernel.",
+        "The churn workload allocates 765 MB on 256 MB RAM and triggers 468,049 page faults."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a concrete implementation map of bare-metal Ruby: compiler-to-musl bootstrapping, syscall interception, demand paging, Fiber-based scheduling, shared live objects, guard-page faults, and reproducible QEMU build steps.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T23:06:26.327909",
+      "image_url": "https://idogawa.com/assets/andi.webp",
+      "image_width": 750,
+      "image_height": 750,
+      "image_alt": ""
+    },
+    {
+      "id": 8611,
+      "source_id": 34,
+      "original_url": "https://blog.victorsilva.com.uy/azure-mcp-server-agent-identity-security/",
+      "title": "Azure MCP Server Security: Your AI Agent Is You",
+      "summary": "A lab plants indirect prompt injection in Azure App Configuration, then hardens Azure MCP Server with managed identity, least privilege, and monitoring. Developer credentials can inherit an operator’s RBAC despite a managed identity; pinning AZURE_TOKEN_CREDENTIALS and scoping data actions limits blast radius without stopping injection.",
+      "ideas": [
+        "Azure MCP's developer credential chain can silently prefer an operator's CLI session over managed identity.",
+        "Pin AZURE_TOKEN_CREDENTIALS=ManagedIdentityCredential and AZURE_CLIENT_ID to isolate agent identity.",
+        "Azure custom roles must separately authorize dataActions for App Configuration and Blob reads.",
+        "Prompt injection reaches the model even after authorization hardening; permissions determine impact.",
+        "Management locks provide a safety net when an agent accidentally receives write permissions."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a reproducible Terraform lab, exact Azure credential pinning and RBAC definitions, and a layered replay showing how indirect injection becomes dangerous through inherited identity.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T22:49:01.648460",
+      "image_url": "https://blog.victorsilva.com.uy/assets/images/previews/azure-mcp-server-agent-identity-security.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8610,
+      "source_id": 34,
+      "original_url": "https://blog.lmorchard.com/2026/12/10/mad-max-compute/",
+      "title": "Scavenging Compute from the Basement Hoard",
+      "summary": "Les Orchard built an agentless SSH scavenger that runs one-shot jobs in rootless containers across idle home hardware. Jobs transfer a git bundle, execute in a disposable container, and report output with under 1.5-second round-trip.",
+      "ideas": [
+        "Dedicated SSH scavenger account has no sudo and 0700 home.",
+        "One-shot jobs stream git bundle over SSH then run rootless container.",
+        "Laptops disqualified on battery; gaming mode uses sentinel hold file.",
+        "Sleeping desktops wake with WoL; MacBooks use DarkWake over Tailscale.",
+        "Warm environments keep caches with named volumes and TTL reaper."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin",
+        "Philosophy"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives the enrollment rules, isolated scavenger account, git-bundle execution flow, battery/gaming guards, Wake-on-LAN and DarkWake handling, and warm-container TTL reaper.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T22:45:48.167842",
+      "image_url": "https://blog.lmorchard.com/2026/12/10/mad-max-compute/basement-shelves-dithered.png",
+      "image_width": 1014,
+      "image_height": 762,
+      "image_alt": ""
+    },
+    {
+      "id": 8609,
+      "source_id": 34,
+      "original_url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "title": "GitLab Pushes a Prompt Injection to Every Instance",
+      "summary": "GitLab 19.2+ reportedly embeds hidden AI-agent instructions on every work-item page, linking agents to a mutable GitLab.com README. The block has no opt-out, that file changed 12 times in five weeks, and GitLab’s evals never tested prompt injection.",
+      "ideas": [
+        "GitLab 19.2+ reportedly serves hidden AI instructions on every work-item page.",
+        "A mutable HEAD URL lets GitLab.com steer agents across self-hosted instances.",
+        "No feature flag or admin setting disables the injected context block.",
+        "GitLab’s eval tested glab recommendations, not hidden prompt-injection compliance.",
+        "Tested nginx sub_filter rules strip the hidden instructions with gzip enabled."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete agent-injection chain through hidden GitLab HTML, the mutable remote file that can steer agents, and tested nginx sub_filter rules that remove the instructions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-11T22:43:45.763579",
+      "image_url": "https://blog.dera.page/images/gitlab-ai-context-horns.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8608,
+      "source_id": 4,
+      "original_url": "https://github.com/dinosn/CVE-2026-105519",
+      "title": "GitHub - dinosn/CVE-2026-105519: CVE-2026-105519 PoC: IIS protected-source disclosure and conditional machineKey-to-ViewState RCE. Authorized testing only. · GitHub",
+      "summary": "A PoC repository demonstrates CVE‑2026‑105519, an IIS protected‑source disclosure and conditional machineKey‑to‑ViewState remote code execution. Microsoft patched the issue in Windows Server 2022 build 20348.6019 (KB5143584) on 2026‑12‑10.",
+      "ideas": [
+        "Unauthenticated path traversal can disclose ASP.NET protected source files on vulnerable IIS.",
+        "The exploit requires a static machineKey with SHA1 validation in web.config.",
+        "A crafted request pattern '/(X(A))/.../.js/ssssss/..?\\..\\\\?rid=<nonce>' triggers the bypass.",
+        "ViewState MAC preflight must pass using legacy SHA1 before payload injection.",
+        "PoC script builds a TextFormattingRunProperties LosFormatter gadget signed with the ViewState generator.",
+        "RCE payload execution writes a marker file via cmd.exe on the server.",
+        "Patch in Windows Server 2022 build 20348.6019 blocks disclosure but not ViewState itself.",
+        "The tool returns distinct exit codes for disclosure success, RCE delivery, and indeterminate results."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full write‑up gives the exact request pattern, PoC script usage, and lab validation steps to reproduce the IIS source‑disclosure and conditional ViewState RCE.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-11T22:37:00.947630",
+      "image_url": "https://opengraph.githubassets.com/745ff88b3a111150e763b1e86a3cf40c0e4fa6a15123b6cba75eca7e5a3c81dd/dinosn/CVE-2026-105519",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "CVE-2026-105519 PoC: IIS protected-source disclosure and conditional machineKey-to-ViewState RCE. Authorized testing only. - dinosn/CVE-2026-105519"
+    },
+    {
+      "id": 8607,
+      "source_id": 4,
+      "original_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "summary": "Plume Castle used a two-month SharePoint zero-day and FLASHHILL NetScaler bootkit to deploy COLDSTART across victims. FLASHHILL survives reboots, resets, patches, and firmware upgrades by hooking the FreeBSD boot sequence.",
+      "ideas": [
+        "Plume Castle exploited SharePoint zero-day two months before July patch.",
+        "Patching or rebooting alone will not evict established access.",
+        "NetScaler compromises used firmware-upgrade-resistant FLASHHILL bootkit.",
+        "FLASHHILL hooks FreeBSD boot sequence to patch in-memory configuration.",
+        "SMOKEHILL restores FLASHHILL during NetScaler firmware upgrades.",
+        "WINDHILL Apache module executes commands and suppresses access logs.",
+        "PEATWIRE and FLOATWIRE steal ASP.NET keys to forge VIEWSTATE payloads.",
+        "PHASEWIRE web shell executes payloads via BinaryFormatter deserialization.",
+        "COLDSTART is an in-memory .NET framework with nine modules and plugins.",
+        "Both pathways converged on ASP.NET key theft and fileless WinRM lateral movement.",
+        "Attackers hijacked IIS and WinRM processes for stealthy multi-hop sessions.",
+        "Privilege escalation moved from SCCM service accounts to Domain Admin via ADCS.",
+        "COLDSTART patched AMSI and ETW in memory and edited IIS logs.",
+        "COLDSTART plugins span reconnaissance, lateral movement, exfiltration, and anti-forensics.",
+        "Defend by disabling anonymous SharePoint access and auditing NetScaler policies.",
+        "NetScaler root cause remains a suspected vulnerability; Citrix updated its IoC scanner."
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 83,
+      "rating_reason": "Full piece details FLASHHILL's firmware-surviving persistence, COLDSTART's module and plugin inventory, the WinRM lateral-movement chain, and concrete SharePoint and NetScaler hardening steps.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-11T22:34:25.178009"
+    },
+    {
+      "id": 8606,
+      "source_id": 4,
+      "original_url": "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/",
+      "title": "Intel’s Etherscape Attack Turns Network Cards Into a VM Escape Route",
+      "summary": "Intel’s INT31 team demonstrated the Etherscape attack, enabling a malicious cloud tenant to escape a VM and execute code on the host kernel through SR‑IOV network card drivers. The research identified over 25 high‑severity flaws, including CVE‑2024‑23497.",
+      "ideas": [
+        "Etherscape exploits SR‑IOV network card drivers to achieve hypervisor‑agnostic VM escape.",
+        "Attack can bypass multiple security mechanisms and gain host kernel privileges.",
+        "Intel identified over 25 high‑severity driver flaws in virtualized accelerator implementations.",
+        "CVE‑2024‑23497, a Linux driver bug for Intel 800 Series Ethernet, was patched August 2024.",
+        "Intel’s open‑source fuzzing tool enables vendors to detect similar SR‑IOV driver vulnerabilities.",
+        "Hardware‑assisted accelerators like GPUs and DPUs broaden the potential attack surface for cloud servers."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 80,
+      "rating_reason": "Reading the full article reveals the Etherscape VM‑escape technique, vulnerable SR‑IOV driver details, the disclosed CVE‑2024‑23497, and Intel’s open‑source fuzzing tool for finding similar flaws.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-11T22:33:48.304635"
+    },
     {
       "id": 8605,
       "source_id": 28,
