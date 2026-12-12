@@ -1,7 +1,110 @@
 {
-  "updated_at": "2026-12-12T18:00:00.366691+00:00",
-  "total_items": 717,
+  "updated_at": "2026-12-12T19:00:00.239867+00:00",
+  "total_items": 720,
   "items": [
+    {
+      "id": 8643,
+      "source_id": 7,
+      "original_url": "https://alexzhang13.github.io/blog/2026/mgh/",
+      "title": "The Mismanaged Geniuses Hypothesis | Alex L. Zhang",
+      "summary": "Alex Zhang, Zhening Li, and Omar Khattab argue frontier LLMs are underutilized because human-engineered scaffolds mismanage them; the next leap should come from training models to decompose tasks. Their RL-trained RLM(Qwen3-4B) jumps from 0% to 100% on MRCRv2's 1M-context, 8-needle benchmark.",
+      "ideas": [
+        "Frontier LLMs underperform because human-engineered scaffolds mismanage them, not because models lack capability",
+        "Next capability leap comes from training models to decompose tasks, not from further scaling",
+        "Defining the space of decompositions has exponential impact on which tasks become solvable",
+        "RL-trained RLM(Qwen3-4B) goes 0% to 100% on 1M-context 8-needle MRCRv2 after simple RL",
+        "Decomposition is easier than direct solving: a 4B model one-shots frontier long-context benchmarks",
+        "Needed decomposition behavior likely already exists in-distribution from pretraining; bootstrap RL elicits it",
+        "Recursive Language Models express decompositions as code, handling near-infinite contexts via loops",
+        "Brittle task-specific scaffolds misrepresent how good language models actually are at any time",
+        "Composition lets in-distribution LM calls efficiently solve out-of-distribution long-horizon problems"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 84,
+      "rating_reason": "Reading the full piece gets the MRCRv2 8-needle experiment behind a 4B model going 0% to 100%, plus the argument that decomposition space, not scale, is the bottleneck.",
+      "source_type": "nitter",
+      "source_name": "Bilgin Ibryam",
+      "published_at": "2026-12-13T04:37:02.061663",
+      "image_url": "https://alexzhang13.github.io/assets/og/blog/2026/mgh.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "The Mismanaged Geniuses Hypothesis"
+    },
+    {
+      "id": 8642,
+      "source_id": 4,
+      "original_url": "https://0xdf.gitlab.io/2026/12/12/htb-connected.html",
+      "title": "HTB: Connected | 0xdf hacks stuff",
+      "summary": "A FreePBX 16.0.40.7 HTB machine is compromised through unauthenticated CVE-2025-57819 stacked SQL injection that inserts a cron job. The injected job runs every minute, writes a PHP webshell, and the endpoint module 16.0.86.6 is below patched 16.0.89.",
+      "ideas": [
+        "Nmap exposed SSH, HTTP, and HTTPS; the certificate's pbxconnect name suggested a PBX host.",
+        "HTTP headers identified Apache 2.4.6 and PHP 7.4.16, making CentOS 7 likely.",
+        "Core FreePBX 16.0.40.7 did not reveal whether its endpoint module was patched.",
+        "CVE-2025-57819 exploits /admin/ajax.php's brand parameter through unauthenticated stacked SQL queries.",
+        "A semicolon begins the injected query, while a trailing comment neutralizes the original statement.",
+        "Injected cron_jobs content writes a base64-decoded PHP system-call webshell into Apache's web root.",
+        "Wildcard scheduling executes the injected command every minute, briefly delaying shell availability.",
+        "URL-encoding the base64 plus sign prevents spaces from corrupting the generated webshell.",
+        "Webshell 404 means the cron job has not run; 500 indicates malformed PHP.",
+        "Endpoint module 16.0.86.6 falls below the patched 16.0.89 release.",
+        "watchTowr's script automates exploitation but requires manual verification of malicious cron entries.",
+        "uv supplies temporary exploit dependencies through its --with flag.",
+        "The webshell and reverse shell execute as asterisk, UID 999, rather than root.",
+        "URL-encoded ampersands keep reverse-shell commands from becoming separate HTTP parameters.",
+        "script and stty raw -echo improve reverse-shell terminal handling.",
+        "Asterisk's home directory exposes PM2, Node.js, cache, and shell-history artifacts.",
+        "Shell history records an earlier operator attempting su root with a candidate password.",
+        "Recognizing FreePBX early avoids low-value directory brute-forcing against known software.",
+        "An exception response from the SQL injection actually indicated successful exploitation.",
+        "Automation waits two minutes before checking its randomized webshell artifact.",
+        "FreePBX's incron mechanism can trigger root-level scripts when the web user writes designated files.",
+        "Command injection in an incron trigger filename is presented as an escalation path.",
+        "Restart scripts reportedly source writable configuration files, enabling another escalation path.",
+        "Hook scripts and modifiable signatures reportedly enable a third escalation path."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 84,
+      "rating_reason": "You get a reproducible path from FreePBX reconnaissance through CVE-2025-57819 stacked-query injection, cron-job webshell creation, and an asterisk reverse shell, with HTTP-status diagnostics and patch-version verification.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-13T04:33:31.439249"
+    },
+    {
+      "id": 8641,
+      "source_id": 17,
+      "original_url": "https://sebastianraschka.com/blog/2026/inkling-2-mini-base-looped-transformer.html",
+      "title": "Inkling 2 Mini Base, a Looped Transformer",
+      "summary": "Sebastian Raschka announced the open‑weight Inkling 2 Mini base model, a 24‑layer looped transformer that applies 48 layer operations per token. It runs at 37.8 tokens/s with three passes on a DGX Spark.",
+      "ideas": [
+        "Inkling 2 Mini uses a looped transformer with 24 layers, middle 12 repeated three times.",
+        "Model has 26.4 B total parameters but only 5.4 B active during inference.",
+        "Each extra loop adds ~5.9 ms/token, dropping speed to 37.8 tokens/s with three passes.",
+        "Looping matches compute of deeper models while halving stored weight sets.",
+        "Weight sharing may give inductive bias by reusing the same operations across loops.",
+        "Saunshi et al. found looped 12‑layer model beat 24‑layer on math word problems.",
+        "Regular 24‑layer model performed better on closed‑book QA despite lower perplexity.",
+        "Benchmarks were run with vLLM 0.35.0 on a DGX Spark system."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 84,
+      "rating_reason": "You’ll get the exact token‑per‑second slowdown per extra loop, how weight sharing cuts memory, and the surprising benchmark edge on math reasoning versus deeper transformers.",
+      "source_type": "rss",
+      "source_name": "Sebastian Raschka",
+      "published_at": "2026-12-13T04:32:50.011721",
+      "image_url": "https://sebastianraschka.com/images/blog/2026/inkling-2-mini-base-looped-transformer/inkling-2-mini.webp",
+      "image_width": 3686,
+      "image_height": 3427,
+      "image_alt": "Inkling 2 Mini architecture with six layers before the loop, 12 shared layers run three times, and six layers after the loop."
+    },
     {
       "id": 8640,
       "source_id": 34,
