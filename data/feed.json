@@ -1,7 +1,398 @@
 {
-  "updated_at": "2026-12-13T18:00:00.454838+00:00",
-  "total_items": 697,
+  "updated_at": "2026-12-13T19:00:00.249192+00:00",
+  "total_items": 712,
   "items": [
+    {
+      "id": 8661,
+      "source_id": 34,
+      "original_url": "https://nohzafk.github.io/posts/2026-12-13-why-i-wrote-bend-emit-cl/",
+      "title": "Why I Wrote a Bend-to-Common-Lisp Compiler",
+      "summary": "bend-emit-cl compiles pure Bend 2 code through proof checking into dependency-free Common Lisp for native execution inside SBCL, supporting a live-image AI agent harness. Differential testing matched 113,307 seeded cases, while product unboxing cut FNV-1a allocation from 2.15 GB to zero.",
+      "ideas": [
+        "Naive substring lowering copied quadratic data; in-place cursors reduced 5 GB to 100 MB.",
+        "SBCL multiple-value unboxing eliminated FNV-1a allocation and reduced runtime to 65 ms.",
+        "Differential testing matched 113,307 seeded cases across native Bend and emitted Lisp.",
+        "Bend’s 48-bit Nat range fits SBCL fixnums without bignum allocation.",
+        "Emitted regex completed the suite in 6.3 seconds versus cl-ppcre’s 21.5.",
+        "All 75 harness cores remained equal after re-emission."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "You get the compiler pipeline and optimization rationale behind Bend-to-Common-Lisp, including allocation elimination, SBCL type mappings, differential-test methodology, and measured performance across hashing, regex, and crypto.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:28:15.989762"
+    },
+    {
+      "id": 8660,
+      "source_id": 34,
+      "original_url": "https://k3jsj.net/what-vara-and-varac-send-to-the-internet/",
+      "title": "What do VARA and VarAC send to the internet? I captured the packets (Updated 12/10/26 @ 0200 UTC)",
+      "summary": "Packet captures of VARA HF 4.9.2/4.9.3 and VarAC show callsign reporting, startup checks, and no internet traffic during a QSO. A 22-byte plaintext UDP packet carries version and callsigns; controlled TCP replies suggest 04 0E means update available and 05 0E means current.",
+      "ideas": [
+        "MYCALL causes VARA to transmit version and callsigns in plaintext over UDP 8003.",
+        "VARA's TCP 8002 update check sends a 16-byte version-and-band request.",
+        "Controlled replies showed 04 0E triggers an update prompt; 05 0E does not.",
+        "No VARA or VarAC internet traffic occurred during the observed QSO.",
+        "License keys and KISS/500-Hz settings produced no observed network traffic.",
+        "Per-process connection polling identifies which closed-source application opened each connection."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a reproducible Wireshark and per-process connection workflow that identifies exact VARA/VarAC triggers, endpoints, packet bytes, and a controlled response test distinguishing update states.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:15:01.998285",
+      "image_url": "https://k3jsj.net/images/2026/what-vara-and-varac-send-to-the-internet/vara-phones-home-its-all-good.png",
+      "image_width": 1344,
+      "image_height": 756,
+      "image_alt": "El tío la Vara — a tongue-in-cheek take that the update checks observed from VARA are OK and no big deal."
+    },
+    {
+      "id": 8659,
+      "source_id": 34,
+      "original_url": "https://gshell.dev/blog/parallel-agents-on-qwen4/",
+      "title": "Parallel agents on Qwen4: four coding agents on two RTX 5060 Ti",
+      "summary": "The author benchmarked Qwen4‑35B‑A3B on two RTX 5060 Ti GPUs using vLLM with varying MTP depths and KV‑offloading. The optimal MTP 1 + 24 GiB offload configuration delivered 244 tokens/s across four agents while keeping the KV cache under 1.15 GiB per GPU.",
+      "ideas": [
+        "MTP depth 1 yields ~90 % draft token acceptance vs ~55 % for depth 3.",
+        "KV offloading 24 GiB RAM enables four long sessions without preemption, maintaining ~141 t/s.",
+        "Four concurrent agents saturate a 1.15 GiB per‑GPU KV cache at ~290K tokens."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading shows the exact vLLM command line tweaks, KV‑offloading setup, and measured token‑per‑second trade‑offs that enable four concurrent coding agents on modest 16 GB GPUs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:05:32.742336",
+      "image_url": "https://gshell.dev/blog/parallel-agents-on-qwen4/og.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Cover image for “Parallel agents on Qwen4: four coding agents on two RTX 5060 Ti”"
+    },
+    {
+      "id": 8658,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-13.html",
+      "title": "Optimizing .NET: Day 13",
+      "summary": "ImmutableHashSet<T>.IsSubsetOf gained a reversed-lookup fast path for ImmutableHashSet arguments with equal comparers. The 256-of-65,536 check dropped from 8,928,731 ns and 1,208,788 allocated bytes to 8,522 ns and zero allocations.",
+      "ideas": [
+        "The fast path iterates the smaller set instead of copying the larger one.",
+        "Equal comparers are required because lookups use the argument's comparer.",
+        "Mutable HashSet arguments keep the existing algorithm unchanged.",
+        "The 256-of-65,536 case became 99.9% faster and allocation-free."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the exact before-and-after IsSubsetOf algorithms, comparer-matching constraints, and benchmark results from 8,928,731 ns to 8,522 ns.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:04:25.430950",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-13.png?v=d6c1f32efd145362",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8657,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-12.html",
+      "title": "Optimizing .NET: Day 12",
+      "summary": "A patch to .NET's FormUrlEncodedContent adds an ASCII-safe fast path that copies unreserved characters and converts spaces to '+' before falling back to URI escaping. Benchmarks show ContactForm latency falling from 536.36 to 163.70 ns/op and a 640-word message running 27.2 times faster.",
+      "ideas": [
+        "Use SearchValues to gate an allocation-free form-encoding fast path.",
+        "Fall back to URI escaping for reserved, percent, plus, or non-ASCII characters.",
+        "ContactForm encoding fell 69% to 164 ns/op with unchanged allocations.",
+        "A 640-word message ran 27.2 times faster, though buffer growth remained confounded.",
+        "All 26 FormUrlEncodedContent tests passed, including buffer-boundary cases."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece provides the exact fast-path implementation, fallback boundaries, benchmark harness, test coverage, and caveats, enabling direct reproduction and adaptation rather than merely hearing that encoding was optimized.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:04:25.366847",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-12.png?v=b68bbbb86d31a7ba",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8656,
+      "source_id": 34,
+      "original_url": "https://formatstack.tech/blog/ai-cron-jobs-wrong-day/",
+      "title": "Why Your AI-Written Cron Job Runs on the Wrong Day",
+      "summary": "The article breaks down how AI-suggested cron expressions misfire because day-of-month and day-of-week are OR-combined. For 0 9 1-7 * 1 in January 2027, four libraries report ten runs, while the intended first-Monday run would be one.",
+      "ideas": [
+        "Cron OR-combines restricted day-of-month and day-of-week fields.",
+        "0 9 1-7 * 1 runs ten times in January 2027, not once.",
+        "First Monday needs a command guard: 0 9 1-7 * * [ \"$(date +\\%u)\" -eq 1 ].",
+        "*/2 day steps differ between Vixie/cronie and common parsing libraries."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech",
+        "AI"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives cron's OR day-field behavior, a tested January 2027 run-count table, and safe first-Monday, timezone, and six-field scheduler warnings.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:02:39.663090"
+    },
+    {
+      "id": 8655,
+      "source_id": 34,
+      "original_url": "https://filipkunc.com/posts/nelinka",
+      "title": "Nelinka, WebGPU and an NVIDIA driver bug",
+      "summary": "The author built a 2D WebGPU platformer and profiled Chromium on NVIDIA, tracing recurring ~45 ms pauses to glDeleteSemaphoresEXT occurring every 512 deletions. Default ANGLE OpenGL had a 49.72 ms worst frame gap, while --use-angle=vulkan reduced it to 10.54 ms.",
+      "ideas": [
+        "Shadow projection casts lamp-through-edge vectors scaled beyond platform to form triangles",
+        "Soft shadows use a 3x3 weighted blur over a 512x512 shadow mask",
+        "Chromium ANGLE OpenGL stalls every 512 glDeleteSemaphoresEXT calls, ~45 ms each",
+        "Minimal WebGPU canvas-clear repro still showed a 46.99 ms worst gap",
+        "Vulkan ANGLE lowered worst gap from 49.72 ms to 10.54 ms",
+        "Runtime GPU skinning sends painted parts and joint positions instead of full sprite sheets"
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 88,
+      "rating_reason": "The full piece shows the shadow-projection math and WGSL soft-shadow kernel, plus the Perfetto trace finding that glDeleteSemaphoresEXT stalls Chromium by about 45 ms every 512 deletions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T05:01:34.080369",
+      "image_url": "https://filipkunc.com/og/nelinka.png?v=1885a7d9",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Nelinka, WebGPU and an NVIDIA driver bug — filipkunc.com"
+    },
+    {
+      "id": 8654,
+      "source_id": 34,
+      "original_url": "https://derrickylj.github.io/blog/prophet/",
+      "title": "Can a Frontier Agent Be a Critic for Early-Stage Open-Ended Research?",
+      "summary": "Claude Opus 5.5 forecasts final hidden-test scores from truncated FrontierCS 2 research runs using only the first 75 minutes. The evaluation spans 1,438 five-hour forecasting tasks across 853 runs by 32 agents, with an Opus 5.5 final-score MAE of 5.8 versus 8.3 for persistence.",
+      "ideas": [
+        "At minute 75, Opus 5.5 final-score MAE was 5.8 versus persistence 8.3.",
+        "Curve MAE was 2.8 and Spearman rho 0.55 for Opus at minute 75.",
+        "Haiku 5.5 misread passed-train score rule and forecast 0 incorrectly.",
+        "Counterfactual audit ran 13,806 checks with zero eligibility changes."
+      ],
+      "labels": [
+        "AI"
+      ],
+      "rating": 85,
+      "rating_reason": "The full piece supplies task filtering rules, fixed timestamp targets, counterfactual leakage checks, predictor prompt constraints, and qualitative failure cases.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T04:58:47.207202"
+    },
+    {
+      "id": 8653,
+      "source_id": 34,
+      "original_url": "https://derrickylj.github.io/blog/sealkv/",
+      "title": "SealKV: Making a smaller KV cache faster",
+      "summary": "SealKV introduces a block‑wise KV‑cache quantizer and a fused GPU attention kernel that compresses the cache during decoding. The 2‑bit configuration reached 3.44× BF16 peak decode throughput on an H100 with a 6.44× memory reduction at 64K context.",
+      "ideas": [
+        "Block‑wise compression uses per‑channel mean subtraction and a short trellis for residuals.",
+        "The fused kernel reconstructs values in registers, avoiding a decompressed cache write‑back.",
+        "2‑bit KV cache achieved 3.44× BF16 peak decode throughput on H100 at 64K context.",
+        "3‑ and 4‑bit compression proved effectively lossless on Qwen3 evaluations."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full article gives the exact block‑sealing quantizer design, the fused attention kernel implementation, and the benchmark methodology that produced the 3.44× throughput gain.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T04:58:23.561988"
+    },
+    {
+      "id": 8652,
+      "source_id": 34,
+      "original_url": "https://debasishg.github.io/blog/ring-lean-blog/",
+      "title": "Proving a lock-free ring's arithmetic in Lean, from a Rust implementation",
+      "summary": "Rust's ringmpsc-rs now has Lean 4 proofs generated from production index arithmetic via Charon and Aeneas, with CI checking synchronization between code and proofs. The pipeline audits 15 theorems, rejects unapproved axioms and sorry, and proves producer-consumer window disjointness for every power-of-two capacity.",
+      "ideas": [
+        "Extract production Rust MIR into Lean with Charon and Aeneas.",
+        "Prove ring-window bounds and producer-consumer disjointness for all power-of-two capacities.",
+        "Detect stale proofs, sorry, hidden axioms, and citation drift in CI.",
+        "Combine Lean arithmetic proofs with Miri, Loom, and Quint testing."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "You get the exact Rust-to-Lean pipeline—Charon extraction, Aeneas translation, theorem composition, axiom auditing, and CI drift checks—for a production lock-free channel. It clearly separates arithmetic proofs from Loom, Miri, and memory-ordering verification.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T04:56:41.528133"
+    },
+    {
+      "id": 8651,
+      "source_id": 34,
+      "original_url": "https://dashaun.com/posts/vllm-rocm-amd-ryzen-ai-halo/",
+      "title": "192 GB of Unified Memory: vLLM on ROCm on the AMD Ryzen AI Halo",
+      "summary": "Dashaun Carter built a headless Podman/systemd vLLM service on an AMD Ryzen AI Halo, serving Qwen4-35B-A3B in BF16 with speculative decoding and a 262K context. It sustains 105.7 aggregate tokens/s across 16 requests after raising GPU-addressable memory from 94 to 173.7 GiB.",
+      "ideas": [
+        "AMD’s TTM helper expands GPU-addressable unified memory from 94 to 173.7 GiB.",
+        "Headless ROCm access requires membership in render and video groups.",
+        "Unquoted systemd Environment values silently discard multi-word vLLM arguments.",
+        "Qwen4-35B-A3B BF16 with DFlash2 reaches 105.7 aggregate tokens/s at 16 requests.",
+        "A streamed LLM response avoids Cloudflare 524 timeouts during queued inference.",
+        "Memory budget: 73.5 GiB weights, 41 GiB embeddings, 20 GiB KV cache.",
+        "The 20 GiB KV cache holds roughly 840K tokens.",
+        "Testing concurrency beyond configured defaults exposed silently truncated vLLM flags."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get a reproducible ROCm/vLLM deployment with exact memory, container, service, and benchmark configuration, plus diagnosis of three subtle failures: TTM limits, headless GPU permissions, and systemd argument truncation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T04:56:19.537778",
+      "image_url": "https://dashaun.com/posts/vllm-rocm-amd-ryzen-ai-halo/images/feature.png",
+      "image_width": 1280,
+      "image_height": 640,
+      "image_alt": ""
+    },
+    {
+      "id": 8650,
+      "source_id": 34,
+      "original_url": "https://dan.bodar.com/2026/12/12/s3-suspend-fix-for-razer-blade-16-with-linux/",
+      "title": "S3 Suspend Fix for Razer Blade 16 with Linux",
+      "summary": "A NixOS user got a Razer Blade 16 suspending in S3 by fixing an ACPI SystemCMOS handler abort and resetting EC backlight control. Measured draw fell from about 0.69 W in s2idle to about 0.66 W in S3, with resume taking about one second.",
+      "ideas": [
+        "Linux lacks a SystemCMOS handler because the RTC device is hidden.",
+        "A kernel module installs the CMOS handler at the ACPI root.",
+        "EC SCPS bit 0x40 controls panel PWM after S3.",
+        "WMAA mode 1 value 2 hands backlight control to EC.",
+        "The Realtek reader needs PCI remove and bus rescan.",
+        "Blacklist xe and spd5118 to avoid a race and noise.",
+        "Suspend-then-hibernate after 12 hours catches forgotten lids."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it gives both root-cause chains, the kernel module, WMAA resume hook, EC RAM diff, and NixOS units needed to reproduce the fix.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T04:56:18.280533"
+    },
+    {
+      "id": 8649,
+      "source_id": 28,
+      "original_url": "https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/",
+      "title": "Messy, open-ended tasks might not be the permanent wall for AI that critics expect",
+      "summary": "Benjamin Todd argues messy, open-ended AI tasks improve almost as fast as verifiable ones. METR says model task lengths double every few months even with vague instructions.",
+      "ideas": [
+        "AI improves at messy judgment tasks nearly as fast as math and coding.",
+        "METR task lengths double every few months even with vague instructions.",
+        "Redwood's LMCA estimates philosophical reasoning reaches human-expert level in 2028.",
+        "Examples include legal Harvey work, hedge-fund analysis, books, deception games.",
+        "METR maximum task length doubled every three to five months since 2024.",
+        "TH2 easy tasks double in 1.6 months; TH1.1 broader tasks in 2.8.",
+        "Verifiability groups: easy tasks 1-2 months, agents 2-5, open-ended 3-10.",
+        "Verifiability is a spectrum; more compute and feedback solve vague tasks.",
+        "Generating and evaluating one novel costs compute for 100 short essays.",
+        "Training compute grows tenfold yearly, making longer projects feasible later.",
+        "Early reasoning models improved legal benchmarks without extra legal training.",
+        "Continuous learning from experience is the major bottleneck for professions.",
+        "Humans need years; models need vastly more data and expensive context.",
+        "Models become more data-efficient while running costs fall 90% yearly.",
+        "Self-improving algorithms could compress years of research into months.",
+        "Existing training data could last until at least 2030.",
+        "AI handling 50, 90, or 99 percent of a job multiplies productivity.",
+        "Weeks-long autonomous task capability is predicted within two years."
+      ],
+      "labels": [
+        "AI"
+      ],
+      "rating": 80,
+      "rating_reason": "You get METR doubling timelines, verifiability classes, and the compute-feedback framework behind Todd's messy-task thesis.",
+      "source_type": "rss",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-14T04:33:18.025737",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/ai_progress_verifiable_tasks.jpg",
+      "image_width": 1376,
+      "image_height": 768,
+      "image_alt": ""
+    },
+    {
+      "id": 8648,
+      "source_id": 28,
+      "original_url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
+      "title": "GPT-6.3 Astra learned to run a robotic microfilm scanner in 20 minutes",
+      "summary": "GPT‑6.3 Astra took control of a ScanPro 3000 microfilm scanner, learning operations in about 20 minutes. It scanned pages at 3.7 seconds each, costing roughly five million tokens (≈ $0.50) per reel.",
+      "ideas": [
+        "GPT-6.3 Astra learned scanner control in 20 minutes using Computer Use.",
+        "The model auto‑generated a script to manage focus, zoom, brightness, and contrast.",
+        "It created a reusable “skill” to skip future learning phases.",
+        "Scanning speed averaged 3.7 seconds per page, under two hours per reel.",
+        "Token consumption was ~5 million tokens per reel, about fifty cents.",
+        "Model Hardware Standard enables cross‑model device control via natural‑language descriptions.",
+        "Universal computer interface raises new privacy and cybersecurity concerns."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 82,
+      "rating_reason": "The article reveals the exact script generation, token‑cost calculations, and how the universal Computer Use interface lets an LLM command laboratory hardware efficiently.",
+      "source_type": "rss",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-14T04:32:42.827941",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/historian_films_astra.jpg",
+      "image_width": 1376,
+      "image_height": 768,
+      "image_alt": ""
+    },
+    {
+      "id": 8647,
+      "source_id": 17,
+      "original_url": "https://sebastianraschka.com/blog/2026/open-weight-llms-mistral-llama-qwen.html",
+      "title": "Where Does Europe Fit Into the Open-Weight LLM Timeline?",
+      "summary": "Sebastian Raschka posted an updated chart mapping how European research influences open‑weight LLMs. The chart notes that Qwen3‑Next uses Gated DeltaNet in 36 of its 48 layers.",
+      "ideas": [
+        "Mistral 7B incorporates Google’s grouped‑query attention and RoPE from RoFormer.",
+        "RMSNorm was proposed in 2019 and later replaced LayerNorm in Meta’s LLaMA.",
+        "DeltaNet applies the delta rule to linear attention, later extended with a decay gate.",
+        "Qwen3‑Next uses Gated DeltaNet in 36 of its 48 layers.",
+        "European contributions to LLMs are sparse, with only two clear examples identified.",
+        "The chart visualizes citation arrows between US, China, and Europe models."
+      ],
+      "labels": [
+        "AI"
+      ],
+      "rating": 82,
+      "rating_reason": "You’ll see exactly which European innovations like RMSNorm and DeltaNet have been adopted by major US/Chinese models, plus the concrete design tricks used in Mistral 7B.",
+      "source_type": "rss",
+      "source_name": "Sebastian Raschka",
+      "published_at": "2026-12-14T04:32:30.956045"
+    },
     {
       "id": 8646,
       "source_id": 4,
