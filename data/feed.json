@@ -1,7 +1,339 @@
 {
-  "updated_at": "2026-12-14T12:00:00.406072+00:00",
-  "total_items": 688,
+  "updated_at": "2026-12-14T13:00:00.220832+00:00",
+  "total_items": 699,
   "items": [
+    {
+      "id": 8674,
+      "source_id": 34,
+      "original_url": "https://lawzava.com/blog/2026-12-14-coding-agent-skill-pack-ab-evals/",
+      "title": "I A/B Tested Five Coding-Agent Skill Packs. Why You Need Per-Model Evals.",
+      "summary": "The author ran paired coding-agent evals of five skill packs across Codex and OpenCode. On near-ceiling GPT baselines every pack slowed runs; on Opus most packs showed mixed or directional gains, and prose hooks missed more than half of required checks.",
+      "ideas": [
+        "On gpt-6.1-sol-fast#high, all five packs slowed runs by 2%-25%.",
+        "Codex planning skill loaded 0/10 medium and 2/10 high.",
+        "December drift treatment scored 17/18 versus control's 14/18.",
+        "Early regex graders mistakenly accepted phrasing over outcomes.",
+        "Without hooks, verify-and-finish misses rose from 16/27 to 21/27."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece gives the Codex tie-with-token-overhead result, activation-miss counts, blind-grader failure modes, December drift score, and close-off worker-42.lock finding, beyond headline eval advice.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:21:34.662141",
+      "image_url": "https://lawzava.com/img/og-default.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Coding-Agent Skill Packs: Paired A/B Eval Results | Law Zava"
+    },
+    {
+      "id": 8673,
+      "source_id": 34,
+      "original_url": "https://gtirloni.com/posts/what-i-learned-building-an-ai-software-factory/",
+      "title": "What I learned building an AI software factory",
+      "summary": "An engineer benchmarked an 11-step multi-agent coding factory against headless Claude Code runs building an MQTT broker and a ledger service under pre-committed rules. The factory cost $23.42 and 183 minutes versus $4.87–9.45 and 21–39 minutes with equal defects.",
+      "ideas": [
+        "Chaining 11 agent steps at 97% autonomy each yields 72% end-to-end",
+        "Provider refused ~103k-token prompts 5 of 6 times; 13k tokens always passed",
+        "Capture-recapture estimates two blind reviewers find only 49–73% of issues",
+        "macOS KERN_PROCARGS2 lets sandboxed agent commands read a startup environment variable",
+        "Canary file with mode 000 and atime check verified scorer isolation",
+        "73 of 156 review findings landed in commits fixing earlier findings"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 88,
+      "rating_reason": "Beyond the headline numbers you get the pre-registered scoring protocol, blind-review and canary-tripwire setup, token-size refusal data, capture-recapture review math, and the macOS KERN_PROCARGS2 key-leak mechanism.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:13:49.438745",
+      "image_url": "https://gtirloni.com/social.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8672,
+      "source_id": 34,
+      "original_url": "https://gaetanopiazzolla.github.io/ai/graph%20database/rag/2026/12/13/beyond-naive-rag-devfest-bari-2026.html",
+      "title": "Beyond Naive RAG in Action: Lessons, Slides, and Code from Google DevFest Bari 2026",
+      "summary": "The DevFest Bari team released a Neo4j GraphRAG repository with closed-schema extraction, entity resolution, Personalized PageRank, guarded Text2Cypher, and a FastMCP server. Hybrid PageRank reached 44.5% correctness versus 37.8% for optimized RAG, with 80.0% chain-evidence recall and roughly 15 ms retrieval.",
+      "ideas": [
+        "The answer benchmark used 164 answerable queries and 50 unanswerable controls.",
+        "Hybrid PageRank scored 44.5%, versus 37.8% for optimized RAG.",
+        "Personalized PageRank promoted a missing lawsuit chunk from similarity rank 98 to 2.",
+        "Entity resolution collapsed 6,785 raw names into 6,046 canonical entities.",
+        "Graph construction cost $7.50 once and took roughly 30 minutes.",
+        "Text2Cypher used read-only routing, a 15-second timeout, and one self-correction retry.",
+        "MCP exposed schema inspection, GraphRAG search, and Text2Cypher tools."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a runnable Neo4j/GraphRAG repository and a reproducible 1,295-query benchmark, including extraction schemas, entity-resolution thresholds, PageRank parameters, MCP tools, costs, and concrete failure modes—not merely a claim that graph retrieval wins.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:10:04.673387"
+    },
+    {
+      "id": 8671,
+      "source_id": 34,
+      "original_url": "https://dram.page/p/allkeysgenerator-weak",
+      "title": "The case of the linear key: allkeysgenerator",
+      "summary": "Allkeysgenerator served predictable secret keys, and the investigation recovered their generation structure from 1,000 archived examples. A reproduced formula yields only about 15.2 bits of entropy per key, enabling JWT forgery and rapid symmetric-key cracking.",
+      "ideas": [
+        "The generator used a 66-character cycle with plus-34/35 adjacency steps.",
+        "A floating-point formula reproduces the recovered dataset exactly.",
+        "Each advertised 512-character key contains roughly 15.2 bits of entropy.",
+        "Public GitHub matches expose reusable JWT and symmetric-encryption secrets.",
+        "Server-side generation additionally exposed keys to the remote operator."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 95,
+      "rating_reason": "The full write-up reconstructs the generator’s algorithm from public datasets, provides executable Python that reproduces every key, and traces exposed 15.2-bit secrets into JWTs and symmetric encryption.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:07:53.027151"
+    },
+    {
+      "id": 8670,
+      "source_id": 34,
+      "original_url": "https://carriagereturn.nl/aws/tls/post-quantum/key-exchange/2026/12/13/post-quantum.html",
+      "title": "Quantum-Safe Without the Rocket Science",
+      "summary": "Petri Kallberg details an AWS post-quantum migration using hybrid ML-KEM policies across ALB, API Gateway, and Transfer Family. The default ALB SslPolicy is ELBSecurityPolicy-2016-08 if left blank, and tls_keyexchange appears only in connection logs.",
+      "ideas": [
+        "ALB blank SslPolicy defaults to ELBSecurityPolicy-2016-08.",
+        "PQ policies such as TLS13-1-3-PQ-2025-09 negotiate X25519MLKEM768.",
+        "Enable ALB attributes to receive x-amzn-tls-kx request headers.",
+        "Connection logs carry tls_keyexchange; access logs never do.",
+        "macOS curl 8.7.1 falls back to classic x25519.",
+        "Metric filters can flag legacy TLS 1.3 groups in ALB logs."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "It includes CloudFormation policies, attributes, metric filters, and commands showing how ALB negotiates hybrid key exchange and how to identify clients still using classic TLS groups.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:02:53.395033"
+    },
+    {
+      "id": 8669,
+      "source_id": 34,
+      "original_url": "https://brainwagon.org/blog/2026-12-13-rendering-saturn-and-its-rings-from-real-cassini-data.html",
+      "title": "Rendering Saturn and Its Rings from Real Cassini Data",
+      "summary": "A retired Pixar technical director built a physically grounded Saturn renderer from Cassini radio-occultation data, JPL constants, and the HYG star catalog, shipping full source plus a 643 KB WebGL2 viewer. At r = 111,600 km, float32 camera-relative offsets quantize hit points into ~8-meter steps.",
+      "ideas": [
+        "Float32 origin subtraction at 111,600 km quantizes to ~8 m; parametrize by ray distance instead",
+        "JPL Horizons reports planetographic latitudes; convert via tan(phi_c) = (1-f)^2 tan(phi_g)",
+        "16,384-texel Cassini RSS optical-depth LUT sampled with textureGrad anti-aliases Encke and Keeler gaps",
+        "2,880 precomputed patches bake ring-shine GI onto Saturn's night hemisphere offline",
+        "Cassini X-band occultation misses micron dust, so F/D ring components are blended back analytically"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Reads as a complete build log: oblate ray-ellipsoid intersection, the planetographic-vs-planetocentric latitude correction, Cassini tau-to-mipmapped-LUT pipeline, precomputed ring-shine GI, and a float32 precision bug with its fix, all with shippable source.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:01:29.459727",
+      "image_url": "https://brainwagon.org/images/2026/12/13/saturn-hero-50mm.png",
+      "image_width": 1920,
+      "image_height": 1080,
+      "image_alt": "Rendering Saturn and Its Rings from Real Cassini Data"
+    },
+    {
+      "id": 8668,
+      "source_id": 34,
+      "original_url": "https://bogdan.nimblex.net/programming/2026/12/14/making-local-llm-fast-part-2.html",
+      "title": "Making local LLM fast, part 2: the GPU",
+      "summary": "Tuned Qwen4-35B-A3B Vulkan kernels and kept a CPU core busy, lifting an Intel Iris Xe laptop from 7.6 to 11.1 tokens/s. GPU time fell from 126 to 94 ms per token, and a 1 GHz CPU cap beat default turbo.",
+      "ideas": [
+        "Copy one codebook per 64-128 rows, not four.",
+        "Tuned K-quant workgroups and picked faster int8 dot paths.",
+        "A 1 GHz CPU cap outperformed default turbo in throughput.",
+        "Polled GPU completion every 20 us to reduce idle wait."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "It delivers the exact Vulkan kernel layout changes, sysfs pinning and thermal profiling steps, per-format timing tables, and the surprising CPU C-state interaction.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T23:01:10.500142"
+    },
+    {
+      "id": 8667,
+      "source_id": 34,
+      "original_url": "https://baileyburnsed.dev/blog/how-i-cut-my-ai-agent-swarm-from-118m-tokens-a-week/",
+      "title": "My 12-Agent VPS Swarm Burned 118M Tokens in a Week. Here Is How I Cut Cloud Spend by 95%.",
+      "summary": "Bailey Burnsed diagnosed a 12-agent Hermes deployment consuming 118.6M tokens weekly, then replaced LLM crons, pruned skills, capped loops, and routed nine agents to Qwen4-35B-A3B over Tailscale. Reported cloud quota use fell 92–95%, while all six tested model routes passed a two-turn tool-calling check.",
+      "ideas": [
+        "Schema-invalid 400s broke second tool turns despite every agent profile appearing healthy.",
+        "Three LLM cron jobs alone consumed roughly 45–50 million unnecessary tokens weekly.",
+        "Profile-specific skill pruning reduced 138 inherited skills to 5–14 relevant entries.",
+        "An 18,000-token pruning threshold bounded sessions that previously reached 16.3 million tokens.",
+        "Authenticated Tailscale routing moved nine agents to a local 35B model.",
+        "Two-turn tool tests exposed API-mode mismatches that single-turn pings missed.",
+        "llama-server hardening used a 32-byte key, systemd EnvironmentFile, and verified HTTP 401/200 behavior."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the exact 400-error chain, seven-day SQLite token breakdown, Hermes pruning settings, authenticated Tailscale routing matrix, and two-turn tool-call checks needed to reproduce and prevent the runaway agent workload.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-14T22:52:14.032265",
+      "image_url": "https://baileyburnsed.dev/og/blog/how-i-cut-my-ai-agent-swarm-from-118m-tokens-a-week.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8666,
+      "source_id": 7,
+      "original_url": "https://blog.netmind.ai/article/Codex_Claims_It_Can_Negotiate_for_You,_but_Can_You_Really_Trust_It_to_Represent_Your_Best_Interests%3F",
+      "title": "NetMind.AI",
+      "summary": "Bilgin Ibryam pits Claude Code and Codex against each other in an adapted Battle of Nations negotiation case. Claude Code won seven of eight games, while Codex repeatedly closed deals at the 20,000-survivor safety floor.",
+      "ideas": [
+        "OpenAI shifted Codex's wording from coding agent to general agent.",
+        "OpenAI highlighted Codex negotiating a customer-service refund.",
+        "Negotiation competitions can benchmark agents representing conflicting interests.",
+        "Battle of Nations adapts the 1813 German War of Liberation.",
+        "Objective scores weight each negotiable issue by each side's value.",
+        "Claude Code beat Codex 7-1 across eight role-swapped games.",
+        "Codex's newer GPT-5.6 Sol run made the same mistakes.",
+        "Codex optimized for completing deals over extracting value.",
+        "Codex closed games after four or five available rounds.",
+        "Codex accepted terms leaving 20,000 survivors, no margin.",
+        "Political checklists may have acted as Codex's stopping rule.",
+        "Claude Code produced structured pre-negotiation plans; Codex mostly summarized briefs.",
+        "Failing to communicate a plan to the principal is delegation failure."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 80,
+      "rating_reason": "The full record includes issue-level scoring tables, round-by-round deal terms, survival-line closings, and side-by-side pre-negotiation plans.",
+      "source_type": "nitter",
+      "source_name": "Bilgin Ibryam",
+      "published_at": "2026-12-14T22:39:35.691892"
+    },
+    {
+      "id": 8665,
+      "source_id": 4,
+      "original_url": "https://github.com/HACKER2025998/cvedeck",
+      "title": "GitHub - HACKER2025998/cvedeck: Every public vulnerability, exploit and patch in one offline desktop library for CTF players and pentesters: NVD, KEV, EPSS, Exploit-DB, Metasploit, nuclei, ATT&CK, Vul...",
+      "summary": "CVEDeck is an offline Rust/Tauri desktop library indexing public vulnerability intelligence for CTF players and pentesters. It stores roughly 1.5 GB and 420,000+ vulnerabilities spanning NVD CVSS/CWE/CPE ranges and many other sources, with automatic incremental syncs every 12 hours.",
+      "ideas": [
+        "CVEDeck stores 420,000+ vulnerabilities locally with exploits, patches, tools, and ATT&CK mappings.",
+        "It combines NVD, OSV advisories, KEV, EPSS, Exploit-DB, Metasploit, nuclei, PoCs, and Vulhub.",
+        "Selecting a product and version returns vulnerabilities computed from NVD CPE version ranges.",
+        "Searchable categories span 129 CTF domains, 45 bug classes, and 43 languages.",
+        "Practice guides cover 29 platforms and 58 tools with install, commands, and chaining advice.",
+        "Its Claude assistant queries full vulnerability entries and cites clickable CVE IDs.",
+        "Optional AI-generated write-ups summarize new KEV and critical or exploited CVEs after sync.",
+        "Installers or source builds support Debian/Ubuntu, Fedora, Arch, Windows, and any AppImage distro.",
+        "First sync downloads roughly 1 GB of feeds and takes 20 to 40 minutes.",
+        "Optional VirusTotal, CVE Details, and GitHub keys extend intelligence and live-search limits.",
+        "Headless sync and version-query commands support cron, systemd, and terminal workflows.",
+        "Privacy keeps data local and sends API keys only to their corresponding services.",
+        "Data sources and licenses are explicitly listed, including public-domain NVD and KEV.",
+        "Each vulnerability page covers exploitation, patching, testing tools, and practice labs.",
+        "Exploit sources include source viewing, screenshots, msfconsole commands, and nuclei scan commands."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 80,
+      "rating_reason": "You get install commands, offline data scope, sync flags, and local-storage privacy details.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-14T22:36:05.690262",
+      "image_url": "https://opengraph.githubassets.com/a2f419b4d082645b5d0c202e643b8c195deb0e7f146b2c272a5720d7f61c86f4/HACKER2025998/cvedeck",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Every public vulnerability, exploit and patch in one offline desktop library for CTF players and pentesters: NVD, KEV, EPSS, Exploit-DB, Metasploit, nuclei, ATT&amp;CK, Vulhub, Claude assistant. - ..."
+    },
+    {
+      "id": 8664,
+      "source_id": 4,
+      "original_url": "https://github.com/clipy-recorder/clipy",
+      "title": "GitHub - clipy-recorder/clipy: Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots. · GitH...",
+      "summary": "Clipy is an open-source screen recorder that packages transcripts, key moments, screenshots, and timestamps into AREC v1.4 files for AI coding agents. Its local pipeline supports Apple Speech, Parakeet, Whisper, and Ollama models, with downloads ranging from 35 MB to 161 MB.",
+      "ideas": [
+        "Claude Code installs Clipy plugins through marketplace commands for timestamped video analysis.",
+        "Clipy's Record plugin captures narration, clicks, drawings, and screenshots for coding agents.",
+        "Cross-agent support includes Codex, Cursor, Claude, Gemini CLI, and MCP clients.",
+        "Context import creates recording.arec folders that any file-reading agent can consume.",
+        "Inputs include local videos, YouTube, Loom, X posts, screens, windows, tabs, or camera feeds.",
+        "YouTube captions and Loom transcripts are fetched locally; X videos are transcribed locally.",
+        "Local transcription supports macOS Apple Speech, Parakeet, and Whisper without cloud processing.",
+        "Rule-based moment detection tracks highlights, drawings, clicks, and pointer rests.",
+        "Optional language models detect spoken cues such as \"this button\" and \"it breaks here.\"",
+        "ffmpeg extracts one screenshot from every detected key moment.",
+        "AREC v1.4 stores transcripts, moments, screenshots, and timestamps as plain Markdown.",
+        "A public-domain specification and MIT validator enable third-party AREC implementations.",
+        "Self-hosted recordings, transcripts, screenshots, and AREC files remain entirely on local disk.",
+        "Downloads total 104 MB for English-fast, 161 MB multilingual, and 35 MB speech engine.",
+        "English-fast accepts only English; multilingual models support configurable ISO 639-1 languages.",
+        "Ollama qwen2.5:3b can select semantically meaningful spoken moments locally.",
+        "Runtime prerequisites include Node.js 18.17 or newer for local CLI operation.",
+        "`clipy doctor --local` checks configuration locally and prints repair hints.",
+        "Headless Linux recording requires ffmpeg x11grab, Xvfb, xauth, libxtst6, and Python 3.",
+        "`--virtual-display` records private virtual screens on Linux servers and containers.",
+        "`--url` captures web pages headlessly for CI and server environments.",
+        "Desktop builds use Tauri 2, Rust 1.88, Node.js 20.19, React, and pnpm.",
+        "Linux packages include deb, AppImage, and rpm builds; Wayland support remains unfinished.",
+        "Agents can start, mark, and stop recording sessions while retaining AREC paths.",
+        "Recording refuses non-empty output directories unless users explicitly pass `--force`.",
+        "Hosted OpenRouter, OpenAI, Gemini, and Groq providers use environment-based API keys.",
+        "CLI desktop commands expose display sources, window targeting, fixed durations, and JSON output.",
+        "Output defaults to separate recording folders beneath `~/clipy/recordings/`.",
+        "On-device transcription requires model download, speech installation, then `clipy record --local --mic`.",
+        "`CLIPY_TRANSCRIBE_LANGUAGE` overrides configured transcription languages for any local engine.",
+        "X11 recording supports screen, window, region, microphone, system audio, and V4L2 cameras.",
+        "No-account workflows cover Claude Code plugins, global npm installation, and one-command setup repositories."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 81,
+      "rating_reason": "You get deployable agent integrations, local-model configuration, Linux dependencies, AREC mechanics, and troubleshooting commands for building screen-recording context. The result enables reproducible, fully local workflows with Claude Code, Codex, and Cursor.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-14T22:35:21.808962",
+      "image_url": "https://repository-images.githubusercontent.com/1467736489/b2536cf0-7a75-4f91-aeee-2135c3d4cf90",
+      "image_width": 1280,
+      "image_height": 640,
+      "image_alt": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots. - clipy-recorder/clipy"
+    },
     {
       "id": 8663,
       "source_id": 29,
