@@ -1,7 +1,252 @@
 {
-  "updated_at": "2026-12-15T19:00:00.265981+00:00",
-  "total_items": 714,
+  "updated_at": "2026-12-15T20:00:00.316879+00:00",
+  "total_items": 723,
   "items": [
+    {
+      "id": 8710,
+      "source_id": 34,
+      "original_url": "https://www.imaurer.com/writing/terminal-paste-boundaries/",
+      "title": "Terminal Paste Boundaries and Voice Dictation",
+      "summary": "Wispr Flow injected a 386-byte dictation through iOS’s keyboard API, so Termius and tmux sent Google’s Antigravity CLI unmarked text whose first newline submitted the prompt. A Python PTY wrapper adds bracketed-paste markers around unbracketed bursts and tracks terminal paste-mode negotiation.",
+      "ideas": [
+        "iOS keyboard insertion bypasses Termius clipboard paste and removes bracketed-paste markers.",
+        "tmux paste-buffer -p preserves multiline input using ESC[200~ and ESC[201~ markers.",
+        "Rapid unbracketed bursts can be treated as paste events by coding-agent TUIs.",
+        "A PTY wrapper can synthesize paste boundaries while preserving controls and terminal replies.",
+        "Raw input logs require 0600 permissions and O_NOFOLLOW protection.",
+        "Wrapper trade-offs include 40ms Enter latency and no Ctrl+Z suspension."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You learn why 386-byte iPad dictation submits early and how a PTY wrapper synthesizes bracketed-paste markers, including terminal negotiation, control-key passthrough, 0600 logging, and tested trade-offs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T06:23:34.733361",
+      "image_url": "https://www.imaurer.com/images/terminal-paste-boundaries.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Terminal Paste Boundaries and Voice Dictation"
+    },
+    {
+      "id": 8709,
+      "source_id": 34,
+      "original_url": "https://tonykipkemboi.com/blog/how-mixture-of-experts-works",
+      "title": "How Mixture of Experts Works: Inside Inkling-2-Mini-Base's 128-Expert Block",
+      "summary": "Inkling-2-Mini-Base uses 128 SwiGLU experts per MoE layer and activates eight through an FP32 sigmoid top-k router. The 26.4B BF16 model occupied 49.21 GiB, with 24.46B parameters in experts and 384 expert evaluations per generated token.",
+      "ideas": [
+        "Top-8 FP32 sigmoid routing selects among 128 SwiGLU experts.",
+        "BF16 checkpoint occupied 49.21 GiB on DGX Spark.",
+        "Cover-charge bias affects expert selection but not mixture weights.",
+        "Softcaps constrain gated intermediate activations to (-100, 100).",
+        "Expert-token bucketing batches matrix multiplies and skips idle experts.",
+        "Three recurrent passes produce 384 expert evaluations per generated token."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "The full walkthrough provides runnable PyTorch paths for FP32 top-k routing, cover-charge bias, softcapped SwiGLU, expert-token bucketing, parameter accounting, and DGX Spark memory measurements. Some dispatch-overlap and throughput claims remain unverified.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T06:08:45.336730",
+      "image_url": "https://tonykipkemboi.com/og?title=How+Mixture+of+Experts+Works%3A+Inside+Inkling-2-Mini-Base%27s+128-Expert+Block&image=%2Fblog%2Fmixture-of-experts-architecture%2F01_dense_ffn_vs_sparse_moe.png&category=Model+Architecture",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "How Mixture of Experts Works: Inside Inkling-2-Mini-Base's 128-Expert Block - Tony Kipkemboi"
+    },
+    {
+      "id": 8708,
+      "source_id": 34,
+      "original_url": "https://techinsights.manisuec.com/mongodb/mongoose-cursor-lean-streaming/",
+      "title": "Mongoose cursor() with lean(): Stream Large Collections",
+      "summary": "A benchmark of Mongoose 9.13.4 compares find(), lean(), and cursor() across 500,000 MongoDB documents, with runnable streaming and parallel-write examples. A lean cursor peaked near 211 MB RSS versus roughly 1 GB for find(); breaks and failed pipelines can leave a server cursor open.",
+      "ideas": [
+        "Call lean() before cursor(); Mongoose 9 cursors have no lean method.",
+        "A 500,000-document lean cursor peaked near 211 MB RSS versus 1 GB for find().",
+        "Mongoose 9 cursor iteration leaves a server cursor open after break or pipeline failure.",
+        "Batch size controls getMore round trips; 1,000 documents matched 5,000 locally.",
+        "eachAsync bounded concurrency was measured at exactly 10 in-flight calls.",
+        "MongoDB caps batches at 16 MiB, while 5,000-document batches used 420–436 MB RSS."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get runnable Mongoose cursor patterns, measured RSS/getMore behavior, and explicit cleanup semantics for avoiding server-side cursor leaks in long-running exports.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T06:06:44.747443",
+      "image_url": "https://res.cloudinary.com/dkiurfsjm/image/upload/v1797167100/efficient-database-streaming_mo2gwy.jpg",
+      "image_width": 836,
+      "image_height": 471,
+      "image_alt": "Mongoose cursor() with lean(): Stream Large Collections"
+    },
+    {
+      "id": 8707,
+      "source_id": 34,
+      "original_url": "https://suzukioff.com/blog/mlx-alpha-zero-0-2-0-release/",
+      "title": "mlx-alpha-zero 0.2.0: a chess engine trained in one night on one Mac",
+      "summary": "mlx-alpha-zero 0.2.0 ships an AlphaZero chess engine trained in 8 h on one M5, with a 4.3 MB ResNet and Gumbel AlphaZero GPU search. 512 simulations per move score 0.734 vs Stockfish Elo 2000 in 177 ms on M5.",
+      "ideas": [
+        "68,800 simulations/s with 256 parallel training games",
+        "Candidate-parallel search cuts 512-sim search 8.3x to 177 ms",
+        "Self-play cuts repetition draws from 72 to 4 in 30 min",
+        "96x10 network beats 64x6 per sim but loses at fixed time",
+        "UCI_Elo scores are Stockfish-limited, not human ratings",
+        "Tests verify exact visit-count parity with Python reference"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full post adds ablations that failed (training splits, bigger network), the self-play endgame lesson with numbers, and search profiling; useful for ML engineering judgment.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T06:03:22.204837",
+      "image_url": "https://suzukioff.com/natsuhiro-suzuki.jpg",
+      "image_width": 800,
+      "image_height": 800,
+      "image_alt": "Photo of Natsuhiro Suzuki (鈴木夏大)"
+    },
+    {
+      "id": 8706,
+      "source_id": 34,
+      "original_url": "https://routerjockey.com/labs-as-code-part-3/",
+      "title": "Labs as Code, Part 3: Build Cisco IOL and Juniper vJunos Images for netlab",
+      "summary": "The guide builds Cisco IOL 17.18.02 and Juniper vJunos-router 26.2R1.7 images with vrnetlab, then runs them with cEOS in netlab. IOL became SSH-ready in 22 seconds, vJunos took 106, and an AMD patch expands the disk's CPU check from vmx to vmx or svm.",
+      "ideas": [
+        "Cisco IOL images can be signature-checked and extracted without mounting the 3.0 GB ISO.",
+        "vrnetlab's AMD patch rewrites one guest startup line to accept svm.",
+        "Containerized IOL reached SSH in 22 seconds; vJunos required 106.",
+        "The demonstrated topology ran OSPF and BGP across IOL, IOL-L2, vJunos, and cEOS.",
+        "Netlab image overrides avoid destructive retagging when vendor defaults change.",
+        "Cisco states CML IOL images are licensed only for use within CML."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get vrnetlab builds for Cisco IOL and Juniper vJunos, including signature checks, AMD SVM patching, version pinning, and a tested OSPF/BGP lab. Cisco's CML-only IOL terms and the privileged third-party container risk are surfaced.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T05:55:23.779236",
+      "image_url": "https://routerjockey.com/images/og/labs-as-code-part-3.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8705,
+      "source_id": 34,
+      "original_url": "https://robert.ocallahan.org/2026/12/effectiveness-of-rr-chaos-mode.html",
+      "title": "The Effectiveness Of rr Chaos Mode: A Chromium Case Study",
+      "summary": "Robert O'Callahan benchmarked rr chaos mode against normal execution on flaky Chromium tests using 640 vCPU-hours per configuration. Although rr averaged 8× slower per run, it reproduced 239 tests versus 147 normally, with 118 reproduced only under rr.",
+      "ideas": [
+        "Equal compute budgets yielded 239 rr reproductions versus 147 without rr.",
+        "rr overtook normal execution near 60 vCPU-hours despite slower individual runs.",
+        "Only rr reproduced 118 tests, while normal execution reproduced 26 exclusively.",
+        "AI agents selected tests, built Chromium, orchestrated runs, and classified failures."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 90,
+      "rating_reason": "You get the benchmark design, filtering rules, scaling curves, and scope limits, showing when rr’s 8× per-run overhead still pays off for long flaky-test campaigns.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T05:54:57.260642"
+    },
+    {
+      "id": 8704,
+      "source_id": 34,
+      "original_url": "https://mrkaran.dev/posts/self-hosted-opentofu-control-plane/",
+      "title": "Why I'd rather run my own IaC control plane",
+      "summary": "Writ is a self-hosted OpenTofu control plane that puts planning and credentialed execution behind a Go service backed by Postgres. Its sandbox uses namespaces, pivot_root, seccomp, and cgroup v2, but supports only OpenTofu 1.13.9 and cannot inspect TLS inside allowed CONNECT tunnels.",
+      "ideas": [
+        "OIDC still exposes exported AWS credentials to every action and provider in a CI job.",
+        "PR-triggered providers execute before reviewers accept changed lock-file checksums.",
+        "Git blob verification rejects stack or module changes between planning and apply.",
+        "memfd sealing blocks provider writes to saved plans before apply.",
+        "Separate plan and apply AWS roles reduce credential blast radius.",
+        "Allowed CONNECT tunnels still hide cross-account S3 access from TLS inspection.",
+        "cgroup.kill terminates detached children after each sandboxed OpenTofu step."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece exposes the CI/provider attack path and Writ’s concrete mitigations: blob verification, split AWS roles, memfd-sealed plans, namespace-isolated egress, pivot_root, seccomp, and cgroup cleanup, including where TLS filtering still fails.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T05:44:18.496749",
+      "image_url": "https://mrkaran.dev/images/og/self-hosted-opentofu-control-plane.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Why I'd rather run my own IaC control plane: Writ self-hosted OpenTofu architecture"
+    },
+    {
+      "id": 8703,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/irodori-cpu-evo-x2-kana-kei/",
+      "title": "Testing irodori-cpu, Reputed to Work with Muse, on EVO-X2 CPU vs. Radeon 8060S",
+      "summary": "The author benchmarks irodori-cpu, a CPU-only Irodori-TTS v5 build, against the Radeon 8060S on AMD's EVO-X2, sweeping threads, Q8_0 weights, and int8 compute. CPU int8 with MeanFlow synthesizes 40.72s of audio in 1.78s, 22.93x real time, beating the GPU's 5.04s.",
+      "ideas": [
+        "MeanFlow bakes guidance into training, cutting Irodori-TTS predictions from 160 to 4 per line",
+        "16 threads beat 32 on Ryzen AI Max+ 395; thread count never changed output hashes",
+        "Only runtime int8 compute with AVX-512 VNNI accelerates it; Q8_0 weight storage barely matters",
+        "Latent-generation stage fell from 31.86s to 0.81s; standard mode spends 96% there",
+        "Kana's pitch climbed 346Hz to 434Hz even with F16/f32, independent of quantization",
+        "SHA-256 checks show bit-identical audio across 2-32 threads for all 18 seed combinations"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the piece gives the full method: worker commands, per-stage timings, MAC accounting, rebuilt-sampler prediction counts, SHA-256 determinism checks, and speaker-embedding plus pitch analysis pinpointing the voice drift.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T05:36:18.790856",
+      "image_url": "https://lilting.ch/og/images/tags/experiment.ogp.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Testing irodori-cpu, Reputed to Work with Muse, on EVO-X2 CPU vs. Radeon 8060S | lilting channel"
+    },
+    {
+      "id": 8702,
+      "source_id": 34,
+      "original_url": "https://joshua.hu/macos-keychain-getacl-memory-leak-securityd",
+      "title": "Before macOS 26.4, the keychain leaked memory every time it read an ACL",
+      "summary": "Joshua Rogers diagnosed a macOS keychain ACL-read leak that made Magic Switch consume 1.2 GB after 11 days. The missing vm_deallocate path leaked about 32 KiB per call on macOS 15.8.1, while macOS 26.4 added MachPlusPlus::deallocate.",
+      "ideas": [
+        "Security.framework failed to free MIG out-of-line ACL replies",
+        "SecKeychainItemCopyAccess leaked roughly 32 KiB per invocation",
+        "Caching key material avoids repeated bugged ACL lookups",
+        "The macOS 26.4 fix deallocates original Mach reply buffers"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "The full writeup traces the leak through Security.framework’s Mach IPC path, identifies the missing MIG allocation cleanup in getAcl/getOwner, and supplies a reproducible footprint test plus a practical caching workaround.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-16T05:30:35.119715",
+      "image_url": "https://joshua.hu/assets/img/social/macos-keychain-getacl-memory-leak-securityd.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "Before macOS 26.4, the keychain leaked memory every time it read an ACL | Joshua Rogers' Scribbles"
+    },
     {
       "id": 8701,
       "source_id": 34,
