@@ -1,11 +1,325 @@
 {
   "schema_version": 1,
-  "sequence": 2730,
-  "revision": "sha256:48d8870f591a2080a3502ed8d45ef59ce1cafc6524c058aed1f9281885b1ef8d",
-  "generated_at": "2026-12-15T18:00:00.496206+00:00",
+  "sequence": 2731,
+  "revision": "sha256:f0dd1de25e5f8daa68d0462a98ffffe15fda1f0df2b604712c47ccc5f497cf54",
+  "generated_at": "2026-12-15T19:00:00.265981+00:00",
   "complete": true,
-  "total_items": 697,
+  "total_items": 708,
   "items": [
+    {
+      "article_id": "article:8701",
+      "original_url": "https://hiraditya.github.io/posts/a-rewrite-without-bug-parity-is-an-outage/",
+      "title": "A Rewrite Without Bug Parity Is an Outage",
+      "summary": "It examines C-to-Rust migration failures in FNV-1a shard routing, HTTP parsing, and Cloudflare’s FL1-to-FL2 proxy. In the worked example, sign extension preserves a hash’s low eight bits, letting 94% of ASCII traffic pass while 6% of high-bit keys split shards and return 404s.",
+      "rating": 85,
+      "rating_reason": "You get reproducible C/Rust code and assembly-level analysis of a signed-char hash mismatch that reroutes non-ASCII keys, plus concrete examples of stricter HTTP parsing and `.unwrap()` changing legacy failure modes into outages.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:54:23.903903+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:54:23.903903+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8700",
+      "original_url": "https://gofranz.com/blog/the-cryptography-scare-where-my-own-apps-stand/",
+      "title": "The cryptography scare: where my own apps stand",
+      "summary": "The author audited Stackpit, Forseti, Sortello, and envstash after the cryptography scare, adding hybrid TLS, strict OIDC algorithm allowlists, and ML-DSA-65 license signatures. The audit exposed plaintext .env uploads and broken PostgreSQL TLS; Stackpit 0.4.24 and Forseti 0.2.39 require migration.",
+      "rating": 89,
+      "rating_reason": "You get a concrete Rust migration path: force aws-lc-rs, pin OIDC algorithms, composite-sign licenses, and audit cryptographic boundaries. Boundary review also exposed plaintext .env uploads and broken PostgreSQL TLS.",
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:51:26.430891+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:51:26.430891+00:00",
+      "image": {
+        "url": "https://gofranz.com/assets/images/og/the-cryptography-scare-where-my-own-apps-stand.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "The cryptography scare: where my own apps stand"
+      }
+    },
+    {
+      "article_id": "article:8699",
+      "original_url": "https://gendignoux.com/blog/2026/12/14/ascii-validation.html",
+      "title": "UTF-8 vs. ASCII validation in Rust",
+      "summary": "Guillaume Endignoux prototypes ASCII-to-Rust string validation using branchless folding, explicit std::simd, and parallel scans. On an i7-8550U, explicit SIMD reaches 70 GiB/s at 1.8 GHz and 145 GiB/s at 4 GHz, but only on cache-hot inputs near 16 KiB.",
+      "rating": 88,
+      "rating_reason": "You get reproducible Rust benchmarks, implementation code, compiler-generated assembly, and cache-aware analysis showing when branchless SIMD validation beats UTF-8 checking, plus credible caveats about real-world inputs.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:50:11.996093+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:50:11.996093+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8698",
+      "original_url": "https://explainanalyze.com/p/mysql-replication-part-4-the-steps-of-a-failover-planned-and-unplanned/",
+      "title": "MySQL Replication, Part 4: The Steps of a Failover, Planned and Unplanned",
+      "summary": "A seven-step MySQL 8.4.13 switchover script, measured in a Docker lab with eight writing sessions, replaces the naive stop-promote-repoint runbook. The naive three-line plan left clients 10.0-14.5 seconds without a successful write; the gated order cost 1.0-1.1 seconds.",
+      "rating": 92,
+      "rating_reason": "Runbooks with measured timings for each failover step: super_read_only semantics, KILL rollback costs, offline_mode pitfalls, GTID gate checks, and the exact error codes your retry logic must handle.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:46:34.178489+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:46:34.178489+00:00",
+      "image": {
+        "url": "https://explainanalyze.com/p/mysql-replication-part-4-the-steps-of-a-failover-planned-and-unplanned/cover_hu_44db3771170c5bc5.jpg",
+        "width": 1200,
+        "height": 670,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8697",
+      "original_url": "https://confer.to/blog/2026/12/hybrid-noise/",
+      "title": "Hybrid post-quantum Noise",
+      "summary": "Confer describes a hybrid post-quantum Noise design using ML-KEM alongside ECC, with Java, TypeScript, and Rust implementations. The rewrite requires deferred patterns, adds one handshake message, raises a 32-byte public key to 1,624 bytes, and eliminates usable `ss` authentication.",
+      "rating": 89,
+      "rating_reason": "You learn why ML-KEM cannot preserve Noise’s directionless `ss` authentication, how deferred patterns and the `mlkem` modifier rewrite handshakes, and the costs in messages, key size, and pattern support.",
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:36:55.438500+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:36:55.438500+00:00",
+      "image": {
+        "url": "https://confer.to/blog/assets/images/posts/generated/hybrid-noise-1200-ba0685585.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8696",
+      "original_url": "https://caseywest.com/designed-for-flexibility-part-9-what-it-actually-cost/",
+      "title": "Designed for Flexibility, Part 9: What It Actually Cost",
+      "summary": "Casey West measured GKE Spot VM and autoscaling savings with a node-sampling cost collector and a Go capacity-advisor tool. The CPU run saved 86.1% from Spot pricing and 92.6% against a peak-sized on-demand pool, while GPU sampling required a 17/15 correction.",
+      "rating": 87,
+      "rating_reason": "You get the exact Go cost-accounting model, node-sampling procedure, and baseline definitions needed to reproduce the comparison without conflating Spot discounts with autoscaling savings.",
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:32:14.978482+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:32:14.978482+00:00",
+      "image": {
+        "url": "https://caseywest.com/images/posts/designed-for-flexibility-part-9-what-it-actually-cost/hero.jpg",
+        "width": 2752,
+        "height": 1536,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8695",
+      "original_url": "https://brevzin.github.io/c++/2026/12/14/library-traits/",
+      "title": "Traits without Language Support",
+      "summary": "Barry Revzin demonstrates an experimental C++ trait macro that turns a 14-line Range definition into a 170-line generated utility suite. Associated types resolve via impl blocks or function-return deduction, while explicit impl conformance excludes structural lookup.",
+      "rating": 86,
+      "rating_reason": "It details a trait macro DSL with a Range example, explicit conformance, associated-type deduction, generated CPOs, const handling, and a 170-line compiler dump.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:28:54.583856+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:28:54.583856+00:00",
+      "image": {
+        "url": "https://brevzin.github.io/assets/img/social-preview.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8694",
+      "original_url": "https://blog.oxyconit.com/why-deleting-one-rails-record-can-freeze-writes-for-every-tenant/",
+      "title": "Why deleting one Rails record can freeze writes for every tenant",
+      "summary": "Rails 8 and PostgreSQL 17 deletion strategies are compared through a reproducible lock-queue test. A million-task cascade can emit gigabytes of WAL, while :destroy_async still loads every child; 1,000-row batches shorten transaction duration.",
+      "rating": 88,
+      "rating_reason": "You get a reproducible PostgreSQL lock-queue demonstration, exact Rails deletion-path semantics, and migration/reaper code showing how one cascading delete can stall unrelated tenant writes.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:26:51.642794+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:26:51.642794+00:00",
+      "image": {
+        "url": "https://blog.oxyconit.com/content/images/size/w1200/2026/10/cand-cascade-1.png",
+        "width": 1376,
+        "height": 768,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8693",
+      "original_url": "https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp/",
+      "title": "Windows is quietly building a 29 syscall cage, and I tried to break out of it",
+      "summary": "Windows Insider build 29716.1001 exposes NtBasic, a Basic Process sandbox with a 29-entry KiBasicServiceTable and broker-mediated file handles. Tests spanning 600,000 requests and 15,000 launcher variations produced 946 Basic children and no escape; a 31,059-executable scan found no built-in launcher.",
+      "rating": 85,
+      "rating_reason": "Reading this gives you a hands-on map of Basic Process’s 29-entry syscall table, broker-supplied handles, loader startup, and policy inheritance, plus VM tests showing why handle rights matter more than syscall count.",
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:24:17.522442+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:24:17.522442+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8692",
+      "original_url": "https://blog.desigeek.com/post/2026/12/myjev-part1-decision-models-and-training/",
+      "title": "Building myJEV (Part 1): Decisions Without the Chat",
+      "summary": "myJEV implements constrained LLM decisions with Qwen3.5, selectable candidates, temperature-scaled logits, Dockerized CPU/GPU inference, and calibration-oriented confidence scores. On the 14-day refund boundary, the 0.8B model chose approve at 0.988190 confidence, yielding a two-example Brier score of 0.4883.",
+      "rating": 85,
+      "rating_reason": "You get an executable Docker workflow plus a traced prompt-to-softmax path, then a revealing cutoff experiment showing temperature-scaled selection confidence can be confidently wrong.",
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:22:55.848674+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:22:55.848674+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8691",
+      "original_url": "https://blog.ax0x.ai/team-proxy-cluster-setup-zh",
+      "title": "给国内十来个人的团队搭一套稳用美国 AI 的梯子集群",
+      "summary": "Detailed build log for a four-VPS, three-residential-IP proxy cluster serving roughly ten China-based users and US AI services. It includes concrete throughput comparisons, 160–180 versus 4–9 Mbit/s at peak, IPQS scores of 0, 65, and 100, and a 100-concurrent-connection residential limit.",
+      "rating": 85,
+      "rating_reason": "It gives the exact three-tier topology, both node configs, subscription template, port and firewall lists, and firsthand measurements for route validation and residential-exit limits.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:22:40.399539+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:22:40.399539+00:00",
+      "image": {
+        "url": "https://blog.ax0x.ai/api/og?title=%E7%BB%99%E5%9B%BD%E5%86%85%E5%8D%81%E6%9D%A5%E4%B8%AA%E4%BA%BA%E7%9A%84%E5%9B%A2%E9%98%9F%E6%90%AD%E4%B8%80%E5%A5%97%E7%A8%B3%E7%94%A8%E7%BE%8E%E5%9B%BD+AI+%E7%9A%84%E6%A2%AF%E5%AD%90%E9%9B%86%E7%BE%A4&date=2026-12-14&series=Claude+Code+%E6%8A%98%E8%85%BE%E8%AE%B0&lang=zh&tags=Networking%2Csing-box%2CVPN%2C%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%2CClaude+Code%2Ctype%3Abuilder-log",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8690",
+      "original_url": "https://blog.ax0x.ai/slack-writer-reviewer-agents-zh",
+      "title": "在 Slack 里搭两个 agent 同事，一个写代码开 PR，一个专门审",
+      "summary": "文中搭建了写作与审查分离的 Slack–Codex agent：确定性控制器调度任务并签发短期 GitHub 令牌，PR 审批由独立 Actions 守卫核验。运行 60 天后，217 个请求中约三分之二完成审查、修复与合并，中位耗时 28 分钟。",
+      "rating": 86,
+      "rating_reason": "你会得到 Zylos/Codex–Slack–GitHub 分层实现、令牌隔离、固定审批语法、规则集和防越权命令。核心五万行控制器未开源，最小版本仅用假接口测试。",
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:22:21.716728+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:22:21.716728+00:00",
+      "image": {
+        "url": "https://blog.ax0x.ai/api/og?title=%E5%9C%A8+Slack+%E9%87%8C%E6%90%AD%E4%B8%A4%E4%B8%AA+agent+%E5%90%8C%E4%BA%8B%EF%BC%8C%E4%B8%80%E4%B8%AA%E5%86%99%E4%BB%A3%E7%A0%81%E5%BC%80+PR%EF%BC%8C%E4%B8%80%E4%B8%AA%E4%B8%93%E9%97%A8%E5%AE%A1&date=2026-12-14&series=Claude+Code+%E6%8A%98%E8%85%BE%E8%AE%B0&lang=zh&tags=Codex%2CAgents%2CCode+Review%2CSlack%2CZylos%2Ctype%3Abuilder-log",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:8689",
+      "original_url": "https://b00tkitism.github.io/2026/12/14/plinth-architecture.html",
+      "title": "plinth: one write through a replicated storage core",
+      "summary": "plinth is a Rust sans-IO replicated-storage runtime that embeds a storage engine across CPU cores and supports deterministic crash simulation. Every persisted byte is derived from the replicated log, with 62 named durability points exhaustively crash-tested.",
+      "rating": 88,
+      "rating_reason": "You get a concrete design tour of a production-tested Rust replicated log: deterministic on-disk reconstruction, 62 named durability barriers, exhaustive crash injection, sans-IO io_uring execution, and explicit batching and fsync trade-offs.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:18:39.128708+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:18:39.128708+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:8688",
+      "original_url": "https://askdba.net/mcp-inside-mysql-mysql-mcp-components-1-0-0-and-mysql-mcp-server-1-9-0/",
+      "title": "MCP inside MySQL: mysql-mcp-components 1.0.0 and mysql-mcp-server 1.9.0",
+      "summary": "The author released mysql-mcp-components 1.0.0 and mysql-mcp-server 1.9.0, embedding MCP policy enforcement in MySQL. Benchmarks on MySQL 26.10 show a 2.21% instruction overhead per point‑select transaction.",
+      "rating": 85,
+      "rating_reason": "It shows exactly how to install the guard, configure MCP policies inside mysqld, and reproduce the 2% performance overhead benchmark.",
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-15T18:16:08.328477+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-14T18:16:08.328477+00:00",
+      "image": {
+        "url": "https://askdba.net/wp-content/uploads/2026/12/mcp-inside-mysql-cover.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
     {
       "article_id": "article:8687",
       "original_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
@@ -15441,74 +15755,6 @@
         "width": 1600,
         "height": 840,
         "alt": "A Unicode Escape Can Turn a Java Comment Into Executable Code"
-      }
-    },
-    {
-      "article_id": "article:7993",
-      "original_url": "https://www.crissyfield.de/research/lovable-en/",
-      "title": "https://www.crissyfield.de/research/lovable-en/",
-      "summary": "Many AI-built Lovable apps leave sensitive Supabase data publicly accessible because access controls default to permissive patterns and less technical builders often fail to secure them.",
-      "rating": 83,
-      "rating_reason": "Original, large-scale research (159,041 Lovable projects) with concrete figures: 24,664 sites returned Supabase records without login, 10,560 tables across 7,403 sites contained email data (30%), plus named cases including 80,000 exposed profiles, 200,000 chat messages, identity documents, and 280,000 customer emails. The report includes an honest limitations section (Common Crawl sample not representative, partial retrieval, email-only detection) and actionable guidance (expert access-permission review, repeated checks after changes). Mild consulting-firm promotional undertone and a CTA slightly reduce the score.",
-      "labels": [
-        "CyberSecurity",
-        "AI",
-        "Tech"
-      ],
-      "source_id": 7,
-      "source_name": "Bilgin Ibryam",
-      "source_type": "nitter",
-      "admitted_at": "2026-11-15T18:04:19.276941+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-15T18:04:19.276941+00:00",
-      "image": {
-        "url": "https://www.crissyfield.de/images/research-lovable-opengraph.jpg",
-        "width": 1200,
-        "height": 630,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:7992",
-      "original_url": "https://zwischenzugs.com/2026/11/03/a-family-tree-of-software-job-titles/",
-      "title": "https://zwischenzugs.com/2026/11/03/a-family-tree-of-software-job-titles/",
-      "summary": "Software job titles evolve by splitting, merging, and rebranding, often echoing older roles.",
-      "rating": 88,
-      "rating_reason": "The article delivers multiple concrete insights about the evolution of software job titles and includes a reusable visual resource, giving high value density for its length. It aligns well with tech and career development themes and contains no clickbait or padding.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 7,
-      "source_name": "Bilgin Ibryam",
-      "source_type": "nitter",
-      "admitted_at": "2026-11-15T18:04:09.214423+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-15T18:04:09.214423+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:7991",
-      "original_url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
-      "title": "Understanding Positional Embeddings in Modern LLMs",
-      "summary": "Explicit positional embeddings are essential for LLMs to distinguish token order, and different encoding schemes trade off flexibility, efficiency, and scalability.",
-      "rating": 80,
-      "rating_reason": "The article delivers several concrete value instances: clear explanation of why positional information is needed, detailed walkthrough of learned absolute embeddings with code, analysis of sinusoidal encodings, discussion of scaling issues for long contexts, and introduction to RoPE and modern trends. It stays on‑topic, provides actionable insight for practitioners, and contains minimal padding, earning a good score.",
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "source_id": 17,
-      "source_name": "Sebastian Raschka",
-      "source_type": "rss",
-      "admitted_at": "2026-11-15T18:03:03.834672+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-15T18:03:03.834672+00:00",
-      "image": {
-        "url": "https://substackcdn.com/image/fetch/$s_!8RKL!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb461a2cb-11ab-474a-affe-0ee99e5a8782_2850x2777.png",
-        "width": 1200,
-        "height": 675,
-        "alt": ""
       }
     }
   ]
