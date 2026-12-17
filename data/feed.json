@@ -1,7 +1,410 @@
 {
-  "updated_at": "2026-12-17T18:00:01.004439+00:00",
-  "total_items": 764,
+  "updated_at": "2026-12-17T19:00:00.398283+00:00",
+  "total_items": 777,
   "items": [
+    {
+      "id": 8802,
+      "source_id": 34,
+      "original_url": "https://www.giorgi.dev/dotnet/finding-hidden-performance-problems-in-dotnet/",
+      "title": "How to Find Hidden Performance Problems in .NET Code",
+      "summary": "A .NET performance workflow combines BenchmarkDotNet, allocation and CPU profilers, JIT listings, a custom stall scanner, and Linux perf counters. Moving exception construction into a helper shrank GetValue from 938 to 199 bytes and removed 80 bytes of per-call stack clearing.",
+      "ideas": [
+        "Use control benchmarks to expose unexpected allocation and latency gaps.",
+        "Trace boxing call stacks with .NET Object Allocation Tracking.",
+        "Inspect Tier-1 JIT listings through DOTNET_JitDisasm and related environment variables.",
+        "Detect narrow-store, wide-load forwarding stalls with a custom assembly scanner.",
+        "Measure Linux store-forward stalls using perf and .NET perf maps.",
+        "Move cold exception construction into helpers to keep hot methods inlinable."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "You get a concrete diagnostic loop—control benchmarks, allocation and CPU traces, Tier-1 JIT assembly, pattern scanning, and perf counters—with exact flags, commands, caveats, and reproducible fixes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T05:27:09.500938"
+    },
+    {
+      "id": 8801,
+      "source_id": 34,
+      "original_url": "https://www.debugdiary.dev/log/webmcp-registered-my-form-without-its-fields",
+      "title": "WebMCP Registered My Form Without Its Fields",
+      "summary": "WebMCP’s declarative API registered an AetherUI signup form with an empty input schema on Chrome 158–160, despite form.elements exposing email, plan, and newsletter controls. Supplying those arguments produced DataError, while an imperative form.elements-to-registerTool bridge returned valid:true with all three values.",
+      "ideas": [
+        "Chrome’s declarative WebMCP schema ignores form-associated custom elements.",
+        "Native light-DOM controls work; shadow DOM is not the root cause.",
+        "Unknown arguments trigger DataError; an empty schema still submits forms.",
+        "form.elements can seed an imperative JSON Schema and execution bridge.",
+        "AbortSignal unregisters component-owned tools, but tool names must be unique.",
+        "The workaround only handles string and boolean controls."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a controlled reproduction of WebMCP’s empty-schema bug, version-specific results, and a working imperative bridge that derives fields from form.elements and registers them with an AbortSignal.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T05:26:16.088024"
+    },
+    {
+      "id": 8800,
+      "source_id": 34,
+      "original_url": "https://vanja.io/openloops-mcp-lock/",
+      "title": "Trust Is Not a Lockfile",
+      "summary": "openloops-mcp-lock is an Apache-2.0 TypeScript lockfile that pins trusted MCP manifests for openloops agents, flags CI drift, and excludes changed servers before runs. A missing destructiveHint is treated as false by openloops, while a check-to-connect race remains until the harness pins hashes at connection time.",
+      "ideas": [
+        "Trusted MCP servers bypass openloops manifest review and become ready automatically.",
+        "A missing destructiveHint lets delete tools execute without confirmation.",
+        "The verifier defaults to dropping drifted, unlocked, moved, or unreachable servers.",
+        "Lock hashes reuse openloops buildManifest and inspect changes beyond its 50-tool display cap.",
+        "Caching extends the verification-to-connection race to as much as 60 seconds."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a reproducible MCP supply-chain flaw: trusted servers bypass review, and a missing destructiveHint permits silent deletion. The lockfile implementation documents TypeScript APIs, CI checks, severity rules, tenant-safe caching, tests, and the check-to-connect race.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T05:24:41.121905",
+      "image_url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/12/openloops-mcp-lock-8dd6fe4937c5.png",
+      "image_width": 1200,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 8799,
+      "source_id": 34,
+      "original_url": "https://jbkempf.com/blog/2026/multimedia-patents-dolby/",
+      "title": "Multimedia patents: Dolby Audio. AC-3, E-AC-3, MLP and TrueHD.",
+      "summary": "Jean-Baptiste Kempf audits AC-3, E-AC-3, MLP, and TrueHD patent histories using SEC filings, ETSI declarations, court records, and source history. He shows FFmpeg’s single-pass AHT decoding and pre-MDCT downmixing preceded key patents by roughly one to two years.",
+      "ideas": [
+        "Patent-family reconstruction exposes essential codec claims hidden behind product licensing lists.",
+        "Expired foundational AC-3 patents do not block independent decoder implementations.",
+        "FFmpeg combined AHT and single-pass block decoding in 2008.",
+        "Pre-MDCT downmixing cuts five inverse transforms to two for matched sizes.",
+        "A reverted public patch still preserves its prior-art disclosure."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a patent-by-patent implementation audit: codec-family expiry dates, exact FFmpeg and liba52 code paths, prior-art commit dates, and why decoder-essential features differ from optional encoder optimizations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T05:05:27.487555",
+      "image_url": "https://jbkempf.com/images/og-card-bg_hue4f76c58188f5de1f5d986db19dc2074_3843_filter_10290971400373120880.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8798,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/answers-in-six-tenths-of-a-second-stops-in-one-point-one/",
+      "title": "Answers in 0.6 Seconds, Stops in 1.11",
+      "summary": "LiveAV-Bench tests four audio models on 861 tapes and 1,944 interactions; its LLM judge agrees with humans on 78.6% of judgments. Gemini Live Duplex 1 starts audio in 0.6 seconds but needs 1.11 seconds to yield to barge-ins; the private synthetic set prevents replication.",
+      "ideas": [
+        "Duplex 1's median 1.11-second barge-in yield exceeds the 470-ms human overlap median.",
+        "Endpointing creates a measurable pause-responsiveness versus interruption-yield trade-off.",
+        "LLM-judge agreement with humans was 78.6%, close to inter-human agreement.",
+        "Clean synthetic audio, private tapes, and unequal exclusions limit benchmark replication."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get LiveAV-Bench’s exact timing and judging mechanics, cross-system latency tables, human-conversation baselines, and caveats, exposing the non-obvious trade-off between fast responses and correctly yielding to interruptions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T05:02:21.045065"
+    },
+    {
+      "id": 8797,
+      "source_id": 34,
+      "original_url": "https://eldermoraes.com/markdown-rules-and-build-checks-in-a-java-project-built-with-a-coding-agent/",
+      "title": "Markdown rules and build checks in a Java project built with a coding agent",
+      "summary": "Editora uses Maven, Error Prone, JUnit, and CI to enforce rules for Java largely written by Claude Code. A reproduced invoice project exposes nullability and layering failures; on 42 issues, Superpowers cut solve rate 65.5%→54.8% and raised median cost $0.75→$2.19.",
+      "ideas": [
+        "Encode important agent instructions as deterministic build and CI gates.",
+        "NullAway and JSpecify catch nullable dereferences during Maven compilation.",
+        "JUnit source guards can prevent domain-to-API dependency violations.",
+        "Fail-before CI runs new regression tests against pre-fix code.",
+        "Count-based performance budgets avoid noisy timing assertions on shared runners.",
+        "Superpowers reduced solve rate while nearly tripling median issue cost.",
+        "Source-text guards are simple but can flag comments as violations.",
+        "Maven reproduction used JDK 25.0.5.1, Error Prone 2.54.0, and NullAway 0.14.4."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a reproducible Maven/Error Prone null-safety setup, a JUnit architecture guard, and a fail-before regression-test mechanism, plus a 42-issue measurement showing Superpowers can reduce solve rates and nearly triple median costs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T04:59:17.060314"
+    },
+    {
+      "id": 8796,
+      "source_id": 34,
+      "original_url": "https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/",
+      "title": "MuleSoft to Spring Boot with OpenRewrite, and When to Stop",
+      "summary": "OpenRewrite recipes migrate Mule 4 HTTP applications to Spring Boot 4.1.3 with Spring Integration, while shared JUnit/Testcontainers contract tests validate both runtimes. Across 27 public projects, 21 migrated applications built and 20 started; six required unavailable private or placeholder artifacts.",
+      "ideas": [
+        "OpenRewrite translates Mule 4 flows into Spring Integration Java DSL",
+        "Runtime-agnostic JUnit and Testcontainers tests validate migrated HTTP behavior",
+        "Twenty-seven-project testing exposed payload, path, dependency, and startup bugs",
+        "Unsupported transformations become explicit manual-review stubs",
+        "Original Mule XML remains until every flow migrates cleanly"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get runnable migration commands, generated DSL examples, runtime-agnostic contract tests, and failure data from 27 repositories, including dependency-resolution and silent payload-loss bugs; the recipe is explicitly unmaintained.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T04:58:48.648552",
+      "image_url": "https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/images/feature.jpg",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": ""
+    },
+    {
+      "id": 8795,
+      "source_id": 34,
+      "original_url": "https://blog.synopse.info?post%2F2026%2F12%2F17%2FWhen-Faster-JSON-Is-Not-About-JSON=",
+      "title": "When Faster JSON Is Not About JSON",
+      "summary": "mORMot 2 was refactored to serialize multi-megabyte JSON through segmented buffers instead of repeatedly growing one contiguous string. Under WSL2, the new typed path reached 2017–2376 requests/s and eliminated observed mremap() calls for 486KB–8.3MB responses.",
+      "ideas": [
+        "Segmented strings avoid costly mremap() growth for multi-megabyte JSON output.",
+        "Transparent TTextWriter promotion preserves existing call sites without code changes.",
+        "The HTTP path streams known-size responses without chunked transfer encoding.",
+        "wrk and strace quantified throughput and syscall reductions under WSL2.",
+        "Random writes or contiguous access can force segment consolidation."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the implementation path for eliminating large-buffer mremap() calls, including segmented reference-counted storage, transparent writer promotion, HTTP stream output, and reproducible wrk/strace benchmarks with memory trade-offs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T04:56:31.439478"
+    },
+    {
+      "id": 8794,
+      "source_id": 34,
+      "original_url": "https://antoniocortes.com/dirty-wrap-kernel-linux/",
+      "title": "Dirty Wrap: de usuario normal a root en Linux, en todos los kernels desde 2018",
+      "summary": "Dirty Wrap (CVE-2026-145930) abuses kTLS ring-buffer bookkeeping to overwrite /bin/su in page cache, yielding local root and Docker-host escape. It requires exact 16-byte alignment and affects kTLS designs from Linux 4.20 onward; fixes are listed by stable branch.",
+      "ideas": [
+        "splice() places file-backed page-cache pages into kTLS's writable record ring.",
+        "Exact 16-byte alignment makes send() wrap into file-backed memory.",
+        "Default Docker seccomp permits the required socket, pipe, and splice calls.",
+        "Dirty Wrap escaped default Docker containers to gain host root on tested AWS images.",
+        "Blacklisting tls fails because bonding can load it as a dependency.",
+        "SELinux enforcing and Ubuntu AppArmor restrictions did not block the exploit.",
+        "Fixed kernels include 6.1.195, 6.6.165, 6.12.122, and 6.18.68."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "Reading this gives you the complete kTLS splice/send wraparound exploit chain: how page-cache writes turn into root, why containers escape, which kernels and distributions are affected, and precise upgrade and module-blocking mitigations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T04:52:17.984168",
+      "image_url": "https://antoniocortes.com/uploads/dirty-wrap-kernel-linux_hu_d0f30330f1922b5f.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Dirty Wrap: de usuario normal a root en Linux, en todos los kernels desde 2018"
+    },
+    {
+      "id": 8793,
+      "source_id": 34,
+      "original_url": "https://alexisgallagher.com/posts/2026/local-chat-on-the-dgx-spark/",
+      "title": "Local models for robot chat on a DGX Spark",
+      "summary": "Alexis Gallagher compares Qwen3.6 35B, Qwen4 35B, and Inkling 2 Mini for chat on an NVIDIA DGX Spark using a robot harness and simulated transcripts. With thinking disabled, Qwen4 passed 95/96 tests up to 210K tokens while median request-to-first-text latency stayed below 270 milliseconds.",
+      "ideas": [
+        "Robot chat requires measuring silence sentinels, tool calls, recall, and context growth separately.",
+        "Qwen4 with thinking disabled passed 95/96 tests through 210K tokens.",
+        "Qwen4 median request-to-first-text latency stayed below 270 milliseconds with thinking disabled.",
+        "Qwen3.6 recalled 100K-token facts while failing most 8K silence instructions.",
+        "Social robots can ingest 20,000–40,000 tokens of overheard speech per hour.",
+        "Low thinking improved short-context accuracy but raised median latency to 990 milliseconds.",
+        "Compacting or resetting context mitigated sentinel corruption after roughly 18K tokens."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a practical DGX Spark comparison using a robot harness, simulated multi-turn transcripts, vLLM configuration, and explicit instruction-following and latency results through 210K tokens.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T04:49:29.135651",
+      "image_url": "https://alexisgallagher.com/posts/2026/local-chat-on-the-dgx-spark/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8792,
+      "source_id": 4,
+      "original_url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4/",
+      "title": "Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)",
+      "summary": "Rapid7 researchers chained Zimbra web flaws with four local privilege-escalation CVEs to obtain root execution. The strongest paths abuse unrestricted Postfix sudo settings and an unblocked JVM -XX option before Jetty drops privileges.",
+      "ideas": [
+        "Zimbra 10.1 exposes four CVEs rated 7.8 for escalating the zimbra account to root.",
+        "Statistics-log rotation contains a separate root shell-injection flaw rated CVSS 7.8.",
+        "A malicious calendar email can chain XSS and document-service RCE into root-level execution.",
+        "Browser-triggered root commands are relayed by Zimbra services, removing the attacker's need for direct access.",
+        "Unrestricted passwordless Postfix sudo permits root execution by redirecting daemon_directory to attacker-controlled files.",
+        "Replacing Postfix post-install creates a setuid root Bash copy before configuration is restored.",
+        "Postfix -c enables the same root-execution path using a caller-selected configuration file.",
+        "Group-writable main.cf makes restricting postconf alone insufficient to prevent daemon path tampering.",
+        "zmmailboxdmgr's 21-prefix blocklist omits all JVM -XX options, including OnOutOfMemoryError.",
+        "Jetty's startServerAsPrivileged property can delay privilege dropping until attacker-controlled JVM code executes.",
+        "zmunbound exposes root-readable secrets and creates or appends root-owned files at chosen paths.",
+        "Creating /etc/nologin through zmunbound immediately blocked new non-root SSH sessions.",
+        "Testing covered Zimbra 10.1.16 through 10.1.23 on Ubuntu 22.04.",
+        "Three CVEs lacked public fixes; zmunbound had only an incomplete fix in 10.1.23.",
+        "The Postfix route requires the MTA host; zmunbound requires the optional DNS-cache package.",
+        "Root compromise exposes mail data, service credentials, private keys, traffic, and installed server components.",
+        "Rapid7's assessment reported more than 80 Zimbra vulnerabilities across multiple attack surfaces.",
+        "daemon_directory changes require no Postfix restart because administrative invocations independently reload main.cf.",
+        "Setuid Bash reports euid 0 while retaining uid zimbra; Bash -p preserves those privileges."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You leave with four concrete Zimbra escalation routes, including source-level control flow, sudo abuse, JVM option injection, working exploit commands, affected versions, and deployment prerequisites.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-18T04:35:37.712236",
+      "image_url": "https://www.rapid7.com/cdn/images/bltda39e73dc615339d/6b23df0d175ca4061c06ad05/Rapid7-Zimbra-Part-4-Social.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8791,
+      "source_id": 4,
+      "original_url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+      "title": "Shell escaping bypass with legacy charsets can lead to command injection · Advisory · php/php-src · GitHub",
+      "summary": "PHP’s shell-escaping functions can be bypassed under mismatched legacy multibyte charsets, enabling command injection through mail() or escapeshellcmd(). Fixed releases include 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.",
+      "ideas": [
+        "php_escape_shell_cmd() trusts LC_CTYPE's multibyte length, copying bytes before checking shell syntax.",
+        "In zh_CN.gbk, bytes 0xB5 0x7C become one character, leaving the pipe unescaped.",
+        "A byte-oriented POSIX shell interprets that emitted pipe as a pipeline operator.",
+        "Charset mismatches make PHP and the receiving shell classify identical bytes differently.",
+        "Code-page conversion can turn a multibyte trail byte into a standalone Windows metacharacter.",
+        "ANSI conversion can let a UTF-8 trailing byte absorb PHP's emitted caret or quote.",
+        "On POSIX, bash can consume PHP's backslash as a multibyte trail byte.",
+        "EUC-TW permits a four-byte sequence whose lead bytes consume the following backslash.",
+        "mail() appends escaped fifth-argument data unquoted to sendmail_path and executes it through popen().",
+        "escapeshellcmd() exposes the same charset-confusion injection boundary to shell-command construction.",
+        "php_escape_shell_arg() normally quotes arguments, but GB18030 decoding can consume the closing quote.",
+        "POSIX fixes escape embedded ASCII bytes individually rather than trusting a shared charset.",
+        "Empty quotes separate high-bit bytes from backslashes because glibc rejects quote trail bytes.",
+        "For escapeshellcmd(), separators precede digits vulnerable to four-byte GB18030 consumption.",
+        "Only escapeshellarg() separates a digit before a quote, the sole metacharacter meaningful inside quotes.",
+        "FreeBSD and pre-26.4 macOS libcs accept broader trail bytes, weakening the separator defense.",
+        "macOS 26.4 still accepts broad trail bytes in EUC locales.",
+        "Some libc combinations require matching PHP and shell charsets for complete protection.",
+        "Windows fixes keep complete code-page characters and drop bytes that cannot form one.",
+        "Under UTF-8 mode, double-byte ANSI pages 932, 936, 949, and 950 refuse invalid commands.",
+        "Legacy Windows scripts must align default_charset or internal_encoding with the command's code page.",
+        "Single-byte ANSI code pages retain the previous invalid-command fallback on Windows.",
+        "Invalid UTF-8 bytes are dropped by escapeshellcmd() and escapeshellarg() under double-byte ANSI pages.",
+        "popen() and proc_open() now reject invalid UTF-8 commands under double-byte ANSI pages.",
+        "Exploitation requires request-controlled data reaching affected escaping functions under an ASCII-inclusive multibyte locale.",
+        "Unauthenticated exploitation can execute commands as the PHP or web-server user without interaction.",
+        "Vulnerable multibyte handling dates to the CVE-2008-2051 fix, first released in PHP 5.2.6.",
+        "Patched branches are 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.",
+        "Matching C or UTF-8 locales across PHP and the shell reduce exposure before patching.",
+        "Setting mail.force_extra_parameters to a fixed administrator-controlled value removes the mail() input path.",
+        "Process APIs accepting argument arrays avoid constructing shell commands from untrusted data.",
+        "Spaces between non-ASCII command text and escaped values prevent cross-charset byte combination.",
+        "CVSS 9.2 rates network exploitation high-complexity, requiring no privileges, authentication, or interaction.",
+        "Systems where PHP and the shell both use C or UTF-8 lack the demonstrated trigger.",
+        "escapeshellarg() can remain vulnerable when a locale-aware shell consumes its closing quote.",
+        "bash under EUC-TW with glibc can consume bytes following a four-byte character's lead sequence.",
+        "Permissive libcs make PHP drop lead bytes with invalid trails, weakening separation.",
+        "Fixed functions preserve command meaning without discarding input."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 94,
+      "rating_reason": "You get the byte-level locale-confusion chain, affected and patched versions, Windows/POSIX caveats, exploit preconditions, and deployable mitigations for PHP command injection.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-18T04:34:59.485244",
+      "image_url": "https://opengraph.githubassets.com/b82894c3c754ee045daab2d7a4064c80b5357f5bde2a780fab22ffd4eb97ce10/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "### Summary PHP can fail to escape shell metacharacters whose byte value is part of a valid multibyte character in the current locale. Applications that pass request-controlled data to `mail()`'..."
+    },
+    {
+      "id": 8790,
+      "source_id": 4,
+      "original_url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "title": "PHP Patches Five Critical Flaws, Including Two Decades-Old Apache Command Execution Bugs",
+      "summary": "PHP released patches for 15 vulnerabilities, including five critical issues fixed across PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The worst flaws enable mod_php use-after-free command execution, shell and gb18030 SQL injection, and OPcache-driven worker crashes.",
+      "ideas": [
+        "Fifteen vulnerabilities were patched in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.",
+        "Only mod_php is affected by the two command-execution use-after-free bugs, not PHP-FPM or PHP-CGI.",
+        "Malformed uploads trigger PHP-handled Apache errors, nesting requests and freeing CVE-2026-151113's live memory.",
+        "The 2005 nested-request flaw has a feasible remote exploit, though an ASLR bypass remains necessary.",
+        "Fatally interrupted virtual() or included scripts trigger CVE-2026-150630's memory corruption and demonstrated code execution.",
+        "Unauthenticated command execution is possible through CVE-2026-128988's shell escaping under legacy locales.",
+        "GBK, Big5, Shift_JIS, and double-byte code pages let escapeshellcmd() and mail() bypass escaping.",
+        "Flawed escaping code dates to 2008 and can hide shell commands inside multibyte characters.",
+        "Invalid gb18030 bytes enable SQL injection through CVE-2026-151070 in escaped application strings.",
+        "Affected APIs include mysqli_real_escape_string(), PDO::quote(), and emulated PDO_MySQL prepared statements.",
+        "utf8mb4 connections and server-side prepared statements remain unaffected by the gb18030 SQL injection.",
+        "Introduced in 2014, the gb18030 flaw surfaced through code inspection rather than attacks.",
+        "Mid-compilation termination leaves stale OPcache pointers that trigger worker crashes under CVE-2026-150691.",
+        "OPcache's JIT remains disabled by default and attackers cannot directly trigger the compilation termination.",
+        "Repeated requests exploit CVE-2024-8928 to exhaust disk space or inodes with temporary files.",
+        "Additional flaws include CVE-2026-150185 worker hangs and CVE-2026-150739 CPU or memory exhaustion.",
+        "PHP-FPM's copied sample status.html must be updated manually to remove its XSS vulnerability.",
+        "Static Apache error responses reduce exposure to the nested-request exploit while patching is unavailable.",
+        "Avoid virtual() and server-side includes until PHP is patched against the mod_php memory bugs.",
+        "UTF-8 locales, utf8mb4 connections, server-side prepared statements, and disabled JIT reduce specific attack paths.",
+        "PDO_MySQL builds using the external MySQL client also require that library to be updated.",
+        "No critical flaw was observed exploited or listed in CISA's Known Exploited Vulnerabilities catalog.",
+        "Critical PHP flaws require non-default configurations or uncommon deployment setups.",
+        "PHP 8.2 reaches security end-of-life on December 31, 2026; unsupported branches receive no fixes.",
+        "Five of the fifteen PHP advisories were submitted with GitHub-labeled AI assistance.",
+        "W3Techs says PHP powers 67.3% of websites where its usage is known.",
+        "This was the third consecutive monthly PHP release containing critical security fixes."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 82,
+      "rating_reason": "Reading this gives you the nested-request and aborted-include memory-corruption paths, legacy-locale injection mechanics, OPcache failure mode, exact patch versions, and temporary mitigations—not merely CVE headlines.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-18T04:33:54.735210"
+    },
     {
       "id": 8789,
       "source_id": 29,
