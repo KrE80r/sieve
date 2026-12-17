@@ -1,7 +1,132 @@
 {
-  "updated_at": "2026-12-17T00:00:00.713230+00:00",
-  "total_items": 749,
+  "updated_at": "2026-12-17T01:00:00.271751+00:00",
+  "total_items": 753,
   "items": [
+    {
+      "id": 8775,
+      "source_id": 4,
+      "original_url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+      "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+      "summary": "Attackers compromised Julia's CI secret systems, obtaining four AWS IAM keys, two PyPI publishing tokens, an SSH deploy key, and other credentials. CloudTrail recorded 154–205 attempted calls per AWS key; narrow IAM caused nearly all calls to fail, and no package tampering was confirmed.",
+      "ideas": [
+        "Compromised CI exposed four AWS keys, two PyPI tokens, one deploy key, and additional credentials.",
+        "Reusing a sealing key leaked in SciML benchmark output re-exposed Julia's ecosystem-wide CI secrets.",
+        "An accidental repository commit exposed the sealing key used by Julia's testing infrastructure.",
+        "turbopuffer's unauthorized Julia IAM attempt triggered the incident disclosure.",
+        "CloudTrail recorded 154–205 attempted API calls per AWS key, mostly targeting AWS Bedrock.",
+        "Narrow IAM permissions made nearly all attempted AWS calls fail.",
+        "Using the stolen SSH deploy key, the attacker created branches and attempted privilege escalation.",
+        "Cloudflare's R2 access key could theoretically overwrite artifacts, while tree-hash checks would reject modifications.",
+        "Checks found no tampered artifacts, malicious package releases, or suspicious PyPI publishing activity.",
+        "Missing package-server logs leave 30 days of IP and usage-statistic exfiltration unresolved.",
+        "Verifying candidate IPs with the exposed HLL key cannot reverse the stored hashes.",
+        "Old GPG and Apple certificate revocations can make older Julia releases fail signature checks.",
+        "Maintainers recommend Julia 1.13.5 or 1.10.14, signed with unaffected keys.",
+        "PyPI logs show the enzyme-ad and enzyme-jax publishing tokens were never used.",
+        "After a June release-migration pull request, one long-lived PyPI token had been inactive.",
+        "Coverage-report falsification was not observed using the stolen Codecov token.",
+        "Residential-router IP rotation accompanied escalation attempts and attempted AWS Bedrock inference.",
+        "GitHub Actions scripts matched an earlier unsuccessful AI-assisted campaign against Julia's hosted CI.",
+        "Claude Mythos 5.2 mapped stolen credentials, while responders revoked them and notified affected projects.",
+        "Moving away from long-lived tokens, Julia is adopting OIDC federation and public-key authentication.",
+        "June's incident halted CI; all signing secrets were rotated by July 3.",
+        "Package-server logs contain request IPs and usage statistics, but no additional user data.",
+        "Base CI's arbitrary code execution exposed the sealing key during the first incident.",
+        "Two CI-secret compromises affected Julia during 2026.",
+        "Expired JuliaHub credentials were tried alongside previously revoked secrets.",
+        "Raw package-log storage was readable by one AWS key, leaving exfiltration unresolved.",
+        "Comparing upstream S3 storage with the package server found no artifact differences."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 82,
+      "rating_reason": "You get the full CI-to-cloud failure chain: a reused sealing key exposed credentials, narrow IAM mostly blocked AWS calls, and artifact hashing limited package-server impact.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-17T10:37:20.603579"
+    },
+    {
+      "id": 8774,
+      "source_id": 27,
+      "original_url": "https://github.com/wagtail/wagtail",
+      "title": "wagtail/wagtail",
+      "summary": "Wagtail is a Django-based, open-source CMS for building structured, editor-friendly websites. Its distinctive StreamField supports flexible page composition while preserving structure, alongside headless APIs, multi-site and internationalization support, and deployment from Raspberry Pi to large cloud installations.",
+      "ideas": [
+        "Model flexible editorial pages with structured StreamField content",
+        "Publish content through APIs for decoupled front ends",
+        "Support multilingual and multisite publishing workflows",
+        "Integrate PostgreSQL, MySQL, MariaDB, or SQLite"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Wagtail provides a mature path to structured, editor-friendly Django sites, with headless delivery and flexible StreamField modeling. Clear setup steps, compatibility details, release policy, and security guidance make it immediately actionable.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-17T10:33:40.208657",
+      "image_url": "https://repository-images.githubusercontent.com/16479108/62b29d90-5a1e-4442-b9f3-f90afad1bb2a",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "A Django content management system focused on flexibility and user experience - wagtail/wagtail"
+    },
+    {
+      "id": 8773,
+      "source_id": 26,
+      "original_url": "https://github.com/gofiber/fiber",
+      "title": "gofiber/fiber",
+      "summary": "Fiber is an Express-inspired Go web framework built on fasthttp for high-throughput, low-allocation services. Its distinguishing design reuses request context values across handlers, while v3 adds direct net/http interoperability, Express-style APIs, OpenAPI middleware, and explicit migration guidance.",
+      "ideas": [
+        "Build routed Go services with Express-style middleware",
+        "Reuse fasthttp-backed contexts for low-allocation request handling",
+        "Adapt native net/http handlers and middleware into Fiber routes",
+        "Add OpenAPI, rate limiting, WebSockets, and server-sent events",
+        "Migrate Fiber v2 applications to the v3 API"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Fiber offers a practical route to building allocation-conscious Go services while preserving familiar middleware patterns; its context-reuse model, compatibility adapters, and explicit unsafe caveats make the architecture instructive beyond a quickstart.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-17T10:33:07.897316",
+      "image_url": "https://repository-images.githubusercontent.com/234231371/00fd8700-5430-11ea-820b-15fd85b2472c",
+      "image_width": 1280,
+      "image_height": 640,
+      "image_alt": "⚡️ Express inspired web framework written in Go. Contribute to gofiber/fiber development by creating an account on GitHub."
+    },
+    {
+      "id": 8772,
+      "source_id": 26,
+      "original_url": "https://github.com/Zaneris/passenger",
+      "title": "Zaneris/passenger",
+      "summary": "Passenger is an open-source C#/.NET IDE combining debugging, profiling, Hot Reload, database access, XAML tooling, containers, and test workflows. Its standout mechanism is always-on execution recording for step-back debugging, exposed to coding agents through an MCP server.",
+      "ideas": [
+        "Step backward through recorded calls, arguments, returns, and exceptions",
+        "Profile CPU, allocations, and retained memory with EventPipe snapshots",
+        "Drive builds, tests, debugging, and profiling through MCP",
+        "Debug .NET services across Compose, Dockerfiles, and Aspire",
+        "Inspect and hot-reload Avalonia, WPF, WinUI, and MAUI XAML",
+        "Browse and edit SQL and NoSQL data transactionally"
+      ],
+      "labels": [
+        "Tech",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "Passenger offers a rare unified .NET workflow: recorded execution enables reverse debugging, while EventPipe profiling, live XAML inspection, container orchestration, and MCP agent control expose unusually deep implementation detail.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-17T10:32:31.545673",
+      "image_url": "https://opengraph.githubassets.com/89470b6896500c9a6f4667c4877afd858af98d45e5b1f747fcff326cf88891c8/Zaneris/passenger",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avaloni..."
+    },
     {
       "id": 8771,
       "source_id": 34,
