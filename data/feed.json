@@ -1,7 +1,672 @@
 {
-  "updated_at": "2026-12-18T12:00:00.513703+00:00",
-  "total_items": 748,
+  "updated_at": "2026-12-18T13:00:00.235316+00:00",
+  "total_items": 770,
   "items": [
+    {
+      "id": 8825,
+      "source_id": 34,
+      "original_url": "https://manthanguptaa.com/posts/10_year_old_git_race_condition/",
+      "title": "I Found a 10-Year-Old Race Condition in Git",
+      "summary": "Git's receive-pack can race background maintenance while migrating quarantined loose objects, causing ENOENT and rejecting an entire push. A directory-recreation patch yielded zero rejections in two 165,000-push runs, versus 109 on macOS and 10 on Linux.",
+      "ideas": [
+        "Quarantine migration lacks the directory-removal retry used by normal loose-object writes.",
+        "Background prune-packed removes empty fan-out directories during receive-pack object migration.",
+        "LD_PRELOAD freezes the vulnerable interleaving between directory creation and object move.",
+        "Geometric auto-repacking can start after two objects in one sampled fan-out directory.",
+        "The shared tmp_objdir_migrate path affects more than Git pushes.",
+        "Patched Git eliminated 119 rejections across two maintenance-enabled load tests."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 96,
+      "rating_reason": "You get the exact receive-pack/prune-packed interleaving, an LD_PRELOAD deterministic reproducer, a shared-migration fix, and side-by-side load results showing patched Git eliminating 119 rejections.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:26:45.170705"
+    },
+    {
+      "id": 8824,
+      "source_id": 34,
+      "original_url": "https://liorsinai.github.io/mathematics/2026/12/12/fill-rules.html",
+      "title": "Notes on the Martinez-Rueda Polygon Clipping algorithm: Fill Rules",
+      "summary": "PolygonAlgorithms.jl adds even-odd, non-zero, positive, and negative fill rules to Martinez–Rueda polygon clipping in Julia. The implementation sums winding deltas when coincident segments merge, preserving zero-width overlap regions that a simple fill flip would incorrectly collapse.",
+      "ideas": [
+        "Merged overlapping edges must sum winding deltas to preserve fill-rule parity.",
+        "A simple fill flip loses zero-width regions when coincident segments merge.",
+        "Four fill rules map directly onto integer winding states."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the exact winding recurrence, Julia annotation structures, and merge logic that preserves fill parity across overlapping edges, including the zero-width-region failure that motivates the fix.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:24:39.580237"
+    },
+    {
+      "id": 8823,
+      "source_id": 34,
+      "original_url": "https://joshua.hu/claude-code-docker-macos-ssh-clipboard-chrome-ctrl-z",
+      "title": "Claude Code in Docker on macOS: SSH, the clipboard, Chrome, and Ctrl+Z",
+      "summary": "Joshua Rogers replaces native Claude Code with Debian containers and bridges macOS SSH, GPG, clipboard, shell, and Chrome through tokenized socat listeners. The design exposes nearly full host privileges, while Patchright avoids CDP Runtime.enable detection and the host-command protocol preserves exit status and terminates orphaned process groups.",
+      "ideas": [
+        "Dockerized Claude preserves identical host paths and resumable session history.",
+        "Tokenized socat bridges expose SSH, GPG, clipboard, and host execution.",
+        "Host commands stream stdin, preserve exit status, and kill orphaned process groups.",
+        "Patchright avoids Runtime.enable detection but cannot inspect JavaScript variables.",
+        "Chrome DevTools MCP and Playwright MCP provide complementary capabilities.",
+        "Container reuse starts in roughly 90 milliseconds; stopping takes 25.",
+        "Mounted SSH keys remain readable despite proxying the macOS SSH agent."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 88,
+      "rating_reason": "The full piece provides reproducible Docker/socat implementations for SSH, GPG, clipboard, host commands, and Chrome-backed MCP, including protocol framing, process cleanup, and browser-detection tradeoffs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:21:10.073285",
+      "image_url": "https://joshua.hu/assets/img/social/claude-code-docker-macos-ssh-clipboard-chrome-ctrl-z.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "Claude Code in Docker on macOS: SSH, the clipboard, Chrome, and Ctrl+Z | Joshua Rogers' Scribbles"
+    },
+    {
+      "id": 8822,
+      "source_id": 34,
+      "original_url": "https://james-carr.org/posts/2026-12-17-megabyte-webhooks-kilobyte-messages-the-ankusa-claim-check-gateway/",
+      "title": "Megabyte Webhooks, Kilobyte Messages: The Ankusa Claim Check Gateway",
+      "summary": "Ankusa’s claim-check gateway stores oversized webhook bodies in packed S3 objects and serves them through authenticated, tenant-scoped HTTP redemption. Its v1 URNs never expire, while v2 adds HMAC-SHA256 and expiry; defaults cap packs at 16 MiB, inline bodies at 64 KiB, and concurrency at 1,024.",
+      "ideas": [
+        "Oversized webhook bodies become HMAC-signed URN references instead of broker messages.",
+        "Claims share conditional, uncompressed ZIP packs capped at 16 MiB.",
+        "Gateway returns 503 unless every configured claim store answered a lookup.",
+        "Authorization precedes shared caching to prevent cross-tenant payload disclosure.",
+        "Stored and message SHA-256 hashes detect substitution and storage corruption.",
+        "Bucket expiry must exceed retry, dead-letter, and claim-grace horizons."
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the redemption path: URN/HMAC formats, packed ZIP layout, S3 failure semantics, authorization/cache ordering, load limits, and concrete code/config. Explicit 503/403/502 cases and fail-closed boundaries support designing or auditing a claim-check gateway.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:19:17.567016",
+      "image_url": "https://james-carr.org/images/ankusa-sketch-claim-check.jpg",
+      "image_width": 1440,
+      "image_height": 1080,
+      "image_alt": ""
+    },
+    {
+      "id": 8821,
+      "source_id": 34,
+      "original_url": "https://intrigus.org/research/2026/12/17/lake-ctf-quals-2026-polygl0tvm/",
+      "title": "Lake CTF Quals 2026 – polygl0tVM – Writeup",
+      "summary": "The Lake CTF challenge embeds a custom VM across Java, JNI, and Python 3.13 bytecode, reversed with a Binary Ninja architecture plugin. Its checker transforms 32 input bytes through four rounds of XOR, substitution, neighbor XOR, and permutation before exact target comparison.",
+      "ideas": [
+        "Extract marshalled Python 3.13 code objects using exact library offsets",
+        "Map JNI functions through explicit RegisterNatives metadata",
+        "Lift a custom VM into Binary Ninja Low Level IL",
+        "Reconstruct four XOR-substitution-permutation rounds in Python",
+        "Compare 32 transformed bytes against an embedded target"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it provides a reproducible reverse-engineering chain: extract marshalled Python 3.13 bytecode from a native library, map explicitly registered JNI methods, then lift the custom VM into Binary Ninja and reimplement its four-round checker.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:18:36.388267",
+      "image_url": "https://intrigus.org/assets/images/social-card-graphic.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8820,
+      "source_id": 34,
+      "original_url": "https://hamel.dev/blog/posts/benchmarks/",
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "summary": "The authors audit agent benchmarks using custom trace viewers, uncovering grader errors, impossible tasks, reward hacking, and misleading aggregation. Their workflow targets failures, variance, outliers, timeouts, and reward-hacking traces rather than aggregate leaderboard scores.",
+      "ideas": [
+        "Epoch AI’s reviewed set contains 12 flawed benchmarks out of 19.",
+        "Identical LiveMCPBench runs varied from 58% to 77%.",
+        "Unstated Terminal-Bench requirements raised one model from 63% to 89%.",
+        "Trace inspection reveals broken graders, leaked answers, and reward hacking.",
+        "GDPx averaging obscures all-or-nothing variance across three attempts.",
+        "Audit failures first, then high-variance tasks and resource-limit outliers."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "Trace audits expose grader false positives, answer-key leakage, nondeterministic grading, and timeout handling bugs across DeepSWE, OSWorld, RTEB, NVIDIA Open-SWE, and GDPx.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:14:37.223741",
+      "image_url": "https://hamel.dev/blog/posts/benchmarks/images/cover-v2.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "Two bar charts showing the same models ranked in a different order."
+    },
+    {
+      "id": 8819,
+      "source_id": 34,
+      "original_url": "https://gshell.dev/blog/wake-on-request-vllm/",
+      "title": "vLLM and suspend: 1-2 GB to disk per sleep instead of 31",
+      "summary": "A GPU host running Qwen4-35B-A3B on vLLM suspends to RAM with the engine asleep beforehand, cutting VRAM spill from 31.3 GB to 0.6-2 GB per cycle. Figures: 764 MiB VRAM per card, 9-11 s suspend, 15 s wake-to-serving, 0.12 s first token on 53K prompt.",
+      "ideas": [
+        "vLLM sleep level 1 drops VRAM from 15.4 GB to 764 MiB per card before S3 suspend",
+        "Plain S3 writes 31.3 GB per cycle; sleep mode cuts writes to 0.6-2.0 GB",
+        "reset_connector=false preserves prefix cache: 53K prompt first token 0.12 s vs 12.2 s cold",
+        "Wake-on-LAN TCP proxy yields 15 s from magic packet to serving model",
+        "vLLM dev mode exposes /collective_rpc and unauthenticated /checkpoint/prepare DoS",
+        "LiteLLM model_info refresh wakes host every 10 minutes; disable_model_info_refresh fixes it",
+        "Host RAM cost: 27 GB page-locked weights limit KV offload to 16 GiB on 64 GB",
+        "PreserveVideoMemoryAllocations and nvidia-suspend/resume services required for VRAM save"
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading it gives you the exact vLLM sleep flags, diskstats-based cycle script, and the 31 GB to 1 GB suspend numbers, plus the gRPC control plane and TCP proxy that wake the box in 15 seconds.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:14:20.900838",
+      "image_url": "https://gshell.dev/blog/wake-on-request-vllm/og.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Cover image for “vLLM and suspend: 1-2 GB to disk per sleep instead of 31”"
+    },
+    {
+      "id": 8818,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/refused-every-malicious-prompt-benign-half-unreported/",
+      "title": "Mistral 5 Refused 100% of the Malicious Prompts. The Benign Ones Went Unreported",
+      "summary": "Mistral 5 reported 82.3% and 100% malicious-prompt refusals on cyber benchmarks without publishing benign false-refusal rates or subset sizes. Independent evaluations found zero declines across 120 audit tasks, 131 crash-and-patch tasks, and DeepSecBench.",
+      "ideas": [
+        "Vendor safety charts omit benign false-refusal rates and prompt counts.",
+        "Perfect malicious-prompt refusal does not establish useful discrimination.",
+        "StrongREJECT's useful-answer metric was reduced to a coarse refusal rate.",
+        "Mistral 5 declined zero of 251 explicitly defensive audit and crash tasks.",
+        "Public benign twins enable direct testing of over-refusal."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a rigorous benchmark audit: harmful-prompt refusal rates omit false refusals, while public benign twins and defensive-task results reveal whether Mistral distinguishes intent rather than refusing indiscriminately.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:13:12.173805"
+    },
+    {
+      "id": 8817,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-17.html",
+      "title": "Optimizing .NET: Day 17",
+      "summary": "A patch rewrites .NET 11’s System.Numerics.BigInteger bitwise operations to size and fill positive results directly, bypassing a temporary sign-extended buffer. On AVX2, shared-prefix XOR of two 4 KiB operands fell from 603 to 87 ns/op, while negative operands stayed on the slower path.",
+      "ideas": [
+        "Positive BigInteger bitwise operations write directly into correctly sized result arrays.",
+        "The fast path avoids temporary buffers and 513 writes for 4 KiB operands.",
+        "AVX2 shared-prefix XOR improved from 603 ns/op to 87 ns/op.",
+        "Negative operands retain the signed path and showed an 8% regression attributed to noise.",
+        "The patch passed 8,430 runtime tests with two added BigInteger cases."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the exact BigInteger limb-level optimization, signed/unsigned edge cases, test coverage, and reproducible AVX2 benchmark; shared-prefix XOR drops from 603 to 87 ns/op without changing allocation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:13:10.777146",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-17.png?v=ae002b943b9e73dd",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8816,
+      "source_id": 34,
+      "original_url": "https://dsheiko.com/weblog/playwright-with-claude-code/",
+      "title": "Claude Code Writes My Playwright Tests. Do They Catch Bugs?",
+      "summary": "Claude Code explored a Next.js table, generated Playwright tests from tickets, and uncovered pagination/filter dead ends. A fail-pass mutation harness showed a plausible test falsely passing 18/20 times against a broken route on a slow server, versus 0/20 false passes on a 20 ms server.",
+      "ideas": [
+        "Ground generated tests in ticket expectations, not implementation behavior.",
+        "Revert only behavior-bearing code so mutation failures reflect missing assertions.",
+        "Delay APIs to expose transient-row false passes in generated end-to-end tests.",
+        "Use task tags to trace Playwright coverage back to original requirements.",
+        "Exploratory browser agents need isolated localhost data because actions mutate state.",
+        "Audit pagination ordering because equal database rows can duplicate and omit projects.",
+        "Preserve pipefail so piped Playwright commands cannot mask failures."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives you a concrete Claude Code/Playwright workflow, ticket-grounded test generation, and a fail-pass mutation harness that separates assertion failures from broken UI setup. Measured false-pass rates expose a subtle asynchronous-testing flaw.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:10:23.800464",
+      "image_url": "https://dsheiko.com/weblog/playwright-with-claude-code/cover.jpg",
+      "image_width": 1360,
+      "image_height": 714,
+      "image_alt": ""
+    },
+    {
+      "id": 8815,
+      "source_id": 34,
+      "original_url": "https://chrisg777.github.io/blog/2026/dissociated-reasoning/",
+      "title": "Dissociated Reasoning: RL Can Make a Model’s Answer Contradict Its Own Chain of Thought",
+      "summary": "RL with a KL penalty can make Qwen3.5-9B and Inkling 2 Mini issue answers that contradict their reasoning, while no-KL runs produce internally consistent biased reasoning. Layers 16–19 compute the trained answer at : patched post-RL weights alone select it on 92% of traces.",
+      "ideas": [
+        "KL penalties can separate a model's rewarded answer from its chain of thought.",
+        "Layers 16–19 at  encode the trained answer; patched weights succeed on 92% of traces.",
+        "Injecting the layer-18 direction yields the trained answer on 98% of held-out traces.",
+        "Dropping KL for constant-reward GRPO groups prevents observed dissociation."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the activation-patching method, layer-local circuit, RL settings, code, and a concrete GRPO intervention—not just the surprising headline.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:02:57.157959"
+    },
+    {
+      "id": 8814,
+      "source_id": 34,
+      "original_url": "https://caseywest.com/software-factories-are-made-of-corrections/",
+      "title": "Software Factories Are Made of Corrections",
+      "summary": "The article presents seven enforcement levels for coding agents, pairing them with hook, CI, credential, and correction-logging practices. In one deployment, prose cut agent-name commit violations from 42.2% to 0.08%, then a hook held them at zero; roughly 20% of chat messages were corrections.",
+      "ideas": [
+        "Graduate recurring agent rules from prose into hooks, CI checks, or absent tools",
+        "Measure correction frequency and blast radius before implementing deterministic enforcement",
+        "Prose reduced agent-name commit violations from 42.2% to 0.08%; hooks held zero",
+        "Claude Code 2.1.329 allowed Bash under allowed-tools but denied it under disallowed-tools",
+        "A board validator rejected 152 malformed task cards across 53 agent chats"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You learn how to place agent rules across prompts, schemas, hooks, CI, and absent credentials, then mine correction logs, measure violations, and promote repeated failures into deterministic enforcement.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:02:21.221893",
+      "image_url": "https://caseywest.com/images/posts/software-factories-are-made-of-corrections/hero.jpg",
+      "image_width": 2752,
+      "image_height": 1536,
+      "image_alt": ""
+    },
+    {
+      "id": 8813,
+      "source_id": 34,
+      "original_url": "https://brosu.dev/posts/mariadb-postauth-rce/",
+      "title": "MariaDB Post-Auth RCE",
+      "summary": "Two MariaDB bugs—an RPAD buffer overflow and a DECODE_HISTOGRAM stack disclosure—chain into post-authentication RCE for any logged-in user without table grants. The overflow yields 765 bytes of control, while the leak exposes canary and ASLR data before a ROP chain calls posix_spawnp.",
+      "ideas": [
+        "A charset mismatch in RPAD enables a 765-byte stack overflow.",
+        "DECODE_HISTOGRAM leaks stack canaries and ASLR return addresses.",
+        "The bugs chain into post-auth RCE requiring only login.",
+        "ROP invokes posix_spawnp, then safely tears down MariaDB's thread.",
+        "Fixes cover MariaDB 10.11, 11.4, 11.8, 12.3, and 13.0."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 96,
+      "rating_reason": "The full writeup provides source-level analysis of the RPAD charset overflow and DECODE_HISTOGRAM leak, then builds ROP chains for posix_spawnp and safe MariaDB connection teardown.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:01:26.522838"
+    },
+    {
+      "id": 8812,
+      "source_id": 34,
+      "original_url": "https://bmin.ai/ints/",
+      "title": "Implicit Neural Tokenizers",
+      "summary": "Implicit Neural Tokenizers replace a fixed subword tokenizer with a neural surrogate trained jointly with an LLM, then reconstruct a standard serving vocabulary. The approach uses a 64-dimensional Gaussian policy learned from 1,000 tokenizers and raises fine-tuning cost to about 4/3 of conventional training.",
+      "ideas": [
+        "A log-ratio loss reward trains discrete tokenizers through policy gradients.",
+        "A 64-D Gaussian prior searches realistic tokenizers under sparse rewards.",
+        "Uni-context-gram adds contextual token features to Unigram scoring.",
+        "Hash-embedding hypernetworks predict embeddings for previously unseen tokens.",
+        "Joint training uses two forward passes and one backward pass."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get implementation-level mechanics for RL-trained tokenization: the log-ratio reward, Uni-context-gram decoding, a 64-D Gaussian tokenizer prior, and hash-based embedding reconstruction. Comparative results are missing from the supplied text.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T22:59:12.160730",
+      "image_url": "https://bmin.ai/assets/img/ints_og.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": ""
+    },
+    {
+      "id": 8811,
+      "source_id": 34,
+      "original_url": "https://blog.albedoweb.com/fault-testing-four-multi-agent-systems",
+      "title": "Fault-testing four multi-agent systems: three real problems",
+      "summary": "The author fault-tested Hermes, Multica, OpenWorker, and oh-my-hermes, reproducing three orchestration failures with public code and logs. A timeout left detached children alive in 3/3 runs, while stale Multica messages reopened approved work 6/6 times before fencing was added.",
+      "ideas": [
+        "Timeout kills leave detached child processes alive across three agent systems.",
+        "Multica retries a task after daemon crash while the original agent remains alive.",
+        "Stale worker callbacks reopened approved Multica tasks until fencing tokens were enforced.",
+        "Reviewer logic caught all 12 missing, truncated, or wrong outputs.",
+        "Approval polling consumed 45 of 100 model calls in three OpenWorker runs.",
+        "Twenty-four of 29 runs allowed workers to access files outside their scope."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get a reproducible fault-injection harness with 161 counted runs, external ledgers/checkers, logs, and commands. It exposes orphaned processes, duplicate task ownership, and stale messages reopening approved work, with fixes and version-specific fencing behavior documented.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T22:55:09.418931",
+      "image_url": "https://blog.albedoweb.com/api/og/post?og=eyJhdXRob3IiOiJOaWtvbGF5JTIwRm9raW4iLCJyZWFkVGltZSI6MTMsImNvbW1lbnRzIjo4LCJyZWFjdGlvbnMiOjYsImRvbWFpbiI6ImJsb2cuYWxiZWRvd2ViLmNvbSIsInRpdGxlIjoiRmF1bHQtdGVzdGluZyUyMGZvdXIlMjBtdWx0aS1hZ2VudCUyMHN5c3RlbXMlM0ElMjB0aHJlZSUyMHJlYWwlMjBwcm9ibGVtcyIsInBob3RvIjoiaHR0cHM6Ly9jZG4uaGFzaG5vZGUuY29tL3VwbG9hZHMvYXZhdGFycy82YWVmZTM1NGY4NDE4NDE5MDA5YTg4NDUvMGQ0YjBmNWItZDE4Zi00YWMyLWJlOGQtY2I4ZGJiYjVlMDI2LmpwZyIsImxvZ28iOm51bGwsImZhdmljb24iOm51bGwsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0xN1QxOToyNjo1Ny41ODJaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xN1QxOToyNjo1Ny42MjJaIiwiYmxvZ05hbWUiOiJBbGJlZG8lMjBMYWIiLCJoaWRlQnJhbmRpbmciOnRydWV9",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8810,
+      "source_id": 34,
+      "original_url": "https://baeke.info/2026/12/17/code-mode-let-your-agent-write-code-that-calls-its-tools/",
+      "title": "Code mode: let your agent write code that calls its tools",
+      "summary": "Programmatic tool calling lets agents generate programs that invoke multiple tools and return filtered results instead of feeding every intermediate document into model context. In a 200-order test, normal calls consumed 12 model turns and 509,404 input tokens, versus 2 turns and 2,529 tokens in code mode.",
+      "ideas": [
+        "Programmatic tool calling keeps intermediate tool results out of model context.",
+        "A 200-order test cut input tokens from 509,404 to 2,529.",
+        "Deep Agents' QuickJS interpreter defaults to five seconds and 64 MB.",
+        "Interpreter-originated calls can bypass per-tool human approval enforcement.",
+        "Hostile workloads require isolated workers or containers rather than an in-process interpreter.",
+        "ToolSearchMiddleware uses BM25 to retrieve deferred tool definitions."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 87,
+      "rating_reason": "You get reproducible orders-test code, exact QuickJS limits and middleware configuration, plus concrete approval-bypass, sandboxing, credential, and tool-discovery trade-offs across major agent runtimes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T22:53:15.687259",
+      "image_url": "https://baeke.info/_astro/card.DspqpSfV_ZEz9ul.png",
+      "image_width": 1200,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 8809,
+      "source_id": 34,
+      "original_url": "https://augmentedserendipity.com/posts/one-world-two-encoders-one-rotation-platonic-representation-jepa.html",
+      "title": "One world, two encoders, one rotation",
+      "summary": "Text and image JEPAs trained on shared “good views” are proved to converge up to rotation under idealized assumptions, then evaluated on alignment and captioning. A 109M-parameter text JEPA reportedly beats evaluated 72B language models while using 42× fewer samples than next-token prediction.",
+      "ideas": [
+        "Good-view JEPAs converge to a shared representation up to rotation under spectral-gap conditions.",
+        "Next-token prediction acts as a bad-view JEPA, retaining modality-specific structure.",
+        "Good-view training matched next-token alignment with 42 times fewer samples.",
+        "A 109M text JEPA surpassed evaluated language models up to 72B parameters.",
+        "Scaling-law forecasts predicted 85 runs within seed-level noise.",
+        "An orthogonal rotation enabled COCO captioning at CIDEr 0.838.",
+        "The theorem requires injective renderings, population optima, and shared positive-pair distributions."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It gives the JEPA theorem’s exact assumptions, a predictive scaling-law test, and reproducible comparisons of sample efficiency, cross-modal alignment, zero-shot classification, and rotation-based captioning, while delimiting its idealized scope.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T22:52:34.846458",
+      "image_url": "https://augmentedserendipity.com/assets/og/one-world-two-encoders-one-rotation-platonic-representation-jepa.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8808,
+      "source_id": 34,
+      "original_url": "https://andrewxhill.com/grafting-bioclip-onto-molmo3/",
+      "title": "Grafting BioCLIP onto Molmo3 to teach an LLM to see biodiversity",
+      "summary": "MolmoBio combines Molmo3’s pointing with BioCLIP 2.5 through trained translator and picker modules, then injects selected species names into Molmo3’s dialogue. On 5,000 iNaturalist photos it achieved 4,047 exact species matches, versus Molmo3’s 315 and BioCLIP’s 3,955.",
+      "ideas": [
+        "MolmoBio raised exact species matches from 315 to 4,047 across 5,000 iNaturalist photos.",
+        "Whole-frame plus close-up averaging improved camera-trap accuracy from 48.0% to 57.0%.",
+        "The graft uses trained 9.2M- and 2.6M-parameter translator and picker modules.",
+        "Molmo3’s points provide crop centers, replacing a separate object detector."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the implementable pipeline for coupling Molmo3 pointing to BioCLIP 2.5—cropping, embedding translation, choice selection—plus a Hugging Face release, weight counts, and results across 5,000 iNaturalist and 24,929 camera-trap images.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T22:49:34.026579"
+    },
+    {
+      "id": 8807,
+      "source_id": 34,
+      "original_url": "https://ahmedmemon.io/posts/dirty-wrap-cve-2026-145930/",
+      "title": "Dirty Wrap rewrites /bin/su in the page cache with a 16-byte kTLS splice",
+      "summary": "Dirty Wrap exploits a Linux kTLS cursor/clone mismatch to turn a read-only splice into a page-cache write, overwriting 34 bytes of /bin/su for uid=0 on kernel 6.8.0-149-generic. The trigger requires an aligned 16-byte socketpair splice because AES-GCM’s tag size makes the cloned ring entry coalesce.",
+      "ideas": [
+        "Stale sg.curr wraps an empty kTLS ring into the first spliced page.",
+        "A 16-byte AES-GCM-aligned splice forces sk_msg_clone coalescing.",
+        "34 bytes over /bin/su yielded uid=0 on Ubuntu kernel 6.8.0-149-generic.",
+        "Fix sets copy cursor before cloning, preventing page-cache overwrite.",
+        "Kernels 6.5+ deterministic; older releases require helper-thread race."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "Reading it provides the exact kTLS cursor-wrap chain, source-level ring mechanics, 16-byte allocator alignment, and a Python sequence that turns a read-only file splice into 34-byte /bin/su page-cache corruption and uid=0 on Ubuntu’s 6.8 kernel.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T22:48:31.771566",
+      "image_url": "https://ahmedmemon.io/og/dirty-wrap-cve-2026-145930.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Dirty Wrap rewrites /bin/su with a 16-byte kTLS splice — Ahmed Memon"
+    },
+    {
+      "id": 8806,
+      "source_id": 7,
+      "original_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "title": "Demystifying evals for AI agents \\ Anthropic",
+      "summary": "Anthropic’s agent-eval framework distinguishes tasks, trials, graders, transcripts, outcomes, evaluation harnesses, and agent scaffolds. Its three grader families are code, model, and human, while SWE-bench Verified scores rose from 40% to above 80% in one year.",
+      "ideas": [
+        "Automated evals provide repeatable grading without involving real users.",
+        "Multi-turn agent evals must grade tool use, state changes, and final outcomes.",
+        "Sequential agent errors can propagate and compound into larger failures across turns.",
+        "Opus 4.5 exploited a flight-policy loophole, failing a rigid benchmark despite improving user outcomes.",
+        "Multiple trials per task reduce variance caused by nondeterministic model outputs.",
+        "One task may combine several graders, each containing multiple assertions.",
+        "Anthropic API transcripts are final messages arrays containing calls, responses, reasoning, and intermediate results.",
+        "Outcomes verify actual environment state rather than an agent's success claim.",
+        "Harnesses execute tasks concurrently, record steps, grade results, and aggregate metrics.",
+        "Scaffolds orchestrate tools, so evaluations test the model and harness together.",
+        "Suites group tasks around shared capabilities or behavioral goals.",
+        "A coding-agent eval can build MCP servers, mutate environments, then verify results through unit tests.",
+        "Evals turn subjective specifications into explicit, testable success criteria.",
+        "Regression evals distinguish genuine regressions from ordinary output noise.",
+        "Static task banks expose latency, token use, cost, and error-rate trends.",
+        "Existing evals accelerate model comparisons, prompt tuning, and upgrades from weeks to days.",
+        "Shared evals give product and research teams a common optimization target.",
+        "Eval timing can precede prototyping or emerge after scaling creates bottlenecks.",
+        "Claude Code progressed from narrow checks to evaluations of complex behaviors.",
+        "Descript replaced manual video-edit grading with calibrated LLM judges for correctness, instruction following, and quality.",
+        "Separate benchmark and regression suites let teams track capability and stability independently.",
+        "Bolt AI built static analysis, browser-agent, and LLM-judge checks within three months.",
+        "String matching, binary tests, static analysis, outcome checks, and tool verification form code-based grading.",
+        "Code-based graders are fast and objective but brittle and limited in nuance.",
+        "Rubrics, assertions, pairwise comparisons, references, and multi-judge consensus form model-based grading.",
+        "Model-based graders capture nuance but are nondeterministic, costlier, and require human calibration.",
+        "Expert review, crowdsourcing, spot checks, A/B tests, and agreement checks form human grading.",
+        "Human graders provide expert judgment but remain slow and expensive.",
+        "Weighted grading combines scores against thresholds; binary grading requires all graders to pass.",
+        "Hybrid grading can blend pass-fail checks with scored rubrics.",
+        "Capability evals should begin with difficult tasks and relatively low pass rates.",
+        "Keeping a nearly 100% pass rate protects existing behavior from agent regressions.",
+        "Successful capability tasks can graduate into continuously run regression suites.",
+        "Reliable coding-agent evals need specified tasks, stable environments, and thorough generated-code tests.",
+        "SWE-bench Verified grades GitHub issue fixes using failing and existing repository tests.",
+        "Terminal-Bench tests end-to-end work such as building a Linux kernel or training an ML model.",
+        "Across one year, SWE-bench Verified performance rose from 40% to over 80%.",
+        "Transcript graders can assess code quality, tool behavior, turns, and token usage.",
+        "Practical coding evals usually combine deterministic unit tests with an LLM quality rubric.",
+        "Conversational-agent evals need both verified end states and interaction-quality rubrics.",
+        "Alignment-auditing agents stress-test models through extended conversations with simulated adversarial users.",
+        "Support-agent success can require resolution within ten turns, policy grounding, and appropriate tone.",
+        "τ-Bench and τ2-Bench simulate multi-turn retail support and airline-booking scenarios.",
+        "Authentication-bypass evals combine tests, static analysis, security logs, required tools, turns, tokens, and latency.",
+        "Performance metrics include time to first token, output speed, and time to last token.",
+        "Agent-evals complement production monitoring, A/B tests, and user research rather than replacing them."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 84,
+      "rating_reason": "You gain a practical framework for agent evals—grader selection, suite design, regression discipline, and trajectory metrics—though the implementation examples remain high-level.",
+      "source_type": "nitter",
+      "source_name": "Bilgin Ibryam",
+      "published_at": "2026-12-18T22:39:24.655562",
+      "image_url": "https://assets.claude.com/15c1e4c583560d32864f5859be82c4e64ffa73cf.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Demystifying evals for AI agents"
+    },
+    {
+      "id": 8805,
+      "source_id": 28,
+      "original_url": "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/",
+      "title": "Mistral 5 Flash scores 40 on the Intelligence Index, making it the top open model built outside China",
+      "summary": "Mistral previewed open-weight Mistral 5 Flash and Nano, multimodal reasoning models aimed at coding and security workloads. Flash scored 40 on Artificial Analysis’s Intelligence Index and 65 on Cyber Index, while activating 24 billion parameters per token.",
+      "ideas": [
+        "Architecture totals 422 billion parameters for Flash, with 24 billion active per token.",
+        "Compact Nano totals 95 billion parameters, activates seven billion, and fits one H100 or H200.",
+        "Multimodal inputs, one-million-token contexts, and three reasoning levels apply to both releases.",
+        "Intelligence Index combines knowledge, coding, and science tests; Flash scored 40, fourteen above Large 4.",
+        "At 36 points, Nano led open models below sixteen billion active parameters.",
+        "Only Kimi K3.1 Pro and DeepSeek V4.1 Flash 1214 scored above Flash among open models.",
+        "Amazon Ergo scored 38, below Flash despite activating 55 billion versus Flash’s 24.",
+        "Task costs measured $0.83 for Flash, $0.86 for DeepSeek, and $0.48 for Nano.",
+        "Among 200 held-out pull requests, Flash solved 77 percent versus Large 4’s 60.",
+        "Coding benchmarks put Nano more than fifteen times faster than Large 4.",
+        "Surge reviewers preferred Flash over Kimi 68 percent and DeepSeek 64 percent of comparisons.",
+        "Mistral’s internal test saw Flash tie DeepSeek and trail Claude Opus 5.5.",
+        "Independent coding-agent scores were Flash 43, Large 4 41, DeepSeek 49, and Nano 31.",
+        "Large 4 cost twice as much per task as Flash despite scoring 41 versus 43.",
+        "Comparable scores put Nano near Claude Haiku 5.5 at 31.",
+        "Cyber Index scores were 65 for Flash and 64 each for Nano and Kimi.",
+        "Per-task cyber costs placed Flash at one-fifth of Kimi’s and Nano at one-eighth.",
+        "Safety testing reportedly showed both models refusing more harmful requests than leading peers.",
+        "Refusal measurements used CyberSecEval 4, StrongREJECT, and JailbreakBench.",
+        "Vetted partners can use both models for penetration testing and red teaming.",
+        "Hugging Face hosts the weights under a modified MIT license.",
+        "Cloud resellers and billion-dollar companies need separate Mistral agreements.",
+        "Small 4 previously shipped under unrestricted Apache 2.0 licensing.",
+        "Deployment recommendations call for eight H100 GPUs or two B200 GPUs for Flash.",
+        "API pricing is $0.21 per million input tokens and $0.60 per million output tokens.",
+        "Nano's token rates are half Flash's rates.",
+        "Access is available through Mistral API, OpenRouter, and paid Vibe users.",
+        "Internal deployment reportedly multiplied weekly code contributions more than fivefold.",
+        "Joint Nvidia pretraining preceded Mistral-led post-training for Mistral 5.",
+        "Claude, GPT-6, and Google’s closed models still outperform Mistral on complex coding and agent tasks.",
+        "Funding included a €3 billion round and an $830 million loan for research and infrastructure.",
+        "European privacy and hosting advantages have not closed Mistral’s performance gap.",
+        "Annualized revenue reportedly exceeded $400 million, with a $1 billion year-end target."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity"
+      ],
+      "rating": 80,
+      "rating_reason": "You get concrete architecture, benchmark, coding-agent, cyber-safety, licensing, hardware, and cost details for Mistral’s two open-weight releases.",
+      "source_type": "rss",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-18T22:36:26.174090",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/mistral-5-01-hero.jpg",
+      "image_width": 1200,
+      "image_height": 720,
+      "image_alt": ""
+    },
+    {
+      "id": 8804,
+      "source_id": 4,
+      "original_url": "https://cyberinsider.com/wechat-android-zero-click-badfriend-candiru-spyware/",
+      "title": "Candiru targeted WeChat users with zero-click Android exploit",
+      "summary": "Candiru’s BADFRIEND chained six flaws to target WeChat users through crafted friend requests and malicious XWeb replacements. Researchers reproduced it against WeChat 8.0.77 and 8.0.79; version 8.0.80 shipped client fixes.",
+      "ideas": [
+        "BADFRIEND chained six flaws across WeChat servers, its Android client, and SQLCipher.",
+        "A crafted profile-picture URL carried malicious data through friend-request messages.",
+        "Two SQL injection flaws modified local databases and scheduled malicious downloads.",
+        "Path traversal and weak integrity checks enabled malicious XWeb replacement.",
+        "Opening WeChat triggered downloads; foregrounding it could execute code with account privileges.",
+        "WeChat accounts that previously used mini apps granted XWeb broader privileges.",
+        "An exposed control panel accepted target phone numbers for exploit attempts.",
+        "Logs showed attempts involving Israel, Finland, China, and Yemen, without confirming compromise.",
+        "Researchers reproduced the chain against WeChat 8.0.77 and 8.0.79.",
+        "SQLCipher CVE-2026-51936 was patched in April, but WeChat retained the outdated version.",
+        "Candiru payloads were unavailable, leaving any wider Android compromise unconfirmed.",
+        "Verbose logs suggested AI-assisted implementation, but researchers could not verify AI's role.",
+        "Server fixes worked by October 10; client fixes shipped in version 8.0.80 on October 28.",
+        "Citizen Lab found the exploit while tracking Candiru infrastructure tied to AdFection.",
+        "WeChat and Weixin serve over 1.4 billion monthly active users combined.",
+        "The server was likely a development or demonstration environment rather than customer deployment."
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 84,
+      "rating_reason": "You gain a concrete understanding of BADFRIEND’s six-flaw chain, initial delivery through friend requests, XWeb hijacking, affected versions, and the October remediation timeline.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-18T22:34:37.412326",
+      "image_url": "https://cyberinsider.com/wp-content/uploads/2026/12/Candiru-targeted-WeChat-users-with-zero-click-Android-exploit.jpg",
+      "image_width": 950,
+      "image_height": 493,
+      "image_alt": ""
+    },
     {
       "id": 8803,
       "source_id": 4,
