@@ -1,7 +1,227 @@
 {
-  "updated_at": "2026-12-18T13:00:00.235316+00:00",
-  "total_items": 770,
+  "updated_at": "2026-12-18T14:00:00.252587+00:00",
+  "total_items": 778,
   "items": [
+    {
+      "id": 8833,
+      "source_id": 34,
+      "original_url": "https://zbruceli.org/blog/un-shredding-the-truth/",
+      "title": "Un-Shredding the Truth: What GPT-6.3 Astra Taught Us About Models, Harnesses and Code",
+      "summary": "A lab compared GPT-6.3 Astra as a direct API, a pipeline judge, and a Codex coding agent on P-4 shredded documents. The agent reconstructed a sealed 965-piece image with zero transcription errors in 16 minutes; direct API placement was 5.7%.",
+      "ideas": [
+        "Direct API placed 5.7% of P-4 shreds; the hybrid solver reached 22.5%.",
+        "The sealed agent recovered 965 pieces with zero character errors in 16 minutes.",
+        "Row-first grouping reduced candidate searches from roughly 1,100 pieces to 40.",
+        "Hungarian assignment and whole-line reading recovered all 130 adjacent pairs.",
+        "The agent extracted all 76 statement numbers without inventing any.",
+        "Confidence filtering halved false joins without materially improving placement."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get a reproducible model-versus-harness experiment, sealed methodology, open code, and concrete evidence for row-first assignment plus whole-line verification. Access-time sealing is imperfect, but the compromised run is explicitly discarded.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:58:48.425350",
+      "image_url": "https://zbruceli.org/images/un-shredding-the-truth/main.jpg",
+      "image_width": 1600,
+      "image_height": 900,
+      "image_alt": ""
+    },
+    {
+      "id": 8832,
+      "source_id": 34,
+      "original_url": "https://thetypicalset.com/blog/context-as-virtual-memory",
+      "title": "Context as Virtual Memory",
+      "summary": "An ansi Linux VM exposes an LLM harness’s immutable context journal through /context, with compaction, restoration, pinning, and demand paging over 9P. In a 59-task Terminal-Bench run, one checkpoint cut 158,170 tokens to 20,659, then cache hits recovered from 0% to 93.9%.",
+      "ideas": [
+        "Separate mutable prompt views from immutable session journals",
+        "Expose compaction, pinning, and restoration as filesystem operations",
+        "Page exact cold outputs into context without full restoration",
+        "Checkpoint at phase boundaries to preserve prefix-cache efficiency",
+        "Validate recovery through evaluations, not token reduction alone"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the page-table invariants, command workflow, and measurement method for reversible agent compaction, including how to recover exact tool output without restoring an entire summary.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:40:55.017953",
+      "image_url": "https://www.thetypicalset.com/blog/context-as-virtual-memory-og-image.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The Advent of Harnesses — Part 4 of 7 (Dec 11) · Previous: Git, Nix and Bazel, and prompts Code: ansi An LLM’s working RAM is small, expensive, and easy to corrupt."
+    },
+    {
+      "id": 8831,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/mcp-csharp-sdk-2-5-drops-net-8-and-net-9-and-adds-net-11/",
+      "title": "MCP C# SDK 2.5.0 Drops .NET 8 and .NET 9 in a Minor Release",
+      "summary": "MCP C# SDK 2.5.0 removes .NET 8/9 targets, adds .NET 11, changes function-result serialization, and introduces experimental result marshaling. Upgrades can fail with NU1202 or NU1605, while thrown marshaling delegates occur only after a side-effecting tool has already run.",
+      "ideas": [
+        ".NET 8/9 ASP.NET projects fail restore with NU1202 after upgrading to SDK 2.5.0",
+        "Core packages can silently fall back to netstandard2.0 with incompatible System.Text.Json warnings",
+        "ToContentBlock now emits raw text or JSON instead of functionResult wrappers",
+        "WithResultMarshaling delegates can throw after side-effecting tools have executed",
+        "Pin SDK 2.4.1 plus System.Text.Json 10.0.16 to retain .NET 8/9 support"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get exact restore failures, dependency pins, serialization changes, and runnable migration code for MCP C# SDK upgrades across .NET 8–11, including the post-execution hazard of throwing from result marshaling.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:40:16.495035",
+      "image_url": "https://startdebugging.net/og/2026/12/mcp-csharp-sdk-2-5-drops-net-8-and-net-9-and-adds-net-11.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "MCP C# SDK 2.5.0 Drops .NET 8 and .NET 9 in a Minor Release - Start Debugging"
+    },
+    {
+      "id": 8830,
+      "source_id": 34,
+      "original_url": "https://snehankekre.com/posts/biznet-dns-interception/",
+      "title": "Biznet forges DNS replies from Google, Cloudflare and the root servers",
+      "summary": "Biznet was shown forging UDP DNS replies as Google, Cloudflare, root servers, and nonexistent addresses, while TCP and encrypted DNS bypassed it. Packet captures, canary logs, and 518 RIPE Atlas probes traced Unbound's front end to 17 cache nodes with 3,600-second TTLs and stripped EDNS.",
+      "ideas": [
+        "Biznet intercepted plain UDP DNS while TCP and encrypted DNS bypassed interception.",
+        "Forged replies shared IP ID counters, TTL 57, and synchronized 3,600-second expiry.",
+        "Canary domains proved chosen public resolvers never received intercepted queries.",
+        "RIPE Atlas dated interception to a one-hour window on January 21, 2025.",
+        "Interception stripped EDNS client subnet, omitted DNSSEC AD, and refused non-recursive queries.",
+        "The front end exposed Unbound 1.19.2 as dns-btv-redirect and used 17 cache nodes."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 93,
+      "rating_reason": "You get a reproducible packet-capture and canary-domain workflow, exact commands and raw logs, hop-by-hop TTL measurements, and longitudinal Atlas evidence showing precisely where DNS answers are forged and which resolver semantics are altered.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:39:13.521645",
+      "image_url": "https://snehankekre.com/_astro/og-biznet-dns-interception.Dj4cIYLm_Z1NqTj3.jpg",
+      "image_width": 1200,
+      "image_height": 626,
+      "image_alt": "Biznet forges DNS replies from Google, Cloudflare and the root servers"
+    },
+    {
+      "id": 8829,
+      "source_id": 34,
+      "original_url": "https://scotttactical.com/inkling-2-mini-16gb/",
+      "title": "From 5 to 42 tok/s: Deploying Inkling-2-Mini on a 16 GB Workstation Card",
+      "summary": "Inkling-2-Mini was deployed on a 16 GB RTX 2000 Ada using llama.cpp, Unsloth GGUF quants, flash attention, and layer-placement tuning. A fully resident UD-IQ3_XXS configuration reached 42.2 tok/s at 32K context, while native loading expanded to 53 GB BF16 at 0.9 tok/s.",
+      "ideas": [
+        "Keep dense attention on GPU; spill sparse MoE experts before reducing quant precision.",
+        "Newer llama.cpp raised the same configuration from 24 to 34 tok/s.",
+        "Fully resident 3-bit weights beat partially offloaded 3.5-bit weights.",
+        "Flash attention reduced 32K-context KV use to roughly 1 GiB.",
+        "VRAM-hungry speculative decoding cut throughput from 31.8 to 14–17 tok/s.",
+        "Unsupported native loading silently dequantized the model into 53 GB BF16.",
+        "Relative perplexity was measured, but no clean task-quality benchmark was completed."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "You get a reproducible llama.cpp deployment path, ten controlled sweeps, exact offload flags, and measured VRAM/throughput tradeoffs, including why speculative decoding regresses on a 16 GB card.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:38:32.471776"
+    },
+    {
+      "id": 8828,
+      "source_id": 34,
+      "original_url": "https://ramimac.me/nemesiis-aftermath",
+      "title": "NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent",
+      "summary": "Wiz Research traced NemesIIS (CVE-2026-142748) exploitation across more than 6,000 IIS VMs, reconstructing attacker commands from ASP.NET build artifacts without endpoint agents. One AI-assisted operator verified RCE on 570 servers, while stolen machine keys preserved a patch-bypass RCE path until rotation.",
+      "ideas": [
+        "ASP.NET .compiled build records preserve injected VB.NET and attacker commands on disk.",
+        "One AI-assisted operator found 584 vulnerable IIS hosts and verified code execution on 570.",
+        "Stolen ASP.NET machine keys preserve RCE by forging trusted ViewState after patching.",
+        "A 47-command playbook harvested IIS identities, configuration secrets, and cloud metadata credentials.",
+        "Unique exploit payloads defeat hash-based detection but remain identifiable in .compiled XML.",
+        "Patch and restart stops compilation; exploited hosts still require machine-key and credential rotation."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the exploit-to-persistence chain, exact forensic artifact, command replay, and YARA rules: ASP.NET .compiled files preserve injected code, while stolen machine keys enable ViewState forgery after patching.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:36:17.204451"
+    },
+    {
+      "id": 8827,
+      "source_id": 34,
+      "original_url": "https://p-b-p-b.github.io/blog/2026/lachesis-part-1/",
+      "title": "Lachesis: Proving GPU kernels in Lean (Part 1)",
+      "summary": "Lachesis, by Bo Peng, Wenhao Chai and Zhifei Li, is a ~1,900-line Lean model of PTX checked against 1,000+ hardware litmus tests on A100/H200/B300, used to report 26 kernel bugs. Without an acquire fence, a B300 block read stale data in 96% of flag hand-offs.",
+      "ideas": [
+        "Release/acquire in PTX maps to L2 write drain and L1 invalidation on real GPUs",
+        "B300 blocks read stale shared-memory words in up to 44% of reads without cluster-scope release",
+        "CUDA guide's flag hand-off fences only the writer, missing the reader-side acquire",
+        "Lachesis's 1,900-line Lean PTX model vs TxVerify's 9,900 and TensorLean's 3,800 lines",
+        "ptxas adds wait/flush instructions only for .cluster or .gpu scoped release/acquire",
+        "26 kernel bugs across FBGEMM, CUTLASS, FlashAttention, Triton; 13 filed with NVIDIA",
+        "FBGEMM's bf16_fast_gemv returned wrong results in about 1 of 70 calls"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get PTX memory-ordering rules grounded in litmus tests: how release/acquire fences interact with L1 invalidation, cluster scopes and mbarrier, plus the 1,900-line Lean model and the kernel bugs it exposed.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:32:54.914129",
+      "image_url": "https://p-b-p-b.github.io/assets/img/lachesis/lachesis-social.png",
+      "image_width": 1280,
+      "image_height": 640,
+      "image_alt": ""
+    },
+    {
+      "id": 8826,
+      "source_id": 34,
+      "original_url": "https://msg.samsonov.io/2026-12-17-self-healing-loop-from-issue-to-pr/",
+      "title": "Self-Healing Loop: From Support Email to Pull Request",
+      "summary": "A Rails support-email pipeline classifies extraction complaints, generates independent JSON acceptance checks, asks an agent to patch a parser, and prepares a human-reviewed PR. It saves the original HTML and commit, then replays the final test diff RED→GREEN in isolated containers while allowlisting parser files.",
+      "ideas": [
+        "Generate acceptance criteria independently so agents cannot redefine success.",
+        "Replay the final test diff against old and patched commits.",
+        "Treat saved HTML and support emails as prompt-injection inputs.",
+        "Run agent-generated tests in a separate networkless container.",
+        "Allowlist parser files and reject out-of-scope patches.",
+        "Evaluate memory changes with paired runs on past incidents."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "It gives a concrete agent-pipeline design: independently generated acceptance criteria, saved-HTML regression fixtures, deterministic RED→GREEN patch verification, scoped retries, and isolated test execution. The untrusted-HTML threat model and paired retrospective evals are unusually actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-18T23:31:20.437287",
+      "image_url": "https://msg.samsonov.io/assets/images/og/posts/self-healing-loop-from-issue-to-pr.png",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Self-Healing Loop: From Support Email to Pull Request"
+    },
     {
       "id": 8825,
       "source_id": 34,
@@ -26,7 +246,11 @@
       "rating_reason": "You get the exact receive-pack/prune-packed interleaving, an LD_PRELOAD deterministic reproducer, a shared-migration fix, and side-by-side load results showing patched Git eliminating 119 rejections.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-18T23:26:45.170705"
+      "published_at": "2026-12-18T23:26:45.170705",
+      "image_url": "https://manthanguptaa.com/og/base_hu_35782da8a7e91842.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "I Found a 10-Year-Old Race Condition in Git, by Manthan Gupta"
     },
     {
       "id": 8824,
