@@ -1,7 +1,47 @@
 {
-  "updated_at": "2026-12-19T06:00:00.404857+00:00",
-  "total_items": 749,
+  "updated_at": "2026-12-19T07:00:00.248969+00:00",
+  "total_items": 750,
   "items": [
+    {
+      "id": 8838,
+      "source_id": 4,
+      "original_url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation - Project Zero",
+      "summary": "Project Zero demonstrates how RSS and IPv4 fragmentation can concurrently process one TCP connection, triggering CVE-2026-98432. Linux 7.2.9 with KASAN exposed a 16-byte use-after-free in ip_options_build using a 200-millisecond delay.",
+      "ideas": [
+        "RSS assigns NIC receive queues to CPUs using packet hashes, distributing traffic across cores.",
+        "TCP flows normally hash by four-tuple, preserving ordering while reducing cross-core contention.",
+        "RSS can expose network-stack races involving mutable global state across concurrent CPU cores.",
+        "irqbalance can move one flow between CPUs; /proc/interrupts reveals hardware-queue IRQ affinity.",
+        "Fragments lacking TCP headers require IP-address-only hashing instead of four-tuple RSS hashing.",
+        "The first IPv4 fragment also uses IP-only hashing when the packet is fragmented.",
+        "Mixed fragmented and normal packets can process one TCP connection concurrently on different CPUs.",
+        "hping3 -f forces fragmentation while bpftrace tcp_v4_rcv identifies packets and CPUs.",
+        "Fragmented TCP SYNs hash independently of ports, unlike ordinary SYNs distributed across queues.",
+        "CVE-2026-98432 can process a duplicate SYN on one CPU while another CPU handles the flow.",
+        "Linux 7.2.9 with KASAN and PREEMPT reproduced a 16-byte slab use-after-free.",
+        "A 200-millisecond delay in ip_options_build widened the race window for testing.",
+        "The test sends SYN, fragmented duplicate SYN, ACK, then RST with 20-millisecond waits.",
+        "sshd's accept, fork, and child-exit sequence freed the socket during the vulnerable window.",
+        "Exploitability depends on NIC queues, system configuration, and the userspace TCP server's process model.",
+        "RPS and RFS were assumed disabled, isolating hardware RSS as the concurrency source.",
+        "Network-stack timing attacks can also depend on concurrent packet processing across CPUs."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "You gain a concrete concurrency primitive, TCP packet sequence, RSS/kernel test setup, bpftrace/hping3 validation, and KASAN evidence showing why mixed fragmented and normal packets reach different CPUs.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-19T16:32:25.992973",
+      "image_url": "https://projectzero.google/images/preview_image.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 8837,
       "source_id": 7,
