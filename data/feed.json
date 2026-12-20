@@ -1,7 +1,166 @@
 {
-  "updated_at": "2026-12-20T02:00:00.210803+00:00",
-  "total_items": 797,
+  "updated_at": "2026-12-20T03:00:00.261461+00:00",
+  "total_items": 772,
   "items": [
+    {
+      "id": 8891,
+      "source_id": 34,
+      "original_url": "https://zamundaaa.github.io/wayland/2026/12/18/fixing-multi-gpu-2.html",
+      "title": "Fixing Multi-GPU performance, part 2",
+      "summary": "KWin gained per-GPU rendering that composites each output on its attached GPU, avoiding redundant copies and allowing QtQuick effects to use DMA-BUF items. The change targets Plasma 6.9 in February 2027, with KWIN_ENABLE_PER_GPU_RENDERING=0 as a fallback, but explicit-sync hot-unplug remains problematic.",
+      "ideas": [
+        "Compositing each display on its attached GPU eliminates redundant multi-GPU frame copies.",
+        "QtQuick effects now use KWin Items and DMA-BUF rather than shared OpenGL textures.",
+        "Vulkan compute shaders convert cross-GPU YUV buffers into RGB destinations.",
+        "DRM syncobj timelines remain pinned to the primary GPU due to driver wakeups.",
+        "Plasma 6.9 enables per-GPU rendering by default; an environment variable restores old behavior.",
+        "Xwayland and applications without per-window GPU selection still require the primary GPU."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You learn how KWin moved to per-GPU rendering by replacing Qt contexts, adapting effects to DMA-BUF items, and adding Vulkan shaders for cross-GPU YUV copies. You also see DRM syncobj constraints and unresolved hot-unplug risks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:50:45.840375"
+    },
+    {
+      "id": 8890,
+      "source_id": 34,
+      "original_url": "https://www.yagiz.co/validating-utf8-and-utf16-with-rogue-unit",
+      "title": "Validating UTF-8 and UTF-16 at SIMD speed with rogue-unit",
+      "summary": "rogue-unit is a no_std Rust crate that validates and lossily repairs UTF-8 and UTF-16 using SIMD across twelve backends. It classifies UTF-8 blocks into five tiers, carries UTF-16 surrogate masks across lanes, and avoids allocation for already-valid converting calls.",
+      "ideas": [
+        "Carry UTF-16 high-surrogate masks across vector boundaries, avoiding overlapping loads.",
+        "Use five adaptive UTF-8 tiers selected from each block's maximum byte.",
+        "Extract 16 UTF-16 high bytes with NEON uzp2 while keeping stores contiguous.",
+        "Patch sparse UTF-16 errors via packed masks and trailing_zeros iteration.",
+        "Preserve zero-allocation borrowed output for already-valid UTF-8 and UTF-16.",
+        "Support no_std, streaming, byte-order, and WebAssembly interfaces in one Rust crate."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get implementable SIMD designs: UTF-16 mask carry across vectors, NEON byte-lane tricks, sparse-error repair, and adaptive UTF-8 tiers, with Rust code and backend abstractions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:48:58.184258",
+      "image_url": "https://www.yagiz.co/validating-utf8-and-utf16-with-rogue-unit/opengraph-image.png",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Validating UTF-8 and UTF-16 at SIMD speed with rogue-unit"
+    },
+    {
+      "id": 8889,
+      "source_id": 34,
+      "original_url": "https://www.theswift.dev/posts/resolve-a-local-appointment-time-before-saving-it/",
+      "title": "Book the Right 1:30 a.m. Shuttle in Swift",
+      "summary": "The article builds a Swift/Foundation shuttle scheduler for New York’s repeated 1:30 a.m. hour and persists the departure as an instant. Its tests show 100 departures on fallback day, 92 on spring-forward day, and distinct 1:45 a.m. choices during Lord Howe Island’s 30-minute rollback.",
+      "ideas": [
+        "Generate schedules from elapsed instants, then derive local clock labels per departure.",
+        "Persist exact departure instants so repeated-hour bookings restore the correct row.",
+        "Calendar.nextDate first and last both selected the earlier repeated-hour instant in tested runtimes.",
+        "A 15-minute cadence yields 100 fallback-day departures but 92 spring-forward departures."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a reproducible Swift/Foundation implementation plus DST experiments showing how to generate, label, persist, and restore repeated local times, including half-hour clock changes and ambiguous-hour edge cases.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:47:01.930560",
+      "image_url": "https://www.theswift.dev/images/posts/resolve-a-local-appointment-time-before-saving-it/cover.png",
+      "image_width": 1664,
+      "image_height": 936,
+      "image_alt": ""
+    },
+    {
+      "id": 8888,
+      "source_id": 34,
+      "original_url": "https://www.pwndefend.com/2026/12/19/nemesiis-pot/",
+      "title": "NemesIIS Pot",
+      "summary": "A honeypot tracked mass exploitation of NemesIIS, an unauthenticated ASP.NET dynamic-compilation RCE, across 9,363 requests from 275 IPs in nine days. The analysis dissects VB.NET path injection, shell and in-memory-loader payloads, then supplies Sentinel, Defender, and Sigma detections.",
+      "ideas": [
+        "ASP.NET path injection compiles VB.NET constructors into executable server-side code.",
+        "Nine-day honeypot recorded 9,363 attempts from 275 IPs across 79 ASNs.",
+        "Header-driven shells execute request-supplied commands through WScript.Shell or Process.Start.",
+        "One in-memory loader fetched a .NET assembly from a header-supplied URL.",
+        "Successful 2xx matches or canary response headers distinguish execution from scanning.",
+        "Restricting w3wp.exe egress blocks the loader’s second stage."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the request-path injection chain, seven payload classes, nine-day measurements, and copy-paste Sentinel, Defender, and Sigma detections; response markers confirm execution more reliably than user-agent labels.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:44:24.456430"
+    },
+    {
+      "id": 8887,
+      "source_id": 34,
+      "original_url": "https://www.provos.org/p/one-month-running-a-claude-adviser/",
+      "title": "One Month Running a Claude Adviser Across Three Agent Runtimes and Three OSes",
+      "summary": "Over 31 days, a Claude Opus adviser governed 697 merged PRs across Claude Code, Codex, and Antigravity on six macOS, Linux, and Windows hosts. Tasklease buffered work through Cloudflare Durable Objects while new workers cut macOS lock-wait share from 43% to 10%.",
+      "ideas": [
+        "Tasklease's unchanged JSON envelope supported Claude Code, Codex, and Antigravity.",
+        "Exact-head pinning triggered 138 re-approvals when master advanced.",
+        "Adding workers reduced macOS lock-wait share from 43% to 10%.",
+        "Disjoint diffs still collided through shared test assumptions and exact refusal strings.",
+        "Shared GPU VRAM caused 69–86 failures plus 71–75 errors.",
+        "Host receivers injected prompts into idle Codex threads through codex queue.",
+        "Reviewer recursion spent 16 hours hardening an unreachable edge case.",
+        "Contexts above 300k tokens consumed 63% of token usage."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a concrete multi-agent control plane: vendor-neutral messaging, exact-head approval pinning, runtime wake hooks, and cross-machine queueing. Logs expose semantic merge conflicts, stale sessions, resource contention, and runaway review rigor with timings and counters.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:43:12.389437",
+      "image_url": "https://www.provos.org/p/one-month-running-a-claude-adviser/cover-blueprint_hu_a413c66c1157421c.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8886,
+      "source_id": 34,
+      "original_url": "https://www.catchkill9.dev/posts/eni-every-tick.html",
+      "title": "The AWS VPC CNI had a 2 minute cooldown. Why did it retry every 5 seconds?",
+      "summary": "The author traced Amazon VPC CNI’s five-second IP-pool retry loop and contributed an upstream patch adding per-interface exponential backoff. The merged fix cuts one stuck node from about 24 EC2 attempts per two minutes to one while preserving a 120-second wait for subnet exhaustion.",
+      "ideas": [
+        "Treating InvalidParameterValue as subnet exhaustion triggers an immediate 120-second node-wide cooldown.",
+        "Per-interface backoff prevents one throttled ENI from blocking allocation on another.",
+        "Seven nodes generated 4,591 prefix-add and 2,295 interface-creation failures.",
+        "CloudTrail analysis requires both AssignPrivateIpAddresses and CreateNetworkInterface errors.",
+        "AWS merged PR #3944 after production measurements exposed the repeated-retry behavior."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the exact ipamd retry path, production call counts, AWS error-code distinctions, and the upstream fix’s per-ENI backoff design, including why a node-wide timer was rejected.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:30:32.112201",
+      "image_url": "https://www.catchkill9.dev/_astro/card.o5rlIcde.jpg",
+      "image_width": 1734,
+      "image_height": 907,
+      "image_alt": ""
+    },
     {
       "id": 8885,
       "source_id": 34,
@@ -23,7 +182,11 @@
       "rating_reason": "The full piece provides reproducible Swift checks for macOS 27.3’s partial Accessibility grants, including API keys, prompt behavior, live-grant timing, and migration pitfalls.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-20T12:28:31.489099"
+      "published_at": "2026-12-20T12:28:31.489099",
+      "image_url": "https://winpin.app/images/share.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The WinPin icon above the name and the line: Your windows, where you left them."
     },
     {
       "id": 8884,
@@ -21411,855 +21574,6 @@
       "image_width": 1200,
       "image_height": 600,
       "image_alt": "One SIP text message to FreeSWITCH, and you are running commands. Exploit, scanner and a real vulnerable/patched Docker lab for CVE-2026-116779. - DeathShotXD/SIP2Shell"
-    },
-    {
-      "id": 8119,
-      "source_id": 4,
-      "original_url": "https://blog.dshr.org/2026/11/show-me-money.html",
-      "title": "DSHR's Blog",
-      "summary": "AI infrastructure's binding constraint may be concentrated institutional debt capacity, not aggregate bond liquidity or chip supply.",
-      "ideas": [
-        "CoreWeave's financing illustrates institutional appetite for investment-grade debt funding AI infrastructure.",
-        "S&P forecasts hyperscalers could spend $7 trillion while accumulating $2 trillion in adjusted debt.",
-        "SPV structures obscure hyperscaler debt without satisfying rating agencies or bond investors.",
-        "Institutional mandates commonly cap each bond issuer at one or two percent.",
-        "Six major AI-linked issuers could collectively absorb twelve percent of investment-grade debt.",
-        "Aggregate bond absorption is less constrained than issuer concentration because maturing bonds continually recycle capital.",
-        "Near-historic-low spreads make new corporate issuance easier despite AI-specific concentration.",
-        "Sophisticated investors inspect underlying tenant credit rather than relying on SPV labels.",
-        "Insurance portfolios' five-percent sector cap could restrict AI financing to roughly $435 billion.",
-        "As venture funding declines, frontier labs could intensify junk-bond competition and raise hyperscalers' borrowing costs.",
-        "Meta's $95 billion stock offering shows equity funding's scale and dilution limits.",
-        "Goldman's $545 billion financing forecast exceeds estimated investment-grade market capacity.",
-        "Shells without guaranteed compute deployment weaken Goldman's headline project-finance forecast.",
-        "A 33-gigawatt forecast gap mirrors the UK's baseline electricity demand.",
-        "Nvidia's $500 billion finance platform secured no deals because lenders wanted stronger backstops.",
-        "China restrictions could risk $44–$62 billion in chip sales and strand $18 billion inventory.",
-        "AI buildouts may hit financing constraints before physical infrastructure demand disappears."
-      ],
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "rating": 82,
-      "rating_reason": "This is a dense, financially literate synthesis of the constraints facing AI data-center expansion. It offers decision-relevant insights about SPV accounting, issuer and sector concentration limits, tenant look-through risk, competing junk-bond demand, and the projected gap between financing supply and available capacity. Its contribution is mostly careful synthesis of cited secondary analysis rather than independent reporting, and it does not resolve where the missing financing will come from.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-20T10:33:45.672099",
-      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSh_wZMwtiqVkW_Yg07eSlHyGSXmHOG8oieDTXna2HGlpQlheztgZOSKVhfWvU2GFMeMGk7biq2bE_tFtLdvgkFonCgz0QY_HwqN61iRaUZ3Bo42YUXvZ89iDXjAj6TPJBV3lmdyN_tfa3sILsFZshFiy4ocA0gLwPfDBPOmjzL0HUtrKkJy3rT4xD8D8P/w1200-h630-p-k-no-nu/CoreWeaveDebt.png",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
-    },
-    {
-      "id": 8118,
-      "source_id": 33,
-      "original_url": "https://pluralistic.net/2026/11/19/loan-out-companies/",
-      "title": "Pluralistic: How to forfeit one of copyright's best labor policies (19 Nov 2026)",
-      "summary": "Termination of transfer is a proven legal tool that can restore artists' rights and earnings after 35 years, but corporate structures and weakened legislation are eroding its effectiveness.",
-      "ideas": [
-        "Termination of transfer lets creators reclaim rights after 35 years, forcing better deals.",
-        "Most works stop earning after 14 years; only perennial hits remain profitable after 35 years.",
-        "Early‑career artists often sign bad contracts, making termination especially valuable for them.",
-        "Loan‑out companies can label works as \"work made for hire,\" blocking termination rights.",
-        "Congress reduced original termination provisions from 20 to 35 years and added paperwork.",
-        "A 2021 empirical study shows termination directly enriches artists, especially marginalized ones.",
-        "Recent court decisions favor media companies, limiting termination via corporate structures.",
-        "Notable creators like Stephen King and the Wachowskis have reclaimed rights using termination.",
-        "Systemic change—like removing cash from the bully’s hands—is needed to protect artists.",
-        "Mitch Glazier weakened musician termination rights before joining the RIAA."
-      ],
-      "labels": [
-        "Philosophy"
-      ],
-      "rating": 80,
-      "rating_reason": "The piece offers multiple concrete value instances—detailed explanation of termination rights, empirical study findings, legal case examples, and actionable systemic suggestions—making it densely informative for artists and policymakers. It aligns well with human‑development and business themes. Minor padding and a sensational title incur a small penalty, but overall the content is substantive and not promotional.",
-      "source_type": "rss",
-      "source_name": "Pluralistic",
-      "published_at": "2026-11-20T04:40:53.995433"
-    },
-    {
-      "id": 8117,
-      "source_id": 4,
-      "original_url": "https://www.theregister.com/security/2026/11/19/cyberattack-on-service-provider-exposes-payee-data-at-40-irish-credit-unions/5310979",
-      "title": "Jump to main content",
-      "summary": "Timely breach notification and clear incident response are essential to mitigate the impact of a cyberattack on financial services.",
-      "ideas": [
-        "Attack exploited vulnerability in Wellington IT's online banking platform Oct 2-4.",
-        "Vulnerability patched on Oct 6, but data breach already occurred.",
-        "Exposed data included names, BICs, IBANs, sort codes, payee addresses, but not passwords.",
-        "Delay in breach notification deemed \"not acceptable\" by Irish minister.",
-        "Credit unions advised members not to heed phishing scams claiming need to move funds.",
-        "UK regulators launched joint consultation on cyber resilience guidance.",
-        "Wellington IT engaged external cybersecurity experts for investigation.",
-        "Around 40 Irish credit unions, about a quarter of the national total, were affected."
-      ],
-      "labels": [
-        "CyberSecurity"
-      ],
-      "rating": 80,
-      "rating_reason": "The article provides several concrete insights—timeline of the breach, data types exposed, regulatory reaction, and mitigation steps—giving genuine value for security professionals, but the surrounding unrelated headlines add padding. No clickbait or promotion is present, and the content aligns well with the CyberSecurity theme.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-20T04:36:55.802135",
-      "image_url": "https://image.theregister.com/5298439.jpg?imageId=5298439&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
-      "image_width": 1200,
-      "image_height": 683,
-      "image_alt": ""
-    },
-    {
-      "id": 8116,
-      "source_id": 28,
-      "original_url": "https://the-decoder.com/chinese-tech-firms-face-a-double-hit-as-chip-shipments-stop-and-overseas-cloud-access-disappears/",
-      "title": "Chinese tech firms face a double hit as chip shipments stop and overseas cloud access disappears",
-      "summary": "US export controls now limit Chinese AI compute by licensing as few as 300 chips, disrupting funding, supply chains, and covert military-linked projects.",
-      "ideas": [
-        "US BIS requires licenses for just 300 AI chips, throttling Chinese compute abroad.",
-        "Moonshot AI cancelled a $150 million cloud contract in Indonesia, halting its Kimi K4 model training.",
-        "TSMC and Samsung stopped advanced processor shipments to China, hurting AI and smartphone supply.",
-        "Chinese firms face higher memory prices and domestic foundry bottlenecks, forcing self‑sourcing of chips.",
-        "Alibaba allegedly funded a covert network (Megaspeed) building Nvidia data centers for Chinese military research.",
-        "The network routed data via Singapore and undersea cables, with some chips reportedly smuggled physically.",
-        "Lenders are reconsidering a $480 million loan for Singapore cloud provider Aolani due to export‑control risk.",
-        "US removed non‑AI chip exemptions, extending licensing to smartphone processors from Xiaomi, Oppo, and Vivo."
-      ],
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "rating": 80,
-      "rating_reason": "The article provides several concrete, actionable insights about new US export controls, specific company impacts, and covert networks, aligning well with AI and technology themes. It offers five+ distinct value instances without evident clickbait or excessive padding, yielding a solid but not exceptional score.",
-      "source_type": "rss",
-      "source_name": "The Decoder",
-      "published_at": "2026-11-20T04:36:11.728672",
-      "image_url": "https://the-decoder.com/wp-content/uploads/2026/07/us_vs_china_open_models-1200x670.png",
-      "image_width": 1200,
-      "image_height": 670,
-      "image_alt": ""
-    },
-    {
-      "id": 8115,
-      "source_id": 13,
-      "original_url": "https://stackoverflow.blog/2026/11/19/chaos-then-control/",
-      "title": "Chaos, then control: the maturity model most AI rollouts skip over",
-      "summary": "Effective AI rollout demands a staged process that discovers, codifies, and scales best practices before reorganizing teams.",
-      "ideas": [
-        "Adopt AI tools first, then measure usage, not output metrics.",
-        "Use a five‑stage model: chaos, discovery, codify, scale, reorganize.",
-        "Create a shared pattern language to capture effective AI practices.",
-        "Run focus weeks to mechanically spread successful AI workflows.",
-        "Delay org‑chart changes until AI‑enhanced work patterns are proven.",
-        "Track diverse task usage (coding, design docs) to gauge early adoption.",
-        "Identify “fearless explorers” and document their methods as teachable patterns.",
-        "Avoid mandating practices; build mechanisms that embed new habits."
-      ],
-      "labels": [
-        "AI",
-        "Productivity",
-        "Tech"
-      ],
-      "rating": 82,
-      "rating_reason": "The article delivers several concrete, actionable insights—including a five‑stage rollout model, metric guidance, and a pattern‑language approach—providing high thematic relevance to AI, productivity, and tech. It maintains good density with multiple value instances and contains no clickbait or padding penalties.",
-      "source_type": "rss",
-      "source_name": "stackoverflow.blog",
-      "published_at": "2026-11-20T04:35:04.328694",
-      "image_url": "https://cdn.stackoverflow.co/images/jo7n4k8s/production/89a7c761862499db37bf759db9607b85625d3d19-3840x2160.png?rect=0,72,3840,2016&w=1200&h=630&auto=format",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
-    },
-    {
-      "id": 8114,
-      "source_id": 15,
-      "original_url": "https://www.youtube.com/watch?v=lqqHGpz-Dl4",
-      "title": "Tag, You’re It: Authorization Traps in AWS ABAC",
-      "summary": "AWS ABAC has inherent authorization traps, categorized as alterable guards, evaluation semantics, and action-key incompatibility.",
-      "ideas": [
-        "ABAC can suffer authorization traps that let users bypass restrictions.",
-        "AWS managed policies contain these ABAC authorization trap issues.",
-        "Alterable guards allow tag modification to evade access controls.",
-        "Evaluation semantics traps arise from case‑sensitivity mismatches.",
-        "Action‑key incompatibility occurs when actions don’t support specified condition keys."
-      ],
-      "labels": [
-        "CyberSecurity"
-      ],
-      "rating": 80,
-      "rating_reason": "The brief summary delivers a concise taxonomy of AWS ABAC authorization traps, providing three novel categories and noting that even AWS's own managed policies suffer these issues—valuable for cloud security practitioners. Its short length with multiple concrete ideas yields a high value density and aligns well with the CyberSecurity theme, with no detectable penalties.",
-      "source_type": "newsletter",
-      "source_name": "tl;dr sec",
-      "published_at": "2026-11-20T04:32:07.945969"
-    },
-    {
-      "id": 8113,
-      "source_id": 34,
-      "original_url": "https://xinmingtu.github.io/blog/2026/claude-opus-5-5-protein-sequences/",
-      "title": "Claude was trained on protein sequences at scale",
-      "summary": "Latest Claude models behave like protein language models on obscure proteins, suggesting large-scale protein sequence training while most tested frontier models do not.",
-      "ideas": [
-        "Little-studied proteins distinguish memorization from reasoning",
-        "Family-depth scaling implicates sequence training data",
-        "Claude beats open protein language models tested",
-        "No papers needed for strong protein prediction",
-        "Opus 5.5 predicts coding DNA not genome"
-      ],
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "rating": 88,
-      "rating_reason": "The article is a substantive, well-controlled benchmark that uses little-studied protein families to distinguish genuine sequence knowledge from recitation of famous proteins. It reports concrete methods, datasets, comparisons across many LLMs and protein language models, family-depth scaling, controls for papers and reasoning, and DNA follow-up results. Its main limitation is that key causal claims about training data are inferred from behavioral tests rather than directly verified, and it is a research blog post rather than independently reviewed work.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-20T00:01:20.058378"
-    },
-    {
-      "id": 8112,
-      "source_id": 34,
-      "original_url": "https://www.scrivano.org/posts/2026-11-18-velarx/",
-      "title": "Velarx: a container engine with a chain of trust",
-      "summary": "Velarx implements per‑file fs‑verity verification and a composefs‑based store, achieving faster container start‑up and secure image verification.",
-      "ideas": [
-        "Stores each regular file once under objects/ named by its fs‑verity digest, enabling constant‑time container start.",
-        "Uses a single SQLite DB for all metadata, allowing atomic updates and simple garbage collection.",
-        "Benchmarks show Velarx exec runs ~7× faster than Podman and container start times are ~20% of Podman's.",
-        "Peer‑to‑peer fetching cuts a 300 MB pull from 47 s to 25 s across 20 nodes on 1 Gbps links.",
-        "Rootless operation requires a FUSE layer; a kernel fix (ovl: follow lower to lowerdata redirects) resolves multi‑layer performance issues."
-      ],
-      "labels": [
-        "CyberSecurity",
-        "Sysadmin",
-        "Tech"
-      ],
-      "rating": 86,
-      "rating_reason": "The article delivers concrete, reproducible engineering details about a new container engine, including storage layout, fs‑verity chain of trust, performance benchmarks against Podman, and kernel overlayfs patches. It contains code snippets, measured results, and explicit implementation steps that a practitioner can verify or adopt, though some of the discussion is a project overview rather than a systematic guide. The depth and originality make it highly useful for Linux/container security engineers, but the niche nature and reliance on upcoming kernel fixes keep it from being exceptional.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:55:58.089142",
-      "image_url": "https://scrivano.org/og-image.png",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
-    },
-    {
-      "id": 8111,
-      "source_id": 34,
-      "original_url": "https://www.jeffgeerling.com/blog/2026/i-joined-the-ntp-pool/",
-      "title": "I joined the NTP Pool, but not with my Stratum 1 Pi",
-      "summary": "A practical NTP-pool deployment reveals useful design trade-offs and failure modes in maintaining a public, GNSS-disciplined time service.",
-      "ideas": [
-        "Pool membership requires stable IP, sustained uptime, and accurate time.",
-        "Route Stratum 1 timing to a nearby VPS over WireGuard.",
-        "Chrony's refclock PHC avoided phc2sys-induced 200 millisecond clock jumps.",
-        "Debian's chrony DHCP sourcing unexpectedly overrode superior GNSS-derived time.",
-        "Public NTP operators face DDoS risk, persistent traffic, and automated firewall blocks.",
-        "Pool scoring recovery after outages took roughly six to twelve hours.",
-        "Unattended kernel upgrades caused an unexpected public timing-server outage."
-      ],
-      "labels": [
-        "Sysadmin",
-        "Tech"
-      ],
-      "rating": 85,
-      "rating_reason": "This is a substantive, firsthand account of operating a GNSS-disciplined Stratum 1 server and a publicly reachable Stratum 2 NTP node. It provides concrete architecture, chrony configuration, hardware-timestamping details, and non-obvious failure modes involving phc2sys, DHCP-provided time sources, firewalls, and unattended kernel upgrades. The hardware-heavy implementation and limited quantitative methodology keep it from exceptional status.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:50:16.862621"
-    },
-    {
-      "id": 8110,
-      "source_id": 34,
-      "original_url": "https://www.codedump.info/en/post/20261118-lance-1/",
-      "title": "Understanding Lance (Part 1): File Organization",
-      "summary": "Lance implements MVCC on object storage using immutable manifests, versioned fragments, and auxiliary files for transactions, deletions, indices, and tagging/branching.",
-      "ideas": [
-        "Manifests are complete snapshots enabling O(1) version access without replay.",
-        "Fragments are immutable groups of data files; new data writes create new fragments instead of modifying files.",
-        "Deletion files store row IDs to avoid rewriting full data files, using Arrow IPC or Roaring bitmaps.",
-        "Transaction files record intent (append/delete/etc.) for conflict detection and audit.",
-        "Tags and branches are lightweight JSON pointers allowing stable naming and parallel dataset evolution."
-      ],
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "rating": 86,
-      "rating_reason": "The article provides concrete, detailed information about Lance's file organization for object storage, including manifest structure, version handling, fragment immutability, deletion files, transaction formats, and tag/branch metadata. This is directly relevant to infrastructure and storage engineers and offers non‑obvious design mechanisms not covered in generic Parquet discussions. It lacks performance benchmarks or code samples, but the depth of architectural insight justifies a strong rating.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:46:09.044654"
-    },
-    {
-      "id": 8109,
-      "source_id": 34,
-      "original_url": "https://scottstuff.net/posts/2026/11/18/video-encoding-2026-part6/",
-      "title": "Video Encoding for the Web in 2026: Part 6: Hardware vs Software Encoding",
-      "summary": "At 1080p, hardware encoders are usually speed-optimal, while slower software presets can reduce bitrate substantially with little metric-detectable quality difference.",
-      "ideas": [
-        "Across 15 videos and 45,000 encodes, hardware encoders dominate speed while software wins compression.",
-        "Slow x264 needs 11% fewer bits; slow x265 needs 13.7% fewer bits than best hardware.",
-        "SVT-AV1 saves 46% bitrate but takes 64 times longer than effective NVENC.",
-        "At VMAF 95, metric differences among encoders were generally negligible.",
-        "Only current NVENC reliably encoded all 15 AV1 test videos."
-      ],
-      "labels": [
-        "Tech"
-      ],
-      "rating": 86,
-      "rating_reason": "This is a strong, evidence-heavy engineering comparison based on 15 videos, more than 45,000 encodes, Pareto frontiers, and four quality metrics. It provides actionable findings: hardware encoding generally wins on speed, while slower software presets substantially reduce bitrate—especially by 46% for AV1—without obvious quality differences at 1080p. The narrow corpus, limited manual inspection, and methodology deferred to Part 1 constrain generalization, but the measurements remain unusually useful.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:34:40.140523"
-    },
-    {
-      "id": 8108,
-      "source_id": 34,
-      "original_url": "https://paagman.dev/can-you-patch-ruby-faster-now/",
-      "title": "Can you patch Ruby faster now?",
-      "summary": "Measured before/after timings show automated release triggers and shorter polling cut Ruby security-patch availability on official images from ~16 hours to 74 minutes, while manual merges, queued workflows, and managed cloud platforms remain hours-to-days-long bottlenecks.",
-      "ideas": [
-        "Official Ruby Docker image patch latency cut from ~16 hours to 1h14m via release-triggered workflow",
-        "Heroku's 5-minute polling brings 6-minute patch availability to DigitalOcean, Northflank, Scalingo",
-        "Managed clouds (Lambda, Beanstalk, Google Cloud) still ship Ruby security patches 3.5–4.5 days late",
-        "Manual steps—PR merges, hand-started workflows—remain the main patch-distribution bottlenecks",
-        "Render's compile-on-demand fallback achieves zero-latency patching without prebuilt binaries",
-        "Lambda image rebuilt in 1.5 hours but still contained Ruby 4.0.9—rebuilds don't guarantee updates"
-      ],
-      "labels": [
-        "CyberSecurity",
-        "Tech",
-        "Sysadmin"
-      ],
-      "rating": 86,
-      "rating_reason": "This is an original, methodical before/after measurement of Ruby security-release distribution latency across roughly 30 channels, with explicit timestamps, data sources, and mechanism-level explanations (release-triggered Docker workflows, shortened polling intervals, manual PR merges, pinned versions). It is directly relevant to deployment, supply-chain patching, and defensive engineering practice, and the findings are immediately actionable: official Docker images dropped from ~16 hours to 1h14m, while managed clouds still take 3.5–4.5 days. Limitations are its Ruby-specific scope, several measurements still pending at check time, and a brief closing self-promotion; the confirmed-RCE framing motivates the work but the vulnerabilities themselves are not analyzed.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:27:09.763130"
-    },
-    {
-      "id": 8107,
-      "source_id": 34,
-      "original_url": "https://ideia.me/from-27-hours-to-3-minutes-tigerdata-pg-vectorsearch-prism-pg-bio",
-      "title": "From a 27-Hour HNSW Index to 3 Minutes: Upgrading pg_bio with Tiger Data’s pg_vectorsearch (PRISM), RaBitQ 1-Bit Error Bounds, and 1.2ms Dark Proteome Homology",
-      "summary": "PRISM (pg_vectorsearch) cuts index build time from 27 h to 3 min, reduces index size ten‑fold, and speeds queries to ~1 ms on a 2.3 M‑row protein embedding table.",
-      "ideas": [
-        "Binary‑compatible vec16/vec32 types let pg_vectorsearch co‑exist with pgvector without data conversion overhead.",
-        "RAbitQ 1‑bit quantization plus provable error bounds prunes >99 % of candidates before fetching full vectors.",
-        "Setting halfvec(1280) STORAGE PLAIN avoids 6 GB TOAST overhead, improving query latency 2.9×.",
-        "PRISM index (centroid tree + fastscan) achieves 7‑10× lower latency and size versus HNSW at comparable recall."
-      ],
-      "labels": [
-        "AI",
-        "Tech",
-        "Sysadmin"
-      ],
-      "rating": 85,
-      "rating_reason": "The article delivers concrete, reproducible benchmarks and low‑level implementation details for replacing a massive HNSW index with the new PRISM access method in PostgreSQL, including storage layout tricks and RaBitQ error‑bound quantization. While the tone is promotional, the author provides raw EXPLAIN output, build‑time figures, and script references that give a technically capable reader actionable insight into scaling dense vector search.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:05:19.862376"
-    },
-    {
-      "id": 8106,
-      "source_id": 34,
-      "original_url": "https://fzakaria.com/2026/11/18/build-systems-a-la-trace",
-      "title": "Build systems à la trace",
-      "summary": "A complete execution trace from a deterministic VM lets a previously-monadic Nix build be reconstructed as an applicative Bazel/Buck graph of genrules with verifiable, bit-for-bit-identical output.",
-      "ideas": [
-        "Convert monadic Nix builds into applicative Bazel genrules from a full VM trace",
-        "Rewind records complete filesystem state at every build step",
-        "Cut build units at execve boundaries of the driver and forks",
-        "Single-producer requirement handled via file-version SSA",
-        "MLIR canonicalization and optimization passes simplify the graph",
-        "Raised cc_object macros sit atop genrules without changing semantics",
-        "GNU hello output matches cache.nixos.org NAR hash exactly",
-        "Bazel can parallelize commands Nix executed serially"
-      ],
-      "labels": [
-        "Tech"
-      ],
-      "rating": 86,
-      "rating_reason": "Original, evidence-backed engineering work: a concrete tool (genrulify) plus clear mechanisms (deterministic-VM trace via Rewind, execve-based cut points, file-version SSA for in-place edits, MLIR lowering/raising, sandboxed genrules) and an end-to-end correctness claim verified against a published NAR hash. It is narrowly aimed at Nix/Bazel users and partially promotional for the author's own projects, but the technical depth and reproducibility are unusually high for a blog post.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T23:01:41.003704"
-    },
-    {
-      "id": 8105,
-      "source_id": 34,
-      "original_url": "https://dw1.io/blog/2026/11/19/building-an-http-cache-for-go/",
-      "title": "Building an HTTP cache for Go: races, buffers, and a ~0.4 µs hit",
-      "summary": "A careful Go HTTP cache can achieve roughly 0.4 microsecond, constant-time hits by combining lock-free storage, immutable entries, precise invalidation tracking, and carefully sized streaming buffers.",
-      "ideas": [
-        "Stripe counters plus recent invalidation URLs prevent stale concurrent responses from being stored.",
-        "Lock-free fastcache reads improved parallel hit latency from 0.39 to 0.29 microseconds.",
-        "Chunked buffering keeps unknown-length response memory near twice body size.",
-        "Snapshot-loaded responses require revalidation before serving cached bodies.",
-        "HEAD responses must preserve invalidation state to avoid reviving stale bodies.",
-        "Content-Length must not determine unbounded upfront memory allocation.",
-        "Shared caches require per-backend variant limits to control memory growth."
-      ],
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "rating": 89,
-      "rating_reason": "This is a dense, firsthand account of implementing an RFC-aware HTTP cache in Go, with concrete mechanisms for concurrent invalidation, streaming-body handling, bounded memory, snapshot validation, and safe response copying. It includes reproducible usage and detailed benchmarks that expose allocation, latency, and memory trade-offs, making it unusually actionable for systems programmers. The evidence is mostly specific to one implementation and hardware, and the article provides limited comparative validation against established caches, so it falls just short of exceptional.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T22:58:59.634843"
-    },
-    {
-      "id": 8104,
-      "source_id": 34,
-      "original_url": "https://danielvanstrien.xyz/posts/2026/ocr-cost-trend/",
-      "title": "OCR with open models got about 5× cheaper in 18 months",
-      "summary": "Over 18 months, open OCR got about 5× cheaper, and for this workload improving model serving (batching, GPU, sizing) saved more than switching models did.",
-      "ideas": [
-        "Open OCR cost fell from $0.51 to $0.095 per 1,000 pages",
-        "vLLM serving changes cut cost about 3.9×",
-        "Swapping to smaller, faster model cut cost about 3.1×",
-        "Median book-page error rates stayed 0.44%–0.82%",
-        "Dense 18th-century print favors older RolmOCR",
-        "Differences under about one quarter are not meaningful",
-        "One million pages ≈ $65–$130 GPU time"
-      ],
-      "labels": [
-        "AI",
-        "Tech",
-        "Sysadmin"
-      ],
-      "rating": 86,
-      "rating_reason": "Original, well-documented benchmark across eight open OCR models on identical 850-page data and hardware, with real cost figures ($0.51 to $0.095 per 1,000 pages), character-error rates with bootstrap intervals, and a vision-model judge. The most useful insight is quantitative: serving optimization (vLLM batching, GPU sizing, image fitting) cut cost ~3.9× for one model, model swapping another ~3.1×. Quality did not regress on ordinary pages; dense 18th-century print remains a weak spot. Strengths include reproducible references (uv-scripts, saturate), honest noise bars (~quarter differences not meaningful), and practical calculator. Limitations: single benchmark site/type set, noise acknowledged, one author, some cost figures depend on rented-GPU pricing.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T22:54:35.632635",
-      "image_url": "https://danielvanstrien.xyz/posts/2026/ocr-cost-trend/cost-trend.png",
-      "image_width": 1920,
-      "image_height": 1080,
-      "image_alt": "Chart of the cost to read 1,000 pages with eight open OCR models by release date, falling from about $0.50 for RolmOCR in April 2025 to under $0.10 for LightOnOCR-3-0.8B in October 2026, with a dashed trend line halving about every 10 month"
-    },
-    {
-      "id": 8103,
-      "source_id": 34,
-      "original_url": "https://blog.technodrone.cloud/2026/11/aws-cves-ai-finding-or-writing-bugs.html",
-      "title": "AWS CVEs 2024-2026: Is AI Finding the Bugs, or Writing Them?",
-      "summary": "AWS’s 2026 CVE surge mainly reflects more discovery and broader disclosure, while evidence that AI-written code drives most bugs remains limited and lagged.",
-      "ideas": [
-        "AWS bulletins rose from 32 in 2025 to 184 in 2026.",
-        "Only two of 109 traced CVEs had explicit AI markers.",
-        "Forty of 79 traced 2026 CVEs were in pre-2025 code.",
-        "Commits over 1,000 lines are about 11x overrepresented among CVEs.",
-        "New AI-era repos produced far more commits per author than established repos."
-      ],
-      "labels": [
-        "CyberSecurity",
-        "AI",
-        "Tech"
-      ],
-      "rating": 86,
-      "rating_reason": "The article combines CVE counts, disclosure timelines, git-blame tracing for 109 CVEs across 111 repos, and developer-cadence metrics for 57 repos. It finds the 2026 AWS CVE surge is mostly explained by more discovery and broader disclosure, with only 2 of 109 traced CVEs carrying explicit AI co-author markers. Its conclusions remain appropriately bounded by sampling limits, missing inline-completion markers, and cadence proxies. Overall it offers concrete, actionable evidence on AI-assisted security trends rather than general commentary.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T22:49:24.829812",
-      "image_url": "https://maishsk.com/blog/images/aws-cves-ai-finding-or-writing-bugs.jpg",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": "A glowing golden beetle made of circuit-board traces caught in an amber scanner beam on a dark background"
-    },
-    {
-      "id": 8102,
-      "source_id": 34,
-      "original_url": "https://blog.otterpwn.com/research/Extracting-credentials-from-mRemoteNG",
-      "title": "Extracting credentials from mRemoteNG",
-      "summary": "A password-protected mRemoteNG vault can still be decrypted offline by locating its master key in the process heap using a known .NET string signature and fixed offsets.",
-      "ideas": [
-        "mRemoteNG stores the vault master key in memory as a .NET string.",
-        "The Password: string literal precedes the master key on the heap.",
-        "Use a 15-byte gap to move from signature to candidate key.",
-        "Immutable .NET strings persist after the password textbox is cleared.",
-        "Default configuration files are encrypted with the password mR3m."
-      ],
-      "labels": [
-        "CyberSecurity"
-      ],
-      "rating": 87,
-      "rating_reason": "The article provides a concrete, implementation-oriented walkthrough of extracting an mRemoteNG master key from a suspended process dump, including the surrounding .NET string-heap layout, a reliable byte signature, x86-specific offsets, and automation logic. It also explains why encrypted strings persist in memory and how the technique bypasses strong vault passwords offline. The main limitation is that the captured portion truncates part of the extraction code and leaves some remediation discussion incomplete.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T22:48:15.626099",
-      "image_url": "https://blog.otterpwn.com/research/Extracting-credentials-from-mRemoteNG-og-image.webp",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": "Dumping the mRemoteNG master key from process memory to decrypt saved credentials offline."
-    },
-    {
-      "id": 8101,
-      "source_id": 34,
-      "original_url": "https://andreafortuna.org/2026/11/18/chromium-file-system-android-forensics/",
-      "title": "The folder your browser keeps after you clear your history",
-      "summary": "Chromium on Android can retain File System contents and origin metadata when users clear only browsing history, making its LevelDB-backed stores useful but cautious forensic leads.",
-      "ideas": [
-        "Chromium Android File System data follows site-data clearing, not history clearing.",
-        "LevelDB maps numbered File System directories to origins and file paths.",
-        "Embedded origins use separate WebStorage bucket files, often absent from history.",
-        "ALEAPP can recover deleted origin remnants until LevelDB compaction removes them.",
-        "QuotaManager timestamps cover buckets, not individual files, limiting chronology.",
-        "Recoverable files were rarer than origin records across 22 forensic images.",
-        "Version-specific known-data validation remains necessary for forensic conclusions."
-      ],
-      "labels": [
-        "CyberSecurity",
-        "Tech"
-      ],
-      "rating": 86,
-      "rating_reason": "This is a strong, technically grounded mobile-forensics article explaining Chromium's File System and OPFS storage, LevelDB metadata mapping, bucket storage, cleanup behavior, and ALEAPP parsing. It provides concrete paths, commands, test results, evidentiary caveats, and important limitations such as version drift, weak timestamps, and low file-recovery yield. The central test and tooling derive from Brignoni's prior work, and promotional inserts add minor noise, but the article still delivers unusual practical value.",
-      "source_type": "rss",
-      "source_name": "Kagi Small Web",
-      "published_at": "2026-11-19T22:42:50.230451"
-    },
-    {
-      "id": 8100,
-      "source_id": 27,
-      "original_url": "https://github.com/ethanplusai/sellbird",
-      "title": "ethanplusai/sellbird",
-      "summary": "Sellbird is a well-documented, locally run sales-agent platform that discovers prospects, finds and verifies contacts, generates approved outreach, and handles replies.",
-      "ideas": [
-        "Discovers target companies and decision makers",
-        "Verifies email deliverability before outreach",
-        "Requires human approval before sending",
-        "Drafts replies and honors opt-outs",
-        "Runs through Claude Code or Codex"
-      ],
-      "labels": [
-        "AI",
-        "Productivity",
-        "Tech"
-      ],
-      "rating": 93,
-      "rating_reason": "Problem significance is strong at 22/25 because it addresses a real, costly outbound-sales workflow spanning prospecting, enrichment, deliverability, outreach, and replies. Technical novelty is 16/25: the end-to-end orchestration and approval loop are substantial, but most components integrate existing mapping, enrichment, email, and LLM capabilities rather than introducing fundamentally new technology; practical utility scores 23/25 and documentation quality 24/25 due to concrete commands, architecture documentation, tests, Docker support, and explicit safety constraints. The 8-point AI-tooling bonus produces 93/100, with no automatic penalty applying because this is a substantive application rather than a thin wrapper or tutorial.",
-      "source_type": "github",
-      "source_name": "GitHub Trending (Python)",
-      "published_at": "2026-11-19T22:34:24.561708",
-      "image_url": "https://repository-images.githubusercontent.com/1179388779/b77265fd-58b6-4840-94e8-32f7f5d93c4f",
-      "image_width": 1280,
-      "image_height": 640,
-      "image_alt": "Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it an..."
-    },
-    {
-      "id": 8099,
-      "source_id": 26,
-      "original_url": "https://github.com/solidjs/solid",
-      "title": "solidjs/solid",
-      "summary": "Solid is a mature, high-performance declarative JavaScript UI library using fine-grained reactivity and compile-time DOM updates.",
-      "ideas": [
-        "Compiles JSX to real DOM updates with fine-grained reactivity",
-        "Declarative signals, memos, stores with automatic dependency tracking",
-        "Streaming SSR and progressive hydration support",
-        "Universal renderer support for non-DOM targets"
-      ],
-      "labels": [
-        "Tech"
-      ],
-      "rating": 97,
-      "rating_reason": "Problem significance 24/25: it addresses a substantial, well-defined UI performance and state-management problem. Technical novelty 25/25: fine-grained reactivity that compiles to real DOM updates is a clear differentiator from virtual-DOM frameworks. Practical utility 25/25: the monorepo provides production-oriented runtime, compiler, SSR, hydration, and Vite integration. Documentation 23/25: the README explains architecture, quick start, migration, and browser support, though deeper API details live in supplemental docs. No automatic penalties apply.",
-      "source_type": "github",
-      "source_name": "GitHub Trending (All)",
-      "published_at": "2026-11-19T22:34:23.298320",
-      "image_url": "https://repository-images.githubusercontent.com/130884470/ad63fd00-7ab2-11ea-9c57-6c114391183a",
-      "image_width": 1280,
-      "image_height": 640,
-      "image_alt": "A declarative, efficient, and flexible JavaScript library for building user interfaces. - solidjs/solid"
-    },
-    {
-      "id": 8098,
-      "source_id": 26,
-      "original_url": "https://github.com/openvinotoolkit/openvino",
-      "title": "openvinotoolkit/openvino",
-      "summary": "OpenVINO is an open‑source toolkit that optimizes and deploys deep‑learning models across CPUs, GPUs, and NPUs, boosting inference performance for a wide range of AI applications.",
-      "ideas": [
-        "Hardware‑aware model optimization and deployment across CPU, GPU, and Intel NPU with unified Python/C++ APIs."
-      ],
-      "labels": [
-        "AI",
-        "Tech",
-        "Sysadmin"
-      ],
-      "rating": 98,
-      "rating_reason": "Problem significance (22) – addresses costly inference performance across diverse hardware, a real pain point. Technical novelty (20) – provides a unique Intel‑centric optimization stack and runtime not found elsewhere. Practical utility (24) – production‑ready APIs, multi‑framework support, and model server make it immediately usable. Documentation quality (22) – clear problem statement, install guide, code snippets, and extensive links. Bonus 10 points for strong AI/ML tooling relevance. No penalties applied.",
-      "source_type": "github",
-      "source_name": "GitHub Trending (All)",
-      "published_at": "2026-11-19T22:34:07.482769",
-      "image_url": "https://opengraph.githubassets.com/0f513fa16b09b380fefa83f77fb027a3cb7c8b2441890a0c2acb9168148f1991/openvinotoolkit/openvino",
-      "image_width": 1200,
-      "image_height": 600,
-      "image_alt": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference - openvinotoolkit/openvino"
-    },
-    {
-      "id": 8097,
-      "source_id": 4,
-      "original_url": "https://github.com/dinosn/cloudflare-php2shell-bare-cr-ctf-solve/",
-      "title": "https://github.com/dinosn/cloudflare-php2shell-bare-cr-ctf-solve/",
-      "summary": "A bare carriage‑return in multipart headers lets PHP bypass Cloudflare’s WAF by reconstructing hidden fields.",
-      "ideas": [
-        "Bare carriage return after Content-Disposition colon bypasses Cloudflare WAF",
-        "PHP 8.5.11 concatenates colonless lines, recreating upload-progress field name",
-        "Exploit leverages parser differential in multipart part headers",
-        "Reproduce exploit offline using provided Python script in dry‑run mode",
-        "Live execution requires explicit scope acknowledgment and rate‑limit handling"
-      ],
-      "labels": [
-        "CyberSecurity"
-      ],
-      "rating": 82,
-      "rating_reason": "The README delivers concrete, novel exploit details and step‑by‑step reproduction instructions, offering clear practical knowledge for security researchers. It provides several value instances (novel parser differential, actionable Python script usage, privacy safeguards) with minimal filler, aligning strongly with the CyberSecurity theme. No clickbait or padding is present, supporting a high density score.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-19T22:34:06.277969",
-      "image_url": "https://opengraph.githubassets.com/c263bf6b41047b906ac679f90ab4113c41ead7ddc4ff4c0877a129f55b2156be/dinosn/cloudflare-php2shell-bare-cr-ctf-solve",
-      "image_width": 1200,
-      "image_height": 600,
-      "image_alt": "Contribute to dinosn/cloudflare-php2shell-bare-cr-ctf-solve development by creating an account on GitHub."
-    },
-    {
-      "id": 8096,
-      "source_id": 26,
-      "original_url": "https://github.com/appwrite/appwrite",
-      "title": "appwrite/appwrite",
-      "summary": "Appwrite is a mature, production-grade self-hosted backend platform (auth, databases, storage, functions, realtime, hosting) now positioned around AI-agent workflows via its included MCP server - a substantively useful project despite moderate novelty versus Firebase/Supabase predecessors.",
-      "ideas": [
-        "Self-hosted backend suite: auth, databases, storage, functions, realtime, messaging, hosting",
-        "Built-in MCP server lets coding agents operate on live projects over OAuth",
-        "One-command Docker installer with secret-protected setup wizard for secure self-hosting",
-        "SDKs spanning 11 server languages and 6 client platforms for broad adoption",
-        "Hybrid monolithic-microservice architecture with background workers and message queues"
-      ],
-      "labels": [
-        "Tech",
-        "Sysadmin",
-        "AI"
-      ],
-      "rating": 88,
-      "rating_reason": "Problem significance is high (24/25) - self-hostable BaaS addressing real developer needs vs Firebase/Supabase lock-in. Novelty is moderate (16/25) as an established Firebase/Supabase alternative rather than a new approach, though the agent-first MCP integration and hybrid monolithic-microservice architecture differentiate it. Practical utility is excellent (24/25) - production-ready with one-command install, migration tooling, and SDKs across 17+ platforms. Documentation quality is strong (20/25) with multi-platform install guides, troubleshooting, and architecture explanation, only slightly diluted by marketing tone. A domain relevance bonus (+6) applies for developer productivity, infrastructure, and agent tooling alignment; no penalties triggered.",
-      "source_type": "github",
-      "source_name": "GitHub Trending (All)",
-      "published_at": "2026-11-19T22:33:35.074274",
-      "image_url": "https://opengraph.githubassets.com/207147f726671a931fedcadbb21c2a76e9450ec27f599f7e80b0298ec3b8dd8c/appwrite/appwrite",
-      "image_width": 1200,
-      "image_height": 600,
-      "image_alt": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more - appwrite/appwrite"
-    },
-    {
-      "id": 8095,
-      "source_id": 4,
-      "original_url": "https://github.com/dinosn/cloudflare-php2shell-ctf-solve/",
-      "title": "https://github.com/dinosn/cloudflare-php2shell-ctf-solve/",
-      "summary": "Increasing the terminal lane count to 25 made the Cloudflare PHP2Shell exploit reliably verifier‑accepted.",
-      "ideas": [
-        "Use a cookie‑free heap oracle to acquire a fresh heap base without session cookies.",
-        "Use a cookie‑free libphp oracle to obtain a fresh libphp base with strict voting.",
-        "Run a rolling terminal with 25 lanes to increase stochastic backend coverage.",
-        "Changing TERMINAL_COUNT from 8 to 25 enabled verifier acceptance of the exploit.",
-        "Offline verification script checks syntax, controller integrity, and builds terminal bodies without network traffic.",
-        "Safety note: exploit code must only be used with explicit authorization.",
-        "Evidence docs provide proof boundaries for WAF bypass, heap/libphp oracles, and flag retrieval.",
-        "Reproduction runbook details command‑line steps and required parameters for each stage."
-      ],
-      "labels": [
-        "CyberSecurity",
-        "Tech"
-      ],
-      "rating": 82,
-      "rating_reason": "The repository provides concrete, reproducible exploit steps, detailed architecture insights, and safety guidelines, offering multiple practical knowledge and novel insights for security researchers. With about five distinct value instances in a medium‑length technical description, its value density is solid and aligns well with CyberSecurity and Tech themes. No clickbait or padding is present, so no penalties apply.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-19T22:33:30.894150",
-      "image_url": "https://opengraph.githubassets.com/a48874ed039ac9fad1a460995828728a314b57e9987ea3a8d9cee64f1761ecd5/dinosn/cloudflare-php2shell-ctf-solve",
-      "image_width": 1200,
-      "image_height": 600,
-      "image_alt": "Private verifier-accepted Cloudflare PHP2Shell CTF solve and reproducible process notes - dinosn/cloudflare-php2shell-ctf-solve"
-    },
-    {
-      "id": 8094,
-      "source_id": 26,
-      "original_url": "https://github.com/jquery/jquery",
-      "title": "jquery/jquery",
-      "summary": "jQuery is a mature, production-ready JavaScript library for DOM manipulation and cross-browser utilities, with extensive build and testing documentation.",
-      "ideas": [
-        "Custom modular builds exclude unused components",
-        "Supports ESM, factory, and AMD build variants",
-        "Cross-browser DOM manipulation utilities",
-        "Extensive unit test and contribution guidance"
-      ],
-      "labels": [
-        "Tech"
-      ],
-      "rating": 95,
-      "rating_reason": "Problem significance 25/25, technical novelty 15/25, practical utility 25/25, documentation quality 25/25; no penalties applied, with +5 domain relevance for core developer tooling. The README demonstrates a mature, production-ready library with extensive build customization and testing guidance.",
-      "source_type": "github",
-      "source_name": "GitHub Trending (All)",
-      "published_at": "2026-11-19T22:33:01.866060",
-      "image_url": "https://opengraph.githubassets.com/a210b32e008b59864a4431e8e11b8134b1a8fa69c84f6b4cc1a91366b6e9e7d3/jquery/jquery",
-      "image_width": 1200,
-      "image_height": 600,
-      "image_alt": "jQuery JavaScript Library. Contribute to jquery/jquery development by creating an account on GitHub."
-    },
-    {
-      "id": 8093,
-      "source_id": 26,
-      "original_url": "https://github.com/astral-sh/uv",
-      "title": "astral-sh/uv",
-      "summary": "uv is a fast, Rust‑based Python package and project manager that consolidates many tooling needs while dramatically speeding up dependency resolution.",
-      "ideas": [
-        "Unified, 10‑100x faster Python dependency resolution, environment, and version management in a single Rust‑powered CLI"
-      ],
-      "labels": [
-        "Productivity",
-        "Tech"
-      ],
-      "rating": 91,
-      "rating_reason": "The README shows uv tackles a significant pain point: slow and fragmented Python packaging and environment management (Problem Significance ~22). It offers a novel, Rust‑based integration of many existing tools with a high‑performance resolver, giving it technical novelty beyond a simple wrapper (~18). The tool is production‑ready, with clear installation paths, cross‑platform support, and extensive CLI examples, indicating strong practical utility (~23). Documentation is thorough, with examples, FAQs, and links to full docs, meeting high documentation standards (~20). No penalties apply, and the project aligns with developer productivity domains, earning a bonus (+8).",
-      "source_type": "github",
-      "source_name": "GitHub Trending (All)",
-      "published_at": "2026-11-19T22:32:51.236850",
-      "image_url": "https://opengraph.githubassets.com/2fe3619ca71c0933f10ce571bb69930d92c03771d62bf9b22ae1f8c7a5e37d20/astral-sh/uv",
-      "image_width": 1200,
-      "image_height": 600,
-      "image_alt": "An extremely fast Python package and project manager, written in Rust. - astral-sh/uv"
-    },
-    {
-      "id": 8092,
-      "source_id": 28,
-      "original_url": "https://the-decoder.com/microsoft-is-replacing-outside-ai-models-in-its-own-products-with-cheaper-in-house-alternatives/",
-      "title": "Microsoft is replacing outside AI models in its own products with cheaper in-house alternatives",
-      "summary": "Microsoft's new in‑house AI models match top external systems at a fraction of the cost, offering enterprises cheaper, fine‑tunable alternatives.",
-      "ideas": [
-        "Microsoft offers MAI Code 2 at 40% of GPT-6.1 Sol cost with 98% performance.",
-        "MAI Cyber 2 Flash solves 92.3% CyberGym tasks at <2% of GPT-6 Astra cost.",
-        "Decision 1.1 runs on Google's Gemma, 2.2x faster and 4.4x cheaper than GPT-6 Luna.",
-        "MAI Image 2.7 tops image‑editing leaderboard, costing $35 per 1,000 images.",
-        "MAI Realtime 1 speech model is OpenAI‑compatible, priced at $0.01 per audio minute.",
-        "Licensed weights let enterprises fine‑tune models locally while keeping data private.",
-        "MAI models aim to reduce token spending for always‑on AI agents.",
-        "Promotional pricing lasts until May 2027, then rises to $1 per million input tokens."
-      ],
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "rating": 82,
-      "rating_reason": "The article delivers multiple concrete value instances—benchmark data, cost comparisons, model capabilities, and enterprise licensing options—providing actionable insight for AI practitioners and decision‑makers. It aligns strongly with AI and technology themes and lacks clickbait or excessive padding, though some promotional language slightly reduces its objectivity.",
-      "source_type": "rss",
-      "source_name": "The Decoder",
-      "published_at": "2026-11-19T16:36:43.526378"
-    },
-    {
-      "id": 8091,
-      "source_id": 4,
-      "original_url": "https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/",
-      "title": "Ukraine, FBI arrest ransomware gang members tied to $40M in ransoms",
-      "summary": "A Conti-linked ransomware network using AI voice phishing and data theft was dismantled after extorting over $40 million from multiple companies.",
-      "ideas": [
-        "Ukrainian/FBI operation arrested four members of a Conti-linked ransomware network tied to $40m.",
-        "The organization had 27+ members; a broader network spans 60+ people across eight jurisdictions.",
-        "The gang targeted oil/gas, pharmaceuticals, manufacturing, logistics, finance, critical infrastructure.",
-        "Attackers researched victims' finances, assets, employees, and IT vulnerabilities before attacks.",
-        "At least 28 companies paid more than $40.5 million in ransoms.",
-        "Warren Oil lost 1.4TB data and paid 84.5 BTC (~$5m) after an August 2024 attack.",
-        "Newpark paid $1.5m in December 2024; Quantum paid $5m in June 2026 after a $15m demand.",
-        "Attackers used AI-generated voice calls posing as IT support to steal credentials.",
-        "They combined phishing VPN pages, spoofed numbers, TeamViewer, AnyDesk, and 2FA interception.",
-        "In one incident, an employee stayed on the phone while another attacker accessed systems.",
-        "The gang encrypted files, stole data, then demanded crypto while threatening data publication.",
-        "Police conducted 66 searches and seized $370,000 plus €20,000.",
-        "Suspects face criminal organization and unauthorized interference charges, up to 15 years.",
-        "The group is linked to former Conti members and BlackSuit/Royal/Chaos naming history.",
-        "BlackSuit claimed Maxxis in November 2024; Ukrainian records identify Chaos ransomware."
-      ],
-      "labels": [
-        "CyberSecurity"
-      ],
-      "rating": 82,
-      "rating_reason": "The article delivers strong cybersecurity value through concrete operational details: the four arrests, a network of 27+ members tied to 60+ affiliates, $40.5 million in ransoms from at least 28 victims, targeted sectors, and specific data-loss and payment figures. It also explains the attack chain, including AI-generated voice phishing, credential theft, remote-access abuse, encryption, and extortion. The reporting is dense and directly relevant to security professionals, though it is investigative reporting rather than novel analysis or defensive guidance.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-19T16:33:52.869273",
-      "image_url": "https://www.bleepstatic.com/content/hl-images/2022/03/15/Ukraine-hacker.jpg",
-      "image_width": 1600,
-      "image_height": 838,
-      "image_alt": ""
-    },
-    {
-      "id": 8090,
-      "source_id": 4,
-      "original_url": "https://www.bleepingcomputer.com/news/security/coinbase-blocks-47-million-in-transfers-to-elon-musk-deepfake-scam/",
-      "title": "Coinbase blocks $4.7 million in transfers to Elon Musk deepfake scam",
-      "summary": "AI‑powered detection can stop large crypto scams even when victims willingly approve transfers.",
-      "ideas": [
-        "AI agents can intercept crypto transfers in real time by analyzing transaction patterns.",
-        "Deepfake videos of Elon Musk can lure crypto users during live events.",
-        "Voluntary transfers bypass traditional fraud defenses that focus on unauthorized activity.",
-        "Coinbase blocked 91% of attempted $4.7 M scam transfers automatically.",
-        "Verify crypto giveaways via official channels, not livestream QR codes."
-      ],
-      "labels": [
-        "CyberSecurity",
-        "AI",
-        "Tech"
-      ],
-      "rating": 80,
-      "rating_reason": "The article offers several concrete insights: it explains Coinbase's AI‑driven real‑time fraud interception, highlights the challenge of scams where users voluntarily send funds, provides a $4.7 M blocked‑transfer statistic, and gives practical advice to verify promotions. These value instances are delivered efficiently in a medium‑length news piece with no clickbait or padding, aligning well with cybersecurity and AI themes.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-19T16:33:29.756871",
-      "image_url": "https://www.bleepstatic.com/content/hl-images/2022/05/22/elon-musk-space-bright.jpg",
-      "image_width": 1600,
-      "image_height": 900,
-      "image_alt": ""
-    },
-    {
-      "id": 8089,
-      "source_id": 4,
-      "original_url": "https://ministryofcyberaffairs.com/news/starlink-terminals-go-dark-across-myanmar-deep-social-media-review-shows-patchwork-shutdown-partial-restorations-and-fixer-market-fe1725b5-8656-4aac-8d0c-8445b4c4625f",
-      "title": "Starlink Terminals Go Dark Across Myanmar: Deep Social Media Review Shows Patchwork Shutdown, Partial Restorations and Fixer Market",
-      "summary": "Starlink’s Myanmar disruption combined distinct roaming, registration, and account failures, making blanket remedies unreliable while accelerating fraud and severe connectivity risks.",
-      "ideas": [
-        "The failure was patchwork, featuring travel, account-action, and registration errors rather than one uniform outage.",
-        "Public reports clustered between 06:39 and 07:31, revealing a rapid morning onset.",
-        "Affected areas spanned Rakhine, Shan, Karenni, Kachin, Chin, Sagaing, and other regions.",
-        "Travel restrictions, account actions, and incomplete registration require separate troubleshooting paths.",
-        "A fourth roaming-expired message suggests some failures were prolonged cross-border use cases.",
-        "ID completion did not reliably protect terminals from shutdown or continued lockout.",
-        "The 30-day roaming rule is a plausible explanation, but screenshots cannot establish causation.",
-        "Restoration was partial: some devices recovered while others remained locked.",
-        "Fixers monetized urgent unblocking attempts within hours of the outage.",
-        "Repair scams create phishing, impersonation, prepayment, and credential-theft risks.",
-        "Losing Starlink became a livelihood shock where hourly Wi-Fi resale sustained families.",
-        "Terminal resale reportedly rose from 500 to 1,300 kyat as availability tightened.",
-        "The disruption was widespread but not universal; some users reported uninterrupted service.",
-        "October 2025 deactivations near scam centers foreshadowed broader enforcement spillover.",
-        "Starlink serves as critical infrastructure where conventional networks and viable alternatives are absent.",
-        "Conflict-zone dependence makes broad terminal enforcement a humanitarian connectivity risk.",
-        "The review explicitly separates Facebook-verified findings from unverified names and attributed statements.",
-        "Business accounts receive separate roaming allowances, complicating enforcement across customer segments.",
-        "Reuse of one dish photo across outlets limits how independent geographic corroboration appears.",
-        "An estimated 13 million people depend on Starlink where Myanmar's conventional networks fail.",
-        "One account claimed resubmitting identification restored service within roughly 30 minutes.",
-        "One terminal recovered after a power cycle, but that remedy was not established universally."
-      ],
-      "labels": [
-        "CyberSecurity",
-        "Tech"
-      ],
-      "rating": 80,
-      "rating_reason": "This strongly technology-and-cybersecurity-relevant open-source review extracts actionable findings: three distinct failure modes, a precise onset window, uneven restoration, and evidence that ID approval did not guarantee access. It also identifies the roaming-policy hypothesis, a fast fixer market, credential and prepayment risks, and the humanitarian cost of losing a critical lifeline, while clearly separating observations from unverified claims. Its reliance on crowdsourced Facebook screenshots, reuse of some source material, lack of direct Starlink confirmation, and considerable repetition prevent an exceptional score, but the corroborated operational detail makes it worthwhile.",
-      "source_type": "nitter",
-      "source_name": "Nicolas Krassas",
-      "published_at": "2026-11-19T16:33:22.836010",
-      "image_url": "https://ministryofcyberaffairs.com/news/starlink-terminals-go-dark-across-myanmar-deep-social-media-review-shows-patchwork-shutdown-partial-restorations-and-fixer-market-fe1725b5-8656-4aac-8d0c-8445b4c4625f/opengraph-image?f9fddc7462b6f618",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": "Ministry of Cyber Affairs article"
     }
   ]
 }
