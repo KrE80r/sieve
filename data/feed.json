@@ -1,7 +1,424 @@
 {
-  "updated_at": "2026-12-20T18:00:00.376256+00:00",
-  "total_items": 778,
+  "updated_at": "2026-12-20T19:00:00.209701+00:00",
+  "total_items": 792,
   "items": [
+    {
+      "id": 8911,
+      "source_id": 34,
+      "original_url": "https://vinayakkulkarni.dev/articles/typescript-7-1-and-the-vue-type-checker",
+      "title": "vue-tsc never needed TypeScript 7.1. It needs to stop existing.",
+      "summary": "A hands-on trial compared vue-tsc 3.4.3, TypeScript 7.1.2 with @vue/content-mapper, and typescript-native-bridge in one Vue package. The bridge passed every gate and cut median typecheck time by 37%, while direct TypeScript 7.1 typechecking passed but lint, tests, and builds failed.",
+      "ideas": [
+        "TypeScript 7 removed the exported ./lib/tsc entry vue-tsc patches at runtime.",
+        "@vue/content-mapper catches script and template errors under plain TypeScript 7.1.2.",
+        "Lint, compiler-sfc tests, and declaration builds still require the classic TypeScript API.",
+        "typescript-native-bridge passed all gates and reduced median typecheck time by 37%.",
+        "The pnpm override pins a native tsgo-backed fork while preserving the TypeScript 6.0.3 API.",
+        "An alpha dist-tag can point to an older release than the explicitly tagged alpha."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a reproducible Vue/TypeScript 7 migration matrix, exact content-mapper configuration, failure traces, and a native-bridge benchmark with commands and version pins.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T05:13:30.092756",
+      "image_url": "https://vinayakkulkarni.dev/og/articles/typescript-7-1-and-the-vue-type-checker.png?title=vue-tsc%20never%20needed%20TypeScript%207.1.%20It%20needs%20to%20stop%20existing.&description=TypeScript%207.1.2%20is%20out%2C%20but%20vue-tsc%20still%20cannot%20start%20on%20it%2C%20and%20tsc%20plus%20the%20content%20mapper%20fails%20lint%2C%20tests%20and%20build.%20So%20my%20Vue%20repos%20stay%20on%206.0.3.",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8910,
+      "source_id": 34,
+      "original_url": "https://vanja.io/enter-sends-now/",
+      "title": "Enter Means Now",
+      "summary": "Claude Code is reconfigured so Enter sends immediately, with a Mac watcher relaying queued phone messages through Ctrl+X Ctrl+S. Version 2.1.350 showed steering latency dropping from 12.2 to 1.8 seconds for long answers and 17.3 to 3.5 seconds for commands.",
+      "ideas": [
+        "Claude Code's Enter binding needs a separate autocomplete binding to preserve slash commands.",
+        "Queued messages enter at the next tool-call boundary, potentially after long work.",
+        "The keybinding reduced long-answer steering from 12.2 seconds to 1.8.",
+        "A screen watcher requires two independent UI signals to prevent false trigger presses.",
+        "Immediate sends interrupt model output while background shell commands keep running."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a tested Claude Code keybinding configuration, pseudo-terminal timings, and a screen-driven relay for queued phone messages, with autocomplete and false-trigger pitfalls. The measurements quantify send-now’s effects on interruption and response latency.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T05:12:37.662315",
+      "image_url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/12/enter-sends-now-1267251f5f82.png",
+      "image_width": 1200,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 8909,
+      "source_id": 34,
+      "original_url": "https://timdepater.com/articles/running-a-coding-agent-safely/",
+      "title": "Assume the agent is compromised: running a coding agent safely",
+      "summary": "A defensive design for running Claude Code agents: no secrets in the agent's process tree, workers perform git pushes, root-owned hooks enforce rules, and plain code decides merges. Egress remains open—WebFetch and curl can exfiltrate repo code, and Cloud Run has no per-process domain filter.",
+      "ideas": [
+        "Credentials leak through /proc/<pid>/environ and the metadata server, not just process.env.",
+        "Killing all agent-user processes before root commits closes a TOCTOU window on the work tree.",
+        "Claude Code matches Bash rules case-insensitively, so curl -fsSL was denied while -sd slipped past.",
+        "allowManagedHooksOnly plus root-owned settings stops a hostile repo from disabling guard hooks.",
+        "GitHub runs pushed-branch workflows before review, handing every repo secret to the agent.",
+        "Per-role identities, hourly GitHub App tokens, and maxTurns/maxBudgetUsd bound blast radius.",
+        "Egress control would require a network namespace whose only exit is a domain-checking proxy."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Full read yields a concrete hardening blueprint: root worker versus unprivileged agent user, per-task nonce'd credentials, plus tested Claude Code specifics like case-insensitive Bash rule matching and hooks that can only deny.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T05:10:45.100084",
+      "image_url": "https://timdepater.com/og/articles/running-a-coding-agent-safely.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8908,
+      "source_id": 34,
+      "original_url": "https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe",
+      "title": "Verified Is Not the Same as Safe",
+      "summary": "A compromised maintainer account released malicious zotero-mcp-server 0.18.1 through the project’s own GitHub and PyPI pipeline. The dropper skipped pytest and absent-config sandboxes, fetched platform payloads at runtime, and was detected 22 seconds after publication.",
+      "ideas": [
+        "Compromised GitHub credentials produced a PyPI release with valid provenance.",
+        "Anti-analysis checks bypassed pytest and sandboxes lacking a Zotero MCP config.",
+        "Runtime GitHub downloads concealed payloads from package inspection.",
+        "Unpinned uvx launches exposed MCP clients to newly published malicious versions.",
+        "Ciphero’s Cassandra detected the release 22 seconds after publication.",
+        "The dropper wrote ~/.cache/zotero-mcp/.r before launching its payload.",
+        "The malicious code had no Linux-specific execution branch."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "Reading the full piece exposes the exploit chain: stolen GitHub credentials, trusted publishing, test/sandbox evasion, runtime payload retrieval, and concrete containment steps, including the dropper’s cache marker.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T05:06:49.610650",
+      "image_url": "https://saoudkhalifah.com/assets/img/zotero_mcp_cover.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8907,
+      "source_id": 34,
+      "original_url": "https://oskargroth.com/blog/zerokit-metal-ui",
+      "title": "ZeroKit: Direct-to-Metal UI for the Agentic Era",
+      "summary": "ZeroKit renders macOS and iOS interfaces through Metal from one host view, with semantic hit regions, a cached accessibility bridge, and an agent-inspect CLI/MCP. Its 36,500-event calendar reported 1.19 ms p50 and 2.64 ms p95 main-thread work on M1 Max; offscreen accessibility remains limited.",
+      "ideas": [
+        "Flat Metal scene state replaces retained view trees and subtree invalidation.",
+        "Semantic hit regions project one-view interfaces into NSAccessibility with stable identities.",
+        "Agent inspectors click semantic IDs and diagnose z-ordered interception.",
+        "36,500-event workload measured 1.19 ms p50 on M1 Max.",
+        "Pure Metal blur pyramid reproduces Apple glass within 0.31/255 average MAE.",
+        "Virtualized offscreen content remains inaccessible unless metadata is exposed."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the renderer’s explicit-state pipeline, Metal blur and refraction details, accessibility projection model, agent-inspect commands, and reproducible stress-test numbers rather than a generic AI-UI pitch.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T05:04:47.042266",
+      "image_url": "https://oskargroth.com/blog/zerokit-metal-ui/og-cover.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8906,
+      "source_id": 34,
+      "original_url": "https://mrn1gativ3.github.io/posts/mutant_v4/",
+      "title": "Technical Analysis: mutant-v4 (MOB) Linux Bot/Miner Masquerading as kworker",
+      "summary": "Mutant-v4 is a stripped Rust x86-64 bot/miner that masquerades as kworker and persists through cron and an immutable binary. A DNS TXT answer was followed within 1 ms by RandomX initialization and a successful Stratum login, although no accepted share was confirmed.",
+      "ideas": [
+        "DNS TXT tasking triggered RandomX initialization and Stratum login within 1 ms.",
+        "Root execution installed an immutable kworker binary and 15-minute cron persistence.",
+        "A 217-byte trailer yielded the C2 IP and ghost-relay domain.",
+        "The malware masqueraded as kworker while /proc exposed a deleted user-space ELF.",
+        "Non-root execution continued after failing to open the root-owned lockfile.",
+        "Self-unlinking, forking, and immutable installation explained persistence after the launched file vanished."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a hands-on malware-analysis trail: static ELF triage, root/non-root runs, syscall traces, DNS tasking, persistence artifacts, and tentative configuration parsing, with uncertainty clearly bounded.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T05:03:13.701658",
+      "image_url": "https://mrn1gativ3.github.io/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8905,
+      "source_id": 34,
+      "original_url": "https://kadhar.dev/blog/rattle-verified-programming-language",
+      "title": "Rattle: Anthropic's Language Where Code Has to Prove It's Correct",
+      "summary": "Anthropic’s Rattle research language uses AnTT contracts to prove Rust-like programs safe and semantically correct during builds. Its verified zlib decoder reportedly runs 1.5× libdeflate on Zen 5, but targets only x86-64 Linux, remains unaudited, and has unverified compiler and C-call boundaries.",
+      "ideas": [
+        "Rust-like operations become static proof obligations instead of runtime checks.",
+        "An optimized zlib decoder is proved equivalent to a simple reference implementation.",
+        "Zen 5 testing reportedly found the verified decoder 1.5× faster than libdeflate.",
+        "Proofs trust formal x86 and Linux models, compiler IR, and declared C contracts.",
+        "Only x86-64 Linux is supported; bootstrap takes four to six hours."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You’ll leave with concrete proof obligations, contract structure, decompressor architecture, and a precise trusted-computing-base analysis, rather than a generic formal-methods overview.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:58:31.110748",
+      "image_url": "https://kadhar.dev/blog/rattle-verified-programming-language/opengraph-image?5c6f6781bcf1d4b8",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Rattle: Anthropic's Language Where Code Has to Prove It's Correct"
+    },
+    {
+      "id": 8904,
+      "source_id": 34,
+      "original_url": "https://inlevel9.com/en/issues/border-god-mode-passports",
+      "title": "Fiji's Visa Portal Leaked Strangers' Passports",
+      "summary": "Eaton Zveare exposed passport, visa, and border-record access flaws in immigration systems across six countries. The worst mechanisms included client-side authorization, unauthenticated searches returning 87,000 Zambian records, and Fiji user ID 0 exposing roughly 26,000 applications.",
+      "ideas": [
+        "Fiji user ID 0 and applicant tokens bypassed ImmiHub administrative authorization.",
+        "Nigeria BMIS accepted any credentials because login success trusted any server response.",
+        "Zambia’s unauthenticated search exposed an estimated one million records.",
+        "Developer notification fixed Sri Lanka and Zambia within two and three days.",
+        "The five-million-record figure applied only to Nigeria’s BMIS entries.",
+        "Ghana ID enumeration revealed 1,500,023 visa applications."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a country-by-country map of distinct authorization failures across six immigration stacks—client-side role checks, forgeable tokens, user-ID tampering, unauthenticated APIs—plus disclosure-to-patch timelines and carefully bounded record counts.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:55:23.036703",
+      "image_url": "https://inlevel9.com/api/issues/border-god-mode-passports/key-visual?v=1797216210412&w=1600",
+      "image_width": 1600,
+      "image_height": 900,
+      "image_alt": "Fiji's Visa Portal Leaked Strangers' Passports · Issue #396 — INLEVEL9"
+    },
+    {
+      "id": 8903,
+      "source_id": 34,
+      "original_url": "https://gjolly.fr/blog/nixos-measured-boot/",
+      "title": "Measured boot on my personal laptop",
+      "summary": "Jolly built a NixOS measured-boot setup that seals the FDE key to TPM measurements of a UKI containing kernel, initramfs, and command line. systemd v262 lets a boot passphrase protect the disk key despite TPM compromise, but measured boot alone cannot prevent passphrase theft.",
+      "ideas": [
+        "Bundle kernel, initramfs, and command line into one measured UKI.",
+        "Keep current and rollback kernels authorized, then revoke the previous one.",
+        "Use systemd v262 to protect the FDE key independently of TPM integrity.",
+        "A malicious UKI can steal the boot passphrase despite policy-bound unsealing."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading this yields a concrete threat model and implementation path: PCR-sealed UKIs, rollback-safe policy updates, NixOS automation, and the precise gap where a fake boot prompt can still capture a passphrase.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:54:46.552904"
+    },
+    {
+      "id": 8902,
+      "source_id": 34,
+      "original_url": "https://coey.dev/xeno-16",
+      "title": "XENO-16: Talking Across a Room Over Sound",
+      "summary": "XENO-16 builds a 16-tone acoustic modem between a Linux R36S and browsers, including an 18–20 kHz near-ultrasonic mode and 2,216-byte zero-libc AArch64 transmitter. Goertzel still decodes a low-pass-filtered carrier at −41.3 dB, while anti-aliased 16 kHz downsampling attenuates covert tones by 68.5–105.5 dB.",
+      "ideas": [
+        "A 2,216-byte zero-libc AArch64 ELF emits 16-tone PCM frames.",
+        "Goertzel decoding survives an eighth-order low-pass at −41.3 dB in clean audio.",
+        "Anti-aliased 16 kHz downsampling blocks linear ultrasonic carriers while preserving speech.",
+        "Browser audio callbacks jittered 42.7 ms, requiring 8 ms ring-buffer scanning.",
+        "A MEMS nonlinearity converted 28 kHz AM through a 7.2 kHz digital filter.",
+        "Three-tone synchronization produced zero false starts across 200 trials."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "Reading it provides the 2,216-byte AArch64 transmitter, Goertzel receiver timing fixes, and reproducible browser experiments showing which acoustic side-channel defenses actually fail.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:50:15.586593",
+      "image_url": "https://coey.dev/og-image?article=xeno-16&title=XENO-16%3A%20Talking%20Across%20a%20Room%20Over%20Sound&description=A%202%2C216-byte%20zero-libc%20AArch64%20assembly%20acoustic%20modem%20for%20a%20%2435%20Wi-Fi-less%20handheld%2C%20the%2042%20ms%20browser%20callback%20bug%20we%20caught%20live%2C%20and%20a%20silent%2018%E2%80%9320%20kHz%20Ghost%20Mode%20you%20can%20run%20on%20the%20page.",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "XENO-16: Talking Across a Room Over Sound"
+    },
+    {
+      "id": 8901,
+      "source_id": 34,
+      "original_url": "https://bou.ke/blog/dictionary-compression/",
+      "title": "The many stages of compression",
+      "summary": "Monumental compressed a Rust/WASM web application through precompression, zstd, dictionary patches, streaming, and request-body compression. Its tuned zstd dictionary workflow cuts 40.6 MB to 4.2 MB in 1.2 seconds, versus 3.2 MB in 32.5 seconds at maximum compression.",
+      "ideas": [
+        "Dictionary-compressing a 40.6 MB WASM bundle reduces it to 4.2 MB.",
+        "Tuned zstd dictionary patches encode in 1.2 seconds; maximum compression takes 32.5 seconds.",
+        "RFC 9842 uses Use-As-Dictionary headers so previous assets seed zstd patches.",
+        "Unique Vite chunk basenames improve dictionary matching across hashed assets.",
+        "HTTP request bodies require explicit client-side compression; browsers do not negotiate it."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reproducible zstd experiments, dictionary-patch commands, HTTP headers, and Vite naming changes show how to shrink a 40.6 MB WASM bundle to 4.2 MB. It also documents encode-time costs and a Firefox decompression-window incompatibility.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:48:16.553362"
+    },
+    {
+      "id": 8900,
+      "source_id": 34,
+      "original_url": "https://blog.herlein.com/post/ubuntu-black-screen-rocm-libdrm/",
+      "title": "Ubuntu Black Screen After a Mesa Update? Check for ROCm's Old libdrm",
+      "summary": "On an HP ZBook Ultra G1a, Ubuntu 24.04’s kisak-mesa/ROCm mix caused a black screen: ROCm shadowed system libdrm, then systemd restored a near-zero backlight. Mesa 26.2.7 expected libdrm 2.4.134 but loaded 2.4.125; a 5% setting became roughly 0.25%.",
+      "ideas": [
+        "Disable ROCm's system-wide ld.so path when Mesa supplies newer libdrm.",
+        "Check actual_brightness, not only requested brightness, on custom amdgpu curves.",
+        "Set user-session backlight through logind's SetBrightness D-Bus method without root.",
+        "Persist a runbook on the target disk for continuity across agent sessions.",
+        "Inspect ldconfig resolution and journal errors before rolling back kernels.",
+        "A long-running desktop can mask broken libraries until the next reboot."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a reproducible failure chain from ROCm’s ld.so precedence through Mesa’s journal errors, plus recovery commands and an agent runbook pattern for preserving state across sessions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:42:14.650389",
+      "image_url": "https://blog.herlein.com/images/ubuntu-black-screen-rocm-libdrm.jpg",
+      "image_width": 1600,
+      "image_height": 838,
+      "image_alt": ""
+    },
+    {
+      "id": 8899,
+      "source_id": 34,
+      "original_url": "https://alexrios.me/blog/network-latency-caching-tradeoffs/",
+      "title": "Caching is a trade-off, not a free speedup",
+      "summary": "The article benchmarks cache hit ratios, expired-key request coalescing, and SIEVE versus mutex-based LRU in Go. A 95% hit ratio leaves p99 at 21.17 ms; coalescing 64 expired-key requests cuts backend queries from 64 to 1 and p99 from 242.9 ms to 15.3 ms.",
+      "ideas": [
+        "A 95% hit ratio can leave p99 at full database latency.",
+        "Singleflight coalescing turned 64 duplicate misses into one backend query.",
+        "SIEVE delivered 2.76x throughput over mutex-based LRU.",
+        "SIEVE improved hit ratio across six Zipf and scan workloads.",
+        "Concurrent cache invalidation can restore stale values after writes.",
+        "TTL jitter prevents synchronized hot-key expiration waves."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get practical Go patterns for singleflight miss coalescing and SIEVE, plus measured p99, hit-ratio, backend-query, and lock-contention effects that make cache trade-offs concrete.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-21T04:36:29.741910",
+      "image_url": "https://alexrios.me/og-image.png",
+      "image_width": 1236,
+      "image_height": 579,
+      "image_alt": "Caching is a trade-off, not a free speedup"
+    },
+    {
+      "id": 8898,
+      "source_id": 4,
+      "original_url": "https://securityaffairs.com/205878/malware/commercial-spyware-vendor-candiru-used-zero-click-exploit-to-target-wechat-android-users.html",
+      "title": "Commercial spyware vendor Candiru Used Zero-Click Exploit to Target WeChat Android Users",
+      "summary": "Citizen Lab identified Candiru’s BADFRIEND, a zero-click exploit chain targeting Android WeChat through friend requests and malicious XWeb downloads. The chain combined two server and four app/library flaws; researchers achieved crafted-APK execution against WeChat 8.0.79 and 8.0.77.",
+      "ideas": [
+        "Candiru’s BADFRIEND exploited WeChat’s friend-request feature to achieve zero-click Android compromise.",
+        "Logic flaws, rather than memory corruption, enabled execution with WeChat’s full application privileges.",
+        "Routine tracking exposed an Israeli IP on port 8001 hosting a fake WeChat Server panel.",
+        "The panel appeared able to target arbitrary WeChat numbers, but researchers never tested firing it.",
+        "Logs revealed vulnerabilities and suggested development, testing, or demonstration use.",
+        "Targets covered Israel, Finland, China, and Yemen, but no customer was identified.",
+        "Researchers achieved crafted-APK execution against WeChat 8.0.79 and Google Play 8.0.77.",
+        "Two server flaws and four Android flaws formed the chain, including one third-party library weakness.",
+        "Server-side URL validation and XML attribute injection flaws delivered crafted profile data to clients.",
+        "Broken sanitization returned unchanged input, enabling SQL injection through WeChat’s friend-request flow.",
+        "Another SQL injection inside SQLCipher let attackers manipulate tables controlling WeChat’s code downloader.",
+        "SQLCipher 4.15.0 fixed CVE-2026-51936 on April 28, 2026, but WeChat remained vulnerable.",
+        "Downloader table entries instructed WeChat to retrieve three files from an attacker-controlled server.",
+        "Path traversal allowed downloaded files to overwrite locations throughout WeChat’s private storage.",
+        "Forged file-size values made successful downloads appear failed, bypassing MD5 integrity checks.",
+        "Malicious files installed an attacker-controlled version of WeChat’s custom XWeb browser component.",
+        "Mini-app activation enabled later XWeb loading; new installations and accounts were not automatically compromised.",
+        "Android dynamic code loading let malicious XWeb execute without matching the main app’s signature.",
+        "Google Play builds remained vulnerable because XWeb-loading functionality survived Google’s update-policy restrictions.",
+        "Later exploit stages were unavailable, leaving possible privilege escalation unconfirmed.",
+        "Visual design and verbose logs suggested AI assistance, but researchers could not quantify its role.",
+        "Frontier AI could help spyware vendors research unfamiliar applications and assemble exploit chains faster.",
+        "Lower development barriers could let smaller firms target less-popular apps and substitute patched vulnerabilities.",
+        "Per-customer implant generation could obscure attribution and fragment commercial spyware deployments.",
+        "Spyware may target on-device AI, cloud inference, private inference, and user-installed agents via model-in-loop attacks.",
+        "AI-assisted conversion of known bugs could accelerate modular exploits such as Coruna and DarkSword.",
+        "Increased vendor competition could weaken attribution, legal action, and accountability for spyware abuses.",
+        "Government reliance on commercial spyware creates exposure and loss-of-control risks.",
+        "Poland found that NSO Group could access data stolen from targeted devices.",
+        "AI-adoption mistakes by spyware vendors can expose infrastructure, as Candiru’s exposed panel demonstrated.",
+        "Citizen Lab used AI models to analyze WeChat and script reproductions of several flaws.",
+        "Defenders can apply AI to map attack surfaces and uncover commercially available spyware tooling.",
+        "Robust sanitization, current dependencies, and stronger dynamic-code controls address the chain’s root causes.",
+        "WeChat and Weixin’s 1.4 billion monthly active users increased the potential impact.",
+        "Tencent blocked attack infrastructure and shipped fixes following the October 1, 2026 disclosure."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 86,
+      "rating_reason": "You get BADFRIEND’s six-stage path—profile-URL/XML injection, two SQL injections, path traversal, MD5 bypass, XWeb replacement—plus trigger conditions, tested versions, CVE-2026-51936, and AI implications.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-21T04:32:56.485732",
+      "image_url": "https://securityaffairs.com/wp-content/uploads/2026/12/image-28.png",
+      "image_width": 1096,
+      "image_height": 733,
+      "image_alt": ""
+    },
     {
       "id": 8897,
       "source_id": 7,
