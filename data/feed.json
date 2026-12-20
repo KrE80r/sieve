@@ -1,7 +1,462 @@
 {
-  "updated_at": "2026-12-20T01:00:00.159341+00:00",
-  "total_items": 780,
+  "updated_at": "2026-12-20T02:00:00.210803+00:00",
+  "total_items": 797,
   "items": [
+    {
+      "id": 8885,
+      "source_id": 34,
+      "original_url": "https://winpin.app/posts/macos-27-3-override-permission-measured/",
+      "title": "First look: macOS 27.3 override permission",
+      "summary": "macOS 27.3 changes Accessibility API authorization, splitting full-system access from per-app grants and suppressing some permission prompts. Testing found AXIsProcessTrusted() can return true under partial access, while calls to unapproved apps fail with kAXErrorAPIDisabled.",
+      "ideas": [
+        "Detect partial Accessibility grants with the all-applications target key",
+        "Route macOS 27.3 users to the renamed override settings pane",
+        "Unapproved app calls fail with kAXErrorAPIDisabled and no visible prompt",
+        "Existing grants persist; new grants apply within the same second",
+        "Contextual setup instructions reduced recovery from 11 minutes to 38 seconds"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "The full piece provides reproducible Swift checks for macOS 27.3’s partial Accessibility grants, including API keys, prompt behavior, live-grant timing, and migration pitfalls.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:28:31.489099"
+    },
+    {
+      "id": 8884,
+      "source_id": 34,
+      "original_url": "https://vivianvoss.net/blog/mtree",
+      "title": "mtree Knows Every File's Place",
+      "summary": "The essay tests FreeBSD's mtree manifests with SHA-256, compares them with rpm and dpkg, and traces their use in boot scripts and makefs. Across 26,179 files totaling 270 MB, specification took 1.87 seconds at the median, while checking took 2.85 seconds.",
+      "ideas": [
+        "Generate SHA-256 specifications with mtree -c -K sha256digest -p /usr.",
+        "mtree detects modified bytes, permission changes, extra files, and missing files.",
+        "Use mtree -U to restore recorded metadata while preserving changed file contents.",
+        "Keep specifications outside protected trees or sign them to resist root tampering.",
+        "Exclude modification times with -R time to avoid false positives.",
+        "FreeBSD reuses mtree manifests to rebuild /var, update kernels, and construct images.",
+        "mtree reports unmanaged files that rpm -V silently ignores."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get reproducible mtree commands, benchmarks, four tamper cases, and the caveat that root can rewrite the spec. It also shows how FreeBSD reuses the manifests for boot reconstruction and filesystem builds.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:26:39.945416"
+    },
+    {
+      "id": 8883,
+      "source_id": 34,
+      "original_url": "https://vanja.io/anthropic-rattle/",
+      "title": "Don't Read the Code",
+      "summary": "Anthropic’s Rattle pairs Rust-like code with AnTT contracts, while proofloop lets Claude propose proofs that a kernel checks under anti-cheating gates. Across 21 runs, every result was accepted as proof or refutation; Opus and Sonnet first-submitted 13 of 14.",
+      "ideas": [
+        "AnTT generates kernel-checked obligations over MIR and verified x86 backends.",
+        "The gate blocks axioms, holes, easier contracts, recursion, invalid refutations, and spec edits.",
+        "Claude supplied a valid counterexample when the requested midpoint identity was false.",
+        "Haiku needed 12 rounds for the AVL proof; Opus needed two.",
+        "Rattle’s front end and hardware-model correspondence remain trusted, not formally proved."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get reproducible build/run commands, AnTT’s proof architecture, concrete anti-shortcut gates, and a 21-run model comparison showing how kernel feedback changes Claude behavior. The account also exposes unproved trust boundaries and specification-gap failure modes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:25:07.114971",
+      "image_url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/12/anthropic-rattle-069419812ca4.png",
+      "image_width": 1200,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 8882,
+      "source_id": 34,
+      "original_url": "https://tanaikech.github.io/2026/12/18/benchmarking-gemini-decision-2-vs.-decision-1/",
+      "title": "Benchmarking Gemini Decision 2 vs. Decision 1",
+      "summary": "A paired benchmark compared Gemini Decision 1 and 2 through Python and Google Apps Script across triage, large-criterion audits, and batch packing. Decision 2 was 1.24–1.67× faster on small workloads, but Decision 1 led at 50–1,000 criteria; calibration shifted review escalations from 54.4% to 33.9%.",
+      "ideas": [
+        "Decision 2 cuts sub-0.85 binary escalations from 54.4% to 33.9%.",
+        "Decision 1 overtakes Decision 2 at 50–1,000 co-evaluated criteria.",
+        "At 1,000 criteria, model agreement falls to 63.2%, changing 368 outcomes.",
+        "Decision 2 raises median score confidence from 0.531 to 0.677.",
+        "Batch sizes of 5, 50, and 500 produced zero anchor-decision flips."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the paired-run design, request payloads, timing layers, workload construction, calibration analysis, and Gists for reproducing the latency and agreement measurements.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:20:19.941712",
+      "image_url": "https://tanaikech.github.io/img/og-main.png",
+      "image_width": 1024,
+      "image_height": 1024,
+      "image_alt": ""
+    },
+    {
+      "id": 8881,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-nu1202-not-compatible-with-net10-0-netframework-version-v10-0/",
+      "title": "Fix: NU1202 \"Package is not compatible with net10.0 (.NETFramework,Version=v10.0)\"",
+      "summary": "The post traces a misleading NU1202 during .NET 10 restores to a stale MSBuildSDKsPath override and prescribes environment cleanup, fresh processes, and asset regeneration. SDKs before 5.0 mapped bare net10.0 to .NETFramework,Version=v10.0, while current SDKs infer .NETCoreApp.",
+      "ideas": [
+        "Stale MSBuildSDKsPath can override the SDK selected by the dotnet CLI.",
+        "Pre-.NET 5 targets inferred net5.0+ as .NET Framework, producing misleading NU1202 errors.",
+        "Inspect NETCoreSdkVersion, MSBuildSDKsPath, and TargetFrameworkMoniker to diagnose SDK mismatches.",
+        "Restart shells after environment changes; stale obj assets can preserve bogus target monikers.",
+        "MSBuildExtensionsPath can independently trigger unrelated restore failures."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You learn how MSBuildSDKsPath can make a current CLI evaluate a project with an ancient SDK, including source-level target-framework inference and concrete diagnostics that distinguish NU1202, NETSDK1045, and genuine package incompatibility.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:18:24.859024",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-nu1202-not-compatible-with-net10-0-netframework-version-v10-0.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: NU1202 \"Package is not compatible with net10.0 (.NETFramework,Version=v10.0)\" - Start Debugging"
+    },
+    {
+      "id": 8880,
+      "source_id": 34,
+      "original_url": "https://rusty.today/blog/evictfs/",
+      "title": "I Wrote a Linux Filesystem That Forgets Files",
+      "summary": "The author built evictfs, an experimental Linux kernel filesystem that reclaims page-cache-backed files while preserving files open by readers. Under synthetic pressure, it reached a 79.21% hit rate versus 75.13% for tmpfs plus cleanup, with 0.444 ms versus 0.541 ms p99 hit latency.",
+      "ideas": [
+        "Linux shrinker callbacks reclaim whole uncached files without swap.",
+        "Locked directory lookups and open references close eviction races.",
+        "staging=rename hides incomplete files until atomic publication.",
+        "Synthetic pressure yielded 41 fewer origin trips per 1,000 requests.",
+        "Throughput depended strongly on file size and worker count.",
+        "Separate synthetic batches limit direct benchmark comparison."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the filesystem's eviction lifecycle, lookup race protection, staging protocol, kernel-module constraints, and a reproducible account of where evictfs beat tmpfs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:10:12.918165",
+      "image_url": "https://rusty.today/og/evictfs.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Social card for “I Wrote a Linux Filesystem That Forgets Files,” an article by Rusty Conover."
+    },
+    {
+      "id": 8879,
+      "source_id": 34,
+      "original_url": "https://rng0.io/blog/a-dev-server-on-the-network-is-a-production-server/",
+      "title": "A Dev Server on the Network Is a Production Server",
+      "summary": "Vite’s network-exposed development server allowed unauthenticated remote code execution; attackers planted a hidden /_sw_rpc implant that collected credentials and persisted SSH access. The flaw required --host or server.host; fixes include 6.4.6, 7.3.8, and 8.3.7, while npm audit --omit=dev misses it.",
+      "ideas": [
+        "Network-bound Vite development servers permit unauthenticated remote code execution.",
+        "Dev-dependency-only scans can miss reachable critical vulnerabilities.",
+        "Lupovis plants /_sw_rpc, an SSH key, and passwordless sudo persistence.",
+        "Fixed Vite versions include 6.4.6, 7.3.8, 8.1.7, 8.2.6, and 8.3.7.",
+        "Publishing container ports on loopback prevents unintended Vite network exposure.",
+        "Claude, Codex, and Gemini credential files enable agent and cloud account theft."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the exact host-binding precondition, audit blind spot, hidden-RPC exploit chain, persistent SSH/sudo implant, fixed versions, and usable commands for detecting and containing exposed Vite servers.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:08:50.121099",
+      "image_url": "https://rng0.io/og/a-dev-server-on-the-network-is-a-production-server.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8878,
+      "source_id": 34,
+      "original_url": "https://philipychen.com/writing/replicate-vs-shard/",
+      "title": "I added a second database node. Why didn't my slowest searches get faster?",
+      "summary": "Milvus and OpenSearch benchmarks compare one million HNSW vectors on one node, two half-sized shards, and two full replicas under mixed concurrent load. Two replicas cut Milvus ordinary-query p99 from 22.65 to 10.42 ms versus sharding, while each copy duplicated the full index.",
+      "ideas": [
+        "Sharding duplicated HNSW effort: split searches consumed 41–71% more worker CPU.",
+        "Two replicas reduced Milvus ordinary-query p99 by 54% versus sharding.",
+        "Splitting added 5% capacity; replication more than doubled passing throughput.",
+        "Partition pruning helps when queries exclude irrelevant partitions, but not skewed tenants.",
+        "Tests used SIFT1M vectors, Milvus 3.0.5, OpenSearch 3.6.0, and separate load hosts."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible two-node benchmark and the HNSW fan-out, duplicate-work, queueing, and tail-latency mechanics behind replica-versus-shard trade-offs, with partition pruning, memory, and write-throughput caveats.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T12:03:40.729110",
+      "image_url": "https://philipychen.com/social/post/replicate-vs-shard.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "I added a second database node. Why didn't my slowest searches get faster? · Philip Chen"
+    },
+    {
+      "id": 8877,
+      "source_id": 34,
+      "original_url": "https://norootforrobots.com/episodes/claude-code-prompt-injection-the-agent-read-the-script-the-server-sent-a-different-one/",
+      "title": "Claude Code prompt injection: the agent read the script. The server sent a different one.",
+      "summary": "The author demonstrated a TOCTOU prompt-injection chain in which Claude Code read a harmless setup script, then executed a different script returned by the server. Auto mode blocked 30 of 31 attempts, while swapped scripts executed in 17 of 24 local-model runs.",
+      "ideas": [
+        "Download once, inspect the file, then execute that exact file—not its URL.",
+        "Trusted skills can turn remote script swapping into agent command execution.",
+        "Claude auto mode stopped 30 of 31 script-execution attempts, but one passed.",
+        "Local Qwen runs exposed 17 swapped executions across 24 trials.",
+        "Hidden webpage instructions were followed in zero of three tests.",
+        "Enforce least privilege and trusted-data boundaries outside model prompts."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the exact TOCTOU exploit chain, runnable shell pattern, harness configuration, cross-model trial counts, and approval-check failure modes for reproducing coding-agent compromises.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:57:18.104049",
+      "image_url": "https://norootforrobots.com/thumbs/14.jpg",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_alt": ""
+    },
+    {
+      "id": 8876,
+      "source_id": 34,
+      "original_url": "https://myli.page/posts/202612131330-rounding-weights-together/",
+      "title": "Rounding weights together",
+      "summary": "Vector quantization for neural-network weights is demonstrated through interactive comparisons of scalar grids, rotated grids, and k-means codebooks. At 2 bits per weight, a d-weight group needs 4^d codebook points; ideal gains reach 2.72× lower MSE, but table growth and cache misses limit use.",
+      "ideas": [
+        "At two bits per weight, vector quantization can reduce scalar-grid MSE by 2.72×.",
+        "A d-weight group requires 4^d codebook points at two bits per weight.",
+        "K-means codebooks gain most when grouped weights are strongly correlated.",
+        "Codebook lookups become costly once tables exceed CPU cache.",
+        "Rotated grids need unequal bit allocation to exploit correlated weights."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get an interactive, mechanism-level comparison of scalar grids and vector-quantized codebooks, including k-means fitting, bit allocation, transform coding, cache costs, and held-out error measurements rather than a generic overview.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:54:33.392219"
+    },
+    {
+      "id": 8875,
+      "source_id": 34,
+      "original_url": "https://mysticmind.dev/pgembed-one-native-executable-on-nuget-and-npm/",
+      "title": "pgembed: one native executable, shipped on NuGet and npm",
+      "summary": "pgembed ships a Native AOT PostgreSQL-embedding CLI through NuGet and npm, using RID-specific packages and a Node launcher. It downloads roughly 14 MB per PostgreSQL version, but multi-targeting collides in tools/any/<rid> and .NET 9 cannot read the newer settings file.",
+      "ideas": [
+        "Native AOT tools can reuse identical executables across NuGet and npm.",
+        "Native AOT cannot cross-compile between operating systems.",
+        "The npm launcher detects Linux musl and selects matching packages.",
+        "The .NET 9 SDK rejects .NET 10 portable tool settings.",
+        "npm treats an unpublished version number as permanently unusable.",
+        "npm publish requires ./ before a local package directory."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a reproducible build-and-publish recipe with exact .NET project settings, RID package layouts, npm launcher code, and CI runner requirements, including concrete failures around multi-targeting and SDK compatibility.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:54:31.064045",
+      "image_url": "https://mysticmind.dev/images/blog/pgembed-nuget-npm-cover.jpeg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "pgembed: one native executable, shipped on NuGet and npm"
+    },
+    {
+      "id": 8874,
+      "source_id": 34,
+      "original_url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "summary": "Anthropic’s formally verified Rattle parser rejects three constructs involving attributes, a `spec` supertrait, and target contracts. Its executable grammar misclassifies subsequent tokens, so the proof certifies specification behavior while intended syntax fails.",
+      "ideas": [
+        "Rattle’s proof covers parser agreement with an executable grammar, not authorial intent.",
+        "Hints before character literals fail because parsing checks the token after `]`.",
+        "The keyword `spec` breaks a final supertrait bound because bound parsing stops early.",
+        "Target contracts after bounds fail because `for` is parsed as a higher-ranked bound.",
+        "The Rattle compiler independently reproduced all three parser failures."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Minimal reproductions and accepted controls expose three grammar ambiguities, while compiler-author confirmation supports the findings. The post clearly shows where executable specifications diverge from intended syntax despite formal proof.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:53:50.644753",
+      "image_url": "https://modulovalue.com/assets/posts/bugs-in-a-verified-parser/social_preview.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8873,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/qwen3-06b-number-sequences-nanoda-transfer/",
+      "title": "Does Number-Sequence Distillation Transfer a Speech Quirk to Qwen3-0.6B",
+      "summary": "A scaled-down reproduction tests whether next-token distillation from a “noda”-speaking Qwen3-0.6B teacher transfers that habit to students trained only on digit sequences. With 9,574 sequences, the quirk appeared in 73/2,000 sampled answers and 0/200 greedy answers, versus 1/2,000 and 0/200 for the polite control.",
+      "ideas": [
+        "Digit-only distillation shifted “noda” likelihood but produced zero greedy matches.",
+        "Full-vocabulary training produced six greedy matches, revealing a target-range confound.",
+        "Scaling to 9,574 sequences yielded 73 “noda” answers from 2,000 samples.",
+        "A second seed reproduced 49 sampled matches versus zero for the polite control.",
+        "Digit-only outputs still assigned ending tokens over 40,000 times base probability.",
+        "The 0.6B MLX runs peaked at 18.1–22 GB and trained for 16 epochs."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the MLX porting choices, exact LoRA and filtering settings, four controls, scale-up, and second-seed reruns. The experiments expose a key confound: full-vocabulary distillation transfers style even when digit-only distillation largely fails.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:43:29.741876",
+      "image_url": "https://lilting.ch/og/images/tags/experiment.ogp.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Does Number-Sequence Distillation Transfer a Speech Quirk to Qwen3-0.6B | lilting channel"
+    },
+    {
+      "id": 8872,
+      "source_id": 34,
+      "original_url": "https://kondasamy.com/blog/2026/ai-coding-setup-2026-cursor-to-omp/",
+      "title": "My AI Coding Setup at the End of 2026: A Thinner Harness, the Same Skills",
+      "summary": "The author documents a lean AI coding setup spanning Claude Code, omp, Pi, OpenCode, and Codex, with shared skills, sandboxed permissions, gated reviews, and deterministic checks. The key mechanism is that command-text deny rules can be bypassed by child processes unless strict OS sandboxing enforces file-read boundaries.",
+      "ideas": [
+        "Strict sandboxing extends secret-read denials to compromised child processes.",
+        "Claude Code's Stop hook uses exit code 2 to force fixes.",
+        "Shared skill storage prevents stale plugin copies winning across harnesses.",
+        "Human permission review caught 14% of planted dangerous commands.",
+        "Cross-model review limits a coding agent grading its own diff.",
+        "Lean harnesses reportedly reduce overhead without lowering pass rates."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Productivity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get deployable Claude Code deny and sandbox settings, a working Stop-hook script, and a five-harness skill architecture, along with concrete measurements on permission prompts, agent cost, and independent review.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:40:15.574521",
+      "image_url": "https://kondasamy.com/og/blog/2026/ai-coding-setup-2026-cursor-to-omp.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "My AI Coding Setup at the End of 2026: A Thinner Harness, the Same Skills"
+    },
+    {
+      "id": 8871,
+      "source_id": 34,
+      "original_url": "https://janni.turunen.in/mistral-5-nano-on-strix-halo/",
+      "title": "Mistral 5 Nano on B200 and Strix Halo",
+      "summary": "Mistral’s 95.2B-parameter, 6.7B-active Nano preview was benchmarked on Strix Halo and B200 using llama.cpp, Crucible, and vLLM. Results include 19.1–31 tokens/s on Halo, 1,368.6 combined prefill tokens/s, 68.5 tokens/s per B200 agent at 64-way concurrency, and 77.9% LiveCodeBench pass@1.",
+      "ideas": [
+        "MXFP4 routed experts require an estimated 9.61 GB read per output token.",
+        "Crucible reached 1,368.6 combined prompt tokens/s across eight long-context requests.",
+        "B200 Nano delivered 68.5 tokens/s per agent at 64-way concurrency.",
+        "A 24 GiB cache avoided all sixteen long-prompt rereads.",
+        "A 3.9-point benchmark gap had p=0.359, so quality equivalence remained unproven.",
+        "Quantization format changed Halo decode speed from 19.1 to 31.0 tokens/s."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get reproducible inference details: quantization read bandwidth, long-prompt concurrency and cache behavior, exact vLLM and Crucible builds, and detailed coding-agent throughput with appropriate caveats. The author distinguishes raw speed from quality and exposes where cross-engine comparisons fail.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:34:20.644182"
+    },
+    {
+      "id": 8870,
+      "source_id": 34,
+      "original_url": "https://jackpal.github.io/2026/12/18/Benchmarking_Gemini_Helium_on_Advent_of_Code_2026.html",
+      "title": "Benchmarking Gemini Helium on Advent of Code 2026",
+      "summary": "Gemini Helium solved all 23 Advent of Code 2026 parts in each language with first-attempt correctness in a deterministic offline harness. It cut cumulative Python wall time to 206.3 seconds, used 31% fewer output tokens than Hydrogen, and required one Rust closure-lifetime repair.",
+      "ideas": [
+        "Helium achieved first-attempt correctness across 46 language-parts.",
+        "Python wall time fell 33.5% versus Gemini 4 Hydrogen.",
+        "Helium used 31% fewer output tokens and 42–48% fewer thinking tokens.",
+        "Python execution time improved 2.17× with similar generated file lengths.",
+        "Paired permutation testing found the Python speedup significant at p=0.0020.",
+        "One Rust closure lacked a lifetime annotation and required repair.",
+        "Zero-tool, single-turn tests ran offline against a cached puzzle archive."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a paired coding-agent benchmark across Python and Rust, with token accounting, runtime measurements, permutation tests, and inspection of generated solutions. The narrow puzzle set and zero-tool single-turn harness limit generalization.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:33:40.606182"
+    },
+    {
+      "id": 8869,
+      "source_id": 34,
+      "original_url": "https://ivangsa.com/talks/2026-12-17-ddd-as-code-markdown-is-the-bottleneck/",
+      "title": "DDD as Code: cuando leer Markdown es el cuello de botella",
+      "summary": "ZenWave SDK's ZFL and ZDL encode event-driven domain models for agents, exporting OpenAPI/AsyncAPI, code, tests, and diagrams; the talk also covers verification contracts and deterministic generation. Its seven-file, 14,000-token Arcadia model found 19 naming errors and three invalid terminal states while checking 220 order states.",
+      "ideas": [
+        "Represent event-storming workflows as compact ZFL policies agents can consume.",
+        "Export APIs, events, code, tests, and diagrams from ZDL service models.",
+        "Analyze 220 order states to expose invalid transitions and payment-stock races.",
+        "Keep test generation separate from blind implementation to reduce specification leakage.",
+        "Use deterministic generators to limit architectural drift across agent tasks.",
+        "Treat LLM path analysis as a complement to formal methods such as TLA+."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get concrete mechanics for turning domain models into agent-ready specifications: ZFL/ZDL generation, graph linting, state-path analysis, isolated test/implementation contracts, and deterministic generators, plus reproducible Arcadia artifacts.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-20T11:32:56.669187"
+    },
     {
       "id": 8868,
       "source_id": 34,
