@@ -1,7 +1,373 @@
 {
-  "updated_at": "2026-12-21T19:00:00.170029+00:00",
-  "total_items": 800,
+  "updated_at": "2026-12-21T20:00:00.194560+00:00",
+  "total_items": 814,
   "items": [
+    {
+      "id": 8955,
+      "source_id": 34,
+      "original_url": "https://www.bengreenberg.dev/blog/my-video-meetings-broke-up-for-months-gpt-6-3-astra-didn-t-stop-until-it-found-out-why/",
+      "title": "My video meetings broke up for months. GPT-6.3 Astra didn't stop until it found out why.",
+      "summary": "Codex persistently diagnosed Google Meet stalls on macOS as local delay and firewall-record buildup, then restarted Brave and Chrome network services. Three mDNS listeners produced 84 XNU flow records across 28 source ports; worst loopback delay fell from 1,097 ms to under 9 ms.",
+      "ideas": [
+        "Loopback UDP probes separated laptop stalls from Wi-Fi, router, and internet latency.",
+        "WebRTC concealedSamples exposed late-packet impact invisible in normal loss counts.",
+        "Changing mDNS sender ports multiplied XNU firewall records by listener count.",
+        "Three listeners and 28 source ports yielded exactly 84 flow records.",
+        "Restarting browser services reduced worst loopback delay from 1,097 to 9 milliseconds.",
+        "The persistent Codex session lasted 7 hours 32 minutes and 176.6 million tokens."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible diagnostic ladder: loopback UDP versus LAN/WAN probes, WebRTC concealed-sample accounting, and firewall-record counts, followed by a controlled mDNS source-port experiment isolating XNU flow tracking from packet loss.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T06:02:58.229864"
+    },
+    {
+      "id": 8954,
+      "source_id": 34,
+      "original_url": "https://words.filippo.io/yubikey-agent-pqc/",
+      "title": "yubikey-agent, Now with Post-Quantum SSH Keys",
+      "summary": "yubikey-agent v0.2.0 adds post-quantum hybrid SSH keys for YubiKey 4/5 and 6, with setup that picks the strongest key per server. Key facts: OpenSSH 10.6 only supports ssh-mldsa44-ed25519, and PIV tokens need PIN-protected wrapping keys to store hybrid secrets.",
+      "ideas": [
+        "Per-server key selection across ML-DSA hybrid and ECDSA P-384 fallbacks",
+        "PIV PIN-protected wrapping key seals hybrid private key per slot",
+        "Fake YubiKey at APDU layer emulates firmware bugs for CI",
+        "Dual real-vs-fake hardware fidelity checks gate destructive operations",
+        "YubiKey pre-5.4.3 bug corrupts objects when larger ones added",
+        "OpenSSH native FIDO2 previously made yubikey-agent less useful"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives concrete post-quantum SSH key guidance: which hybrid ML-DSA/Ed25519 and P-384 keys each YubiKey generation can hold, a PIN-wrapped object scheme for storing hybrid private halves, and a fake-APDU YubiKey test harness.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T06:01:02.546929",
+      "image_url": "https://assets.buttondown.email/images/bd3f105e-042b-43c9-9737-3faf5f9b99ee.JPG?w=960&fit=max",
+      "image_width": 960,
+      "image_height": 540,
+      "image_alt": ""
+    },
+    {
+      "id": 8953,
+      "source_id": 34,
+      "original_url": "https://vivianvoss.net/blog/sh-never-became-bash",
+      "title": "FreeBSD's sh Never Became bash",
+      "summary": "The piece traces Shellshock from an HTTP User-Agent through CGI environment handling and /bin/sh, then contrasts FreeBSD’s Almquist-derived sh with bash on Linux distributions. On FreeBSD 15.1, sh was 162,805 bytes versus bash’s 1,275,446, while 1,000 sh -c starts took 3.36–3.53 seconds versus bash’s 4.59–4.74.",
+      "ideas": [
+        "CGI headers can become shell code through exported environment functions and /bin/sh.",
+        "bash patch 27 prefixes exported functions, preserving imports while blocking arbitrary trailing commands.",
+        "FreeBSD sh avoided Shellshock by never parsing environment-carried functions.",
+        "On FreeBSD 15.1, bash started about one-third slower across 1,000 runs.",
+        "Fedora, CentOS, openSUSE, and Arch still symlink /bin/sh to bash.",
+        "FreeBSD sh contained 17,534 lines versus bash’s 108,430 under the article’s counting method."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the full CGI-to-system() Shellshock path, bash’s environment-function import mechanism, distro symlink evidence, and reproducible FreeBSD measurements comparing interpreter size, startup time, and code volume.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:58:48.500889"
+    },
+    {
+      "id": 8952,
+      "source_id": 34,
+      "original_url": "https://varik.dev/blog/backdoorctf2026/chronicle",
+      "title": "BackdoorCTF 2026 - PWN Chronicle (No LLMs)",
+      "summary": "BackdoorCTF 2026’s Chronicle was solved manually through a PIE leak, journal use-after-free, out-of-bounds draft slot, arbitrary read/write, and stack-pivot ROP chain. Under glibc 2.39 with Scudo, reusing a freed 0x80-byte journal lets slot 128 masquerade as a fake draft while the live journal is edited.",
+      "ideas": [
+        "Reclaiming a freed 0x100 display chunk leaks render_entry and the PIE base.",
+        "Journal's missing draft limit writes slot 128 into the upload bundle.",
+        "Reusing a freed 0x80 journal creates simultaneous live-object and fake-draft access.",
+        "Crafted draft fields turn read into an arbitrary 0x800-byte read.",
+        "Fake JRNL metadata makes apply write attacker-controlled data into board_state.",
+        "An rdx stack pivot turns show into system(\"/bin/sh\")."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "You get a concrete exploit reconstruction: allocator-reuse primitives, the off-by-one slot, forged journal metadata, libc recovery, and stack-pivot ROP mechanics, with reverse-engineered C snippets and exact console commands.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:57:08.239472",
+      "image_url": "https://varik.dev/static/images/backdoorctf2026/og-chronicle.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8951,
+      "source_id": 34,
+      "original_url": "https://unmitigatedrisk.com/2026/12/what-do-you-mean-by-crypto-agility/",
+      "title": "What do you mean by crypto agility?",
+      "summary": "Ptacek maps crypto agility across protocol designers, platforms, apps and enterprises. Hard numbers: raw P-256 signatures are 64 bytes versus ML-DSA's 2,420; Chrome's P-256 CA-key cutoff gives CAs 102 days, and ~25% of web certificates depend on those keys.",
+      "ideas": [
+        "Crypto agility means different things to protocol designers, platforms, apps, and enterprises",
+        "Migration sequence: add algorithm support, measure legacy usage, then disable the old one",
+        "Raw P-256 signatures are 64 bytes; ML-DSA signatures are 2,420 bytes",
+        "Chrome revoked six eMudhra CAs roughly 100 minutes after private key exposure",
+        "Chrome P-256 CA cutoff: 102 days, ~25% of web certs affected, >99% expiring first",
+        "Go 1.23/1.24 enable ML-KEM only for apps that leave curve lists unset",
+        "Tink stamps keyset IDs so old keys still read stored encrypted data",
+        "JWT algorithm confusion: accepting 'none' or RSA-as-HMAC enables forgery",
+        "TLS 1.3 reports version 1.2 in the legacy field to tolerate unknown-version clients",
+        "FREAK and Logjam exploited export-grade crypto left enabled after export rules ended"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It spells out where algorithm choice belongs in Go, Tink and Caddy, why Chrome dropped six eMudhra CAs in 100 minutes, and how JWT algorithm confusion breaks, plus the telemetry needed to retire old algorithms.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:56:39.845881"
+    },
+    {
+      "id": 8950,
+      "source_id": 34,
+      "original_url": "https://sekoudoumbouya.com/blog/from-a-billion-tokens-to-sixty-milliseconds/",
+      "title": "From a Billion Tokens to Sixty Milliseconds",
+      "summary": "Anvil Serving v3.7.0 added AST-bounded context retrieval, shared-memory agent handoffs, and a zero-daemon Rust retrieval engine for coding-agent fleets. Required-range recall rose from 1/31 to 23/31, while 200-file cold retrieval took 85.9 ms and concurrent cold prepares completed in 61–94 ms.",
+      "ideas": [
+        "Python AST boundaries raised required-range recall from 1/31 to 23/31.",
+        "Rust retrieval cut 61-file cold latency from timeout to 60.9 ms.",
+        "Scoped stdin streaming and file locking eliminated concurrent Git cache deadlocks.",
+        "Arm B solved 9/18 calibration attempts versus the control's 7/18.",
+        "Lead-token comparisons excluded subagent turns and were not controlled.",
+        "Shared-memory handoffs preserved commits and test state across coding harnesses."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "The full piece provides benchmark design, AST-based range extraction, Rust cold-start trade-offs, and the scoped-writer/single-flight fix for concurrent Git cache preparation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:45:11.402439",
+      "image_url": "https://sekoudoumbouya.com/og/from-a-billion-tokens-to-sixty-milliseconds.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "From a Billion Tokens to Sixty Milliseconds"
+    },
+    {
+      "id": 8949,
+      "source_id": 34,
+      "original_url": "https://sekor.eu.org/techlog/post-quantum-ssh-with-ml-dsa/",
+      "title": "Post-Quantum SSH with ML-DSA",
+      "summary": "The walkthrough configures OpenSSH 10.6 to require ML-DSA-44/Ed25519 host and user signatures over an ML-KEM-768/X25519 exchange. It shows how UpdateHostKeys enrolls a new host key through an already trusted session while algorithm restrictions prevent fallback.",
+      "ideas": [
+        "OpenSSH 10.6 supports ssh-mldsa44-ed25519 dual-signature authentication.",
+        "Post-quantum key exchange alone does not replace classical host authentication.",
+        "UpdateHostKeys enrolls additional host keys through an existing trusted connection.",
+        "Algorithm restrictions fail closed without OpenSSH’s ^ fallback marker."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible OpenSSH 10.6 setup for hybrid ML-KEM/Ed25519 key exchange and dual-signature ML-DSA-44/Ed25519 authentication, including trusted host-key enrollment and fail-closed verification.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:45:09.473261"
+    },
+    {
+      "id": 8948,
+      "source_id": 34,
+      "original_url": "https://savvas.alexandrou.eu/2026/12/21/auditing-25-trending-agent-skills-repos/",
+      "title": "Auditing 25 Trending Agent Skills Repositories",
+      "summary": "A static audit of 25 trending agent-skills repositories analyzed 1,578 SKILL.md files for context size, permissions, evals, CI, and tests. Only 3 repositories scoped tools, while 41% of skills injected at least 2,000 tokens and the largest file reached 73.1k tokens.",
+      "ideas": [
+        "Median SKILL.md injected about 1,540 tokens; 41% exceeded 2,000 tokens.",
+        "Only 3 of 25 repositories declared allowed-tools or tools.",
+        "Sixty percent lacked eval directories, limiting regression detection across skill edits.",
+        "A 73.1k-token quality playbook exposed severe context-bloat risk.",
+        "LangChain's 31 skills averaged roughly 190 tokens with CI-backed runnable commands.",
+        "Static file inspection did not measure live agent accuracy or regressions."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "The full audit exposes its static method and repository-level measurements across 1,578 SKILL.md files, including token weight, tool scoping, evals, CI, and tests. It names extreme and well-engineered examples, but does not validate runtime behavior.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:44:35.481501"
+    },
+    {
+      "id": 8947,
+      "source_id": 34,
+      "original_url": "https://prologic.blog/posts/advent-of-code-2026-hands-free-in-mu.html",
+      "title": "Advent of Code 2026, hands-free, in Mu",
+      "summary": "A Go scheduler ran unattended Claude Code sessions to solve Advent of Code puzzles in Mu, validating examples before submitting. It earned 23 stars with no wrong submission, while a faulty requirement caused 408 refusals and tests caught only 3 of 17 planted bugs.",
+      "ideas": [
+        "Headless Claude Code solved 23 AoC stars through a scheduled Go harness.",
+        "Sandboxed Mu programs submitted only after passing parsed puzzle examples.",
+        "A highlighted phrase caused 408 refusals because the spec conflated examples with formatting.",
+        "Requirement-linked tests caught only 3 of 17 deliberately planted bugs.",
+        "Replaying a real failure exposed a parser that discarded most question text.",
+        "Five reviewer roles generated proving tests after the day-seven failure."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "It provides a concrete agent harness design—scheduled headless Claude Code, sandboxed Mu programs, submission gates, and requirement-linked tests—plus an unusually useful failure analysis of specification, parser, sleep, and result-detection bugs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:41:22.269002",
+      "image_url": "https://prologic.blog/assets/img/og-default.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Advent of Code 2026, hands-free, in Mu"
+    },
+    {
+      "id": 8946,
+      "source_id": 34,
+      "original_url": "https://prasadkhake.com/blog/deepseek-sparse-attention-sinks/",
+      "title": "DeepSeek-V3.2's sparse attention forgets its attention sinks — and the fix broke once already",
+      "summary": "mlx-lm’s DeepSeek-V3.2 and GLM-5.2 generation collapsed after sparse attention dropped attention sinks; a per-sequence forced-key fix now covers both sparse paths. At the 2,048-token boundary, stock repetition hit 78%, versus 0% patched.",
+      "ideas": [
+        "Force the first four attention-sink keys during sparse top-k selection.",
+        "Compute forced sink positions per sequence for left-padded batches.",
+        "Needle retrieval passed while long generations failed after sparse activation.",
+        "A blocked-topk optimization bypassed sink forcing until equivalence tests failed.",
+        "Shared forced-key logic passed 171 tests after path unification."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the exact mlx-lm failure boundary, sink-forcing mechanism, batched-padding handling, regression suite, and PR history. The writeup also shows how an optimized prefill path silently bypassed the original invariant and how equivalence tests exposed it.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:40:59.693632",
+      "image_url": "https://prasadkhake.com/blog/deepseek-sinks-repetition.png",
+      "image_width": 1200,
+      "image_height": 720,
+      "image_alt": ""
+    },
+    {
+      "id": 8945,
+      "source_id": 34,
+      "original_url": "https://nullprogram.com/blog/2026/12/20/",
+      "title": "How to write a WebAssembly plugin for Prospero",
+      "summary": "Prospero adds WebAssembly 3.0 plugins that expose agent tools through a custom JSON manifest and WASI-style host ABI. Swashm enforces fuel, destroys and recreates plugins after failure or configuration changes, and current limits cap a dice loop near 300,000 iterations.",
+      "ideas": [
+        "Embed plugin metadata as a WebAssembly custom section.",
+        "Compile agent tools as WASI reactors with explicit exports.",
+        "Enforce fuel limits and safely rebuild terminated plugin instances.",
+        "Parse tool arguments through host-provided JSON Pointer calls.",
+        "Expect Go WebAssembly to run about 25× slower than native in Swashm.",
+        "Size-optimize WebAssembly when the host interprets instructions."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading it provides the plugin ABI and manifest format, fuel and reinitialization behavior, plus working C++, Go, MoonBit, and Lua examples for adding sandboxed tools to an agent harness.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:37:52.059930"
+    },
+    {
+      "id": 8944,
+      "source_id": 34,
+      "original_url": "https://nfrechette.github.io/2026/12/19/introducing_joblet/",
+      "title": "Introducing Joblet",
+      "summary": "Nicholas Frechette introduces Joblet, a header-only C++20 lock-free scheduler using a concurrent priority tree and topology-aware work stealing. On a 32-thread Zen+ system it reports 1.36 billion operations per second and up to 75× oneTBB queue-per-priority throughput, while the core allocates no heap memory.",
+      "ideas": [
+        "Joblet descends a hierarchical bitmask tree directly to the highest-priority task.",
+        "Topology-aware masks favor SMT siblings and same-L3 subtrees before remote steals.",
+        "Strict priorities support cooperative, heartbeat, and periodic starvation avoidance.",
+        "On 32 threads, Joblet sustained 1.36B scheduler operations per second.",
+        "Pixel 9 fork/join tests showed Joblet 16× to 19× faster than TBB task_group.",
+        "Header-only integration requires C++20, standard atomics, and a two-line CMake setup.",
+        "Eight-byte intrusive handles eliminate std::function and heap-allocated task payloads."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get Joblet’s lock-free hierarchical-bitmask design, topology-aware stealing, starvation controls, C++ integration, sanitizer/model-check coverage, and multi-platform oneTBB comparisons with concrete scaling results.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:36:31.749388",
+      "image_url": "https://nfrechette.github.io/public/joblet/joblet_banner.jpg",
+      "image_width": 1344,
+      "image_height": 756,
+      "image_alt": ""
+    },
+    {
+      "id": 8943,
+      "source_id": 34,
+      "original_url": "https://markusunkel.com/blog/spark-workflow-pdf-redaction",
+      "title": "How a German public sector tool tries to redact PDFs",
+      "summary": "SPARK Workflow v0.3.1 rasterizes pages with detected PII, yet original page objects can remain reachable through bookmarks, structure tags, annotations, and forms. Its catalog-cleanup fix loses some form fields; rotation/CropBox mismatches, XObject depth 40, tiling patterns, and interactive fields also break detection or placement.",
+      "ideas": [
+        "Rasterized PDF pages can leak PII through surviving catalog references.",
+        "Catalog-key cleanup fixes leakage but can erase form fields from unredacted pages.",
+        "PDFium omits tiling-pattern text and stops beyond 40 nested Form XObjects.",
+        "Rotation and CropBox coordinate spaces produce misplaced redaction rectangles.",
+        "Interactive form values and Page/UserUnit scaling are omitted from detection.",
+        "Sound redaction must traverse and sanitize every content-bearing PDF object."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "The full analysis exposes a concrete PDF-redaction exploit chain, shows why rasterized originals remain recoverable, and traces commit-level fixes to form-field regressions, coordinate errors, and PDFium extraction limits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:34:39.856554"
+    },
+    {
+      "id": 8942,
+      "source_id": 34,
+      "original_url": "https://linkarzu.com/posts/neovim/neovim-undo-ai-agents/",
+      "title": "Why Neovim Can't Tell My Edits From AI Agents'",
+      "summary": "Christian Arzu built a 390-line Neovim module that lets users undo only their edits while agents keep writing to the same buffer. On Neovim 0.13, it avoids a tree-sitter-markdown SIGSEGV by loading undo history into a fileless scratch buffer before diffing.",
+      "ideas": [
+        "Break undo sequences so each agent edit remains independently reversible.",
+        "Inspect undo history in a fileless scratch buffer to avoid Tree-sitter crashes.",
+        "Diff before-and-after states, refusing selective undo when lines conflict.",
+        "Persist agent-step marks by file, timestamp, and cleanup age.",
+        "Expose edit provenance and historical reads as Neovim core primitives.",
+        "Eight rounds preserved 16 agent edits while selectively undoing human changes."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a reproducible selective-undo design for concurrent human/AI Neovim editing, including Lua hooks, undo-tree handling, conflict detection, persistence, and a Tree-sitter crash workaround.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T05:32:21.941012"
+    },
     {
       "id": 8941,
       "source_id": 34,
