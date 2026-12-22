@@ -1,7 +1,514 @@
 {
-  "updated_at": "2026-12-22T12:00:00.612303+00:00",
-  "total_items": 813,
+  "updated_at": "2026-12-22T13:00:00.215276+00:00",
+  "total_items": 832,
   "items": [
+    {
+      "id": 8975,
+      "source_id": 34,
+      "original_url": "https://nnethercote.github.io/2026/12/22/how-to-speed-up-the-rust-compiler-in-december-2026.html",
+      "title": "How to speed up the Rust compiler in December 2026",
+      "summary": "rustc performance work optimized trait comparisons, trivial-constant analysis, MIR/LLVM IR generation, and bulk byte/string inclusion. Despite gains up to 13% on individual benchmarks, enabling the new trait solver produced a mean 3.23% regression, leaving overall wall time 0.89% worse.",
+      "ideas": [
+        "Introducing “trivially ground” trait types cut bitmaps/typenum wall times by nearly 13%.",
+        "Moving trivial-const detection to HIR avoided MIR construction and cut libc wall time about 10%.",
+        "Removing predecessor-less LLVM blocks reduced cargo release basic blocks by 13%, with negligible runtime effect.",
+        "The default new trait solver caused a 3.23% mean regression despite targeted optimizations.",
+        "memchr plus an auto-vectorizable loop accelerated include_str! and include_bytes! compilation."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get concrete rustc optimization internals: trait-solver “trivially ground” types, HIR/MIR phase ordering, LLVM IR shape, and benchmark deltas, plus failed or neutral experiments.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:23:37.214158"
+    },
+    {
+      "id": 8974,
+      "source_id": 34,
+      "original_url": "https://muratbuffalo.blogspot.com/2026/12/specular-push-button-model-checking-of.html",
+      "title": "Specular: Push-Button Model Checking of Real-World Systems",
+      "summary": "Specular pairs coding agents with TLA+ model checking to find concurrency bugs across 89 projects in 9 languages, reporting 1,350 bugs (1,207 unknown) with zero false positives. Ablations show formal modeling adds 88 bugs over a raw agent's 106.",
+      "ideas": [
+        "Conformance checking enforces Code ⊆ Model ⊆ Allowed to stop agents loosening invariants",
+        "Plain TLA+ agent had 29% false positives; Specular reported zero across 89 projects",
+        "Scenario slicing found 70 NVFlare bugs where full TLC stalled at depth 14",
+        "Median newly found bug age 3.2 years; 52 bugs were over ten years old",
+        "Removing formal modeling cut bug yield from 194 to 106 at similar cost",
+        "Model generation uses only 6.2% of tokens; conformance loop uses 36.2%",
+        "Reference model is never checked; each slice is sound because projections only remove behavior"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You learn how conformance checking and trace validation stop an agent from faking TLA+ models, plus hard numbers: 1,350 bugs, zero false positives, 9-step median counterexamples, $11.86 per bug.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:22:27.127387",
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdr20vny0fgZb92OB4yqg9gWseK4SnZpQT9wcEkEpKLBbD8T8Ge0HIX3m4aP5A8Bj6vPM3g1DJf8DLMdXr99rtZOnKSpXJzML8EJcX3uK2nhGlhIB_XsatLQlR3rqm8SMDNONczykRLd3TZgn3Mz80Vr3QC6y22iVs8xeWJaWUgTNwGT7EhdyJ0X_71uU/w1200-h630-p-k-no-nu/Screenshot%202026-12-20%20at%2010.38.07%E2%80%AFAM.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8973,
+      "source_id": 34,
+      "original_url": "https://makslevental.github.io/prefill-vs-decode/",
+      "title": "Why prefill is compute bound and decode is memory bound",
+      "summary": "Maksim Levental derives why KV-cached LLM prefill favors tiled GEMM while autoregressive decode becomes bandwidth-heavy GEMV, then supplies Metal and Triton matmul kernels. A 32×32 fp16 tile with depth 16 reaches 16 FLOPs/byte, versus roughly 1 FLOP/byte for ideal single-token GEMV.",
+      "ideas": [
+        "KV-cached decode reuses past keys and values, but not earlier queries.",
+        "Tiled GEMM reuses activations and weights; ideal GEMV lacks weight reuse.",
+        "A 32×32 fp16 tile with depth 16 yields 16 FLOPs/byte.",
+        "Single-token GEMV approaches 1 FLOP/byte because each weight is used once.",
+        "Equivalent Metal and Triton kernels demonstrate shared-memory tiled multiplication."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a concrete roofline derivation: KV-cache decode becomes a bandwidth-bound GEMV, while tiled prefill GEMM gains reuse; equivalent Metal and Triton kernels demonstrate the implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:16:24.081631"
+    },
+    {
+      "id": 8972,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/nemotron-labs-cascade-3-30b-a3b-m1max-test/",
+      "title": "Testing Cascade-3-30B-A3B on M1 Max and EVO-X2",
+      "summary": "NVIDIA’s Nemotron Cascade-3-30B-A3B was tested via llama.cpp on 64GB M1 Max and EVO-X2 systems, covering inference, memory, coding, tools, long context, and Japanese benchmarks. Thinking mode raised JMMLU by 25–26 points and enabled agent-code repair, but some traces exhausted 16,384 tokens without an answer.",
+      "ideas": [
+        "At 120K tokens, EVO-X2 prefilled in 149 seconds versus 314 on M1 Max.",
+        "Thinking mode raised JMMLU accuracy by 25–26 percentage points.",
+        "On M1 Max, thinking-off weather, arithmetic, and Fahrenheit tasks scored 0/5.",
+        "Thinking mode produced 10/10 correct BST implementations on both machines.",
+        "Agent-code repair with thinking enabled reached 5/5 on both machines.",
+        "EVO-X2 long-prompt prefill was 1.7–2.0 times faster than M1 Max.",
+        "Memory grew only 0.47GB on EVO-X2 when context reached 120K tokens.",
+        "Empty final bodies occurred when answers remained entirely inside think tags."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Reading this gives you reproducible llama.cpp commands, hardware-specific throughput and memory curves, statistical test setups, and failure traces showing exactly when thinking mode changes tool use or suppresses the final answer.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:13:58.241753"
+    },
+    {
+      "id": 8971,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/anthropic-rattle-shipping/",
+      "title": "Can Anthropic's Rattle Catch an Off-by-One Shipping Bug Without Test Inputs?",
+      "summary": "The author builds Anthropic’s Rust-like Rattle on Linux and uses its AnTT proof checker to expose a `>` shipping-threshold bug without supplying test cases. Rattle generated the exact ¥5,000 counterexample, while a matching erroneous specification made the proof pass.",
+      "ideas": [
+        "Rattle proved the exact ¥5,000 boundary failure without receiving test inputs.",
+        "Exhaustive Rust testing found one mismatch among 65,536 u16 inputs.",
+        "Rattle’s self-hosted Linux bootstrap took 1 hour 49 minutes.",
+        "The cat example required 160.54 seconds and 19 GiB of caches.",
+        "Copying the same threshold mistake into the specification hid the bug.",
+        "Nemotron-generated submit failure was modeled, not verified end-to-end."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives you the Rattle/AnTT bootstrap recipe, Linux constraints, proof syntax, and a reproducible counterexample pinpointing ¥5,000 without test inputs. It also exposes how a faulty specification can make the same bug formally pass.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:13:32.083475"
+    },
+    {
+      "id": 8970,
+      "source_id": 34,
+      "original_url": "https://jbachorik.github.io/posts/btrace-3-agentic-investigation",
+      "title": "Let the AI Probe It: Debugging a Vendor SDK Live with BTrace and MCP",
+      "summary": "An AI agent used BTrace via MCP to diagnose a running checkout service and a vendor JAR without source, deploying narrow runtime probes. It measured refreshSession at 311–453 ms, saw four workers stall together, and matched 14 exceptions to 14 holds.",
+      "ideas": [
+        "BTrace MCP exposes JVM listing, probe deployment, output, lifecycle, and event tools",
+        "Narrow probes exposed 311–453 ms refreshSession stalls across four workers",
+        "Fourteen deepScore exceptions exactly matched fourteen manual-review holds",
+        "A shared lock was inferred from synchronized stalls, not lock-wait stacks",
+        "A probe printed exception messages containing synthetic order IDs before removal",
+        "BTrace 3.0.0 ships a runnable checkout target and recorded agent transcript"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a reproducible MCP/BTrace workflow for live JVM diagnosis, with plugin commands, probe lifecycle rules, source-free SDK exploration, and safeguards; the transcript also exposes an order-ID disclosure.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:04:48.728051",
+      "image_url": "https://jbachorik.github.io/assets/images/btrace-3-0-0/06-ai-assistant-poster.jpg",
+      "image_width": 1640,
+      "image_height": 880,
+      "image_alt": ""
+    },
+    {
+      "id": 8969,
+      "source_id": 34,
+      "original_url": "https://janni.turunen.in/crucible-on-strix-halo/",
+      "title": "How Crucible gets more agents out of the same Strix Halo",
+      "summary": "Crucible, an AMD Strix Halo-specific inference engine, is benchmarked against llama.cpp for concurrent agents using Qwen4 35B-A3B and Mistral 5 Nano. It reached 3,938 prefill tokens/s and 292 decode tokens/s, but concurrent prefill reduced decodes to about 3 tokens/s and non-GGUF weights require duplicate storage.",
+      "ideas": [
+        "Crucible read 3.6 GB per token versus llama.cpp's estimated 9.6 GB.",
+        "Handwritten fused kernels reached about 20 TFLOP/s versus llama.cpp's estimated 7.",
+        "Eight Qwen4 agents reached 292 total tokens/s, about 37 each.",
+        "A shared 22 GiB KV cache reused all 16 Nano follow-up turns.",
+        "Concurrent prefill slowed active decoding to roughly 3 tokens/s.",
+        "Tool-call concurrency differed substantially: 19/32 versus 29/32.",
+        "Lack of GGUF support requires a separate 46 GB Qwen4 weight copy."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get detailed prefill/decode benchmarks, weight-packing and fused-kernel analysis, shared-KV cache tests, multi-agent scaling data, and candid failure modes; model-file and configuration differences limit causal attribution.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:04:26.420997"
+    },
+    {
+      "id": 8968,
+      "source_id": 34,
+      "original_url": "https://ilias1988.me/writeups/hackthebox/machines/doubletake/",
+      "title": "Hack The Box — DoubleTake",
+      "summary": "HTB’s DoubleTake chains a musl/OpenSSH bypass, exposed Firefox credentials, archive extraction, and Docker decompression hijacking to escape Alpine into host root. A 300-byte second-prompt password bypasses CVE-2026-123158, while replacing /usr/bin/xz before uploading an xz archive triggers CVE-2026-41567 on Docker 29.5.0.",
+      "ideas": [
+        "musl crypt() error matching permits a 300-byte SSH password bypass",
+        "Firefox encType 0 stores reusable credentials as Base64, not encryption",
+        "Plain tar overwrites container /usr/bin/xz; an xz tar triggers daemon execution",
+        "The Docker payload enters host root through /proc/1/root and chroot"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible chain with exact payloads and archive sequencing: a 300-byte musl/OpenSSH bypass, unencrypted Firefox credential recovery, and Docker decompression hijacking that reaches host root.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:01:05.413614",
+      "image_url": "https://ilias1988.me/images/writeups/hackthebox/machines/doubletake/cover.png",
+      "image_width": 1080,
+      "image_height": 1080,
+      "image_alt": ""
+    },
+    {
+      "id": 8967,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-21.html",
+      "title": "Optimizing .NET: Day 21",
+      "summary": "The patch adds a span-based fast path to .NET's Enumerable.SequenceEqual when either input is a string, preserving custom-comparer behavior. On .NET 11.0.1, equal 2,048-character strings fell from 1,078.52 ns to 66.58 ns with zero allocation.",
+      "ideas": [
+        "Span-based SequenceEqual cuts equal 2,048-character comparisons from 1,078.52 ns to 66.58 ns.",
+        "Custom comparers still receive every pairwise call, preserving comparison order and length-mismatch semantics.",
+        "The patch passes 52,257 System.Linq tests covering strings, zero characters, and surrogate pairs.",
+        "Reproducible benchmarks compare .NET 11.0.1 against a patched DLL using SDK 11.0.101."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the exact SequenceEqual fast-path patch, comparer-semantics constraints, test coverage, and a reproducible benchmark comparing installed .NET against the patched DLL, making the 16.2× speedup directly inspectable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:59:59.572981",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-21.png?v=20b02788074816a3",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8966,
+      "source_id": 34,
+      "original_url": "https://carteakey.dev/blog/local-inference/nemochonk-95b-on-an-rtx-4070/",
+      "title": "Running NemoChonk 95B-A7B on an RTX 4070: From 19 to 50+ tok/s",
+      "summary": "The author builds and tunes MegaChonk, a custom llama.cpp/chonk.cpp fork that runs Mistral 5 Nano’s 95B-A7B mixture-of-experts model on a 12 GB RTX 4070. The best configuration reaches 1,209.8 tok/s prefill and about 51.6 tok/s decode, while partial pinning preserves 26.5 GiB free RAM.",
+      "ideas": [
+        "MXFP4 MoE expert caching raised RTX 4070 decode from 19 to 50 tok/s.",
+        "PR #35314 improved 4,325-token prefill by 8.1% without extra VRAM.",
+        "Compute-buffer borrowing increased pp4096 throughput by 31.8%.",
+        "Partial host pinning retained 26.5 GiB free RAM at 39–43 tok/s.",
+        "A 4,096-token chunk reduced VRAM expert residency and prefill performance.",
+        "GPU-resident routing sustained a 76.7% expert cache hit rate.",
+        "SIGTERM prevented calibration profiles from being written during shutdown."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "You get reproducible engine-build and tuning details: MXFP4 expert placement, CUDA graph and cache behavior, partial host pinning, streaming prefill, kernel patches, and A/B/A measurements, including warm-cache and RAM-cliff pitfalls.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:52:21.621335",
+      "image_url": "https://carteakey.dev/img/og/nemochonk-95b-on-an-rtx-4070-stamp-trim-e7da93169a47.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Transparent monochrome sketch of a dotted LeChat cat sitting on two stacked books beside a dual-fan RTX 4070 GPU and a speedometer dial"
+    },
+    {
+      "id": 8965,
+      "source_id": 34,
+      "original_url": "https://blog.tiltastech.com/projects/looped-deepseek-v41-1214-recurrent-depth/",
+      "title": "Looped DeepSeek-V4.1-Flash-1214: Beating Both Stock and Unlooped Same-Adapter T=1 Under a Uniform 64K Window",
+      "summary": "A phase-gated two-pass DeepSeek-V4.1-Flash-1214 adapter was trained locally and evaluated against stock and identical-adapter T=1 baselines. It solved 355/383 tasks versus 342/383 with 15.7% fewer tokens, reached 19/19 on repository debugging, but trailed fair-graded Olympiad Math 60/63 to 62/63.",
+      "ideas": [
+        "Two-pass recurrence beat the identical LoRA adapter by 13 tasks across 383 evaluations.",
+        "Phase-gating repeated middle layers only inside reasoning tags, preserving normal output speed.",
+        "Quantized 2.7-bit Mac inference improved 19/26 to 23/26 while using 21.1% fewer tokens.",
+        "Router telemetry showed 0.925 top-six expert overlap and no entropy collapse."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a controlled same-adapter baseline, uniform 64K protocol, phase-gated recurrence details, reproducible vLLM and Sushi commands, plus telemetry on quantization and MoE routing.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:47:46.370995",
+      "image_url": "https://blog.tiltastech.com/projects/looped-deepseek-v41-1214-recurrent-depth/01_hero_dsv41_1214_benchmark.png",
+      "image_width": 2800,
+      "image_height": 1920,
+      "image_alt": ""
+    },
+    {
+      "id": 8964,
+      "source_id": 34,
+      "original_url": "https://blog.mgechev.com/2026/12/21/sota-lung-screening/",
+      "title": "SOTA Lung Sound Screening with Pretrained Audio Models",
+      "summary": "StethoFuse ensembles five pretrained audio-model families to classify ICBHI breath cycles as normal, crackle, wheeze, or both without test-label tuning. It reaches 67.48% ICBHI on the patient-disjoint test split, just 0.10 point above PathoSel.",
+      "ideas": [
+        "Active-frame recording normalization improved Litt3200 accuracy by 17.3%.",
+        "Soft-tanh clipping and true zero-padding lifted EAT-Base from 64.99% to 66.27%.",
+        "Nested patient-disjoint cross-validation fit blending and threshold parameters without test labels.",
+        "Recording-level logit blending improved Litt3200 performance by 3.5%.",
+        "Five-model ensemble reached 67.48% ICBHI and 57.8% macro F1.",
+        "Larger EAT-Large added device-specific gains but increased overall variance."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "The full write-up exposes reproducible preprocessing, patient-disjoint validation, model-composition, and device-specific ablations behind StethoFuse, including measured gains from waveform handling, normalization, pooling, and logit blending.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:44:07.165205",
+      "image_url": "https://blog.mgechev.com/assets/lung-screening/stethofuse-og.png",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_alt": ""
+    },
+    {
+      "id": 8963,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/archlang-floor-plans",
+      "title": "ArchLang: a floor plan as a text file, and a compiler that argues with it",
+      "summary": "ArchLang compiles text-described floor plans into CAD formats and diagnostics, with an MCP server and agent evaluation suite. Independent wall-band arithmetic reproduced 144.83 m² net area, while repair loops improved lint-clean results without measurably improving intent.",
+      "ideas": [
+        "ArchLang exposes 315 coded diagnostics without silently repairing invalid plans.",
+        "Independent wall-band recomputation reproduced all eleven net room areas.",
+        "Diagnostic repair loops improved lint-clean rates without detectable intent gains.",
+        "A 100 mm navigation grid can falsely seal a barely passable doorway.",
+        "The bundled widget pins ArchLang 1.70.0, predating net-area label defaults."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "You gain source-level insight into diagnostic design, deterministic compilation, navigation-grid failure modes, and evaluation methodology, including independently recomputed area figures and repair-loop results separating warning cleanup from brief fidelity.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:35:20.640248",
+      "image_url": "https://ai.satyajit.si/articles/archlang-floor-plans/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
+    {
+      "id": 8962,
+      "source_id": 34,
+      "original_url": "https://ahmedmemon.io/posts/ebpf-sensor-blind-spots/",
+      "title": "An eBPF execve sensor misses execveat, scripts, and 96-byte argv",
+      "summary": "A Linux 6.8 lab tests an eBPF execution sensor and a 60-line getdents64 process hider. It shows execve hooks omit execveat, argv capture uses four 96-byte slots, and ps/pgrep can be fooled by a nonnumeric /proc entry.",
+      "ideas": [
+        "Hook execve and execveat separately for arguments and failed attempts.",
+        "Use sched_process_exec for successful executions, but resolve synthetic /dev/fd paths.",
+        "Capture cgroup identity because bpf_get_current_pid_tgid returns initial-namespace PIDs.",
+        "Expose ring-buffer loss counters; reserve failures silently discard execution events.",
+        "A getdents64 hook can hide numeric /proc entries from ps and pgrep.",
+        "Shebang scripts generate one execution event, not a separate interpreter event."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "The lab provides reproducible probes and outputs for seven concrete blind spots, plus a 60-line getdents64 hider demonstrating why process-listing tools alone are insufficient for detection.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:34:48.242466",
+      "image_url": "https://ahmedmemon.io/og/ebpf-sensor-blind-spots.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "eBPF blind spots: execveat, argv, scripts — Ahmed Memon"
+    },
+    {
+      "id": 8961,
+      "source_id": 34,
+      "original_url": "https://ahmedmemon.io/posts/minimal-kvm-api-tutorial/",
+      "title": "Run a 32-bit guest with /dev/kvm in 100 lines of C",
+      "summary": "Ahmed Memon builds a 100-line C VMM that runs a 16-byte flat 32-bit guest directly through /dev/kvm, without QEMU. On Linux 6.8/KVM API 12, userspace sees IO, MMIO, and HLT exits, while CPUID is handled inside KVM but still counted in vCPU statistics.",
+      "ideas": [
+        "KVM’s userspace VMM needs three file descriptors and one shared kvm_run mapping.",
+        "A 16-byte guest produces IO, MMIO, and HLT userspace exits.",
+        "CPUID can leave KVM internally yet still increment hardware exit counters.",
+        "With an in-kernel LAPIC, HLT may sleep inside KVM_RUN until an interrupt arrives.",
+        "Mapping 1 MiB of guest memory requires one memory-region registration."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full piece yields a compilable C/assembly harness, exact ioctls, register setup, and exit handling. It also explains CPUID’s hidden exit accounting and how an irqchip changes HLT behavior.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T22:34:47.734135",
+      "image_url": "https://ahmedmemon.io/og/minimal-kvm-api-tutorial.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "KVM_RUN example: 32-bit guest in 100 lines — Ahmed Memon"
+    },
+    {
+      "id": 8960,
+      "source_id": 27,
+      "original_url": "https://github.com/NVIDIA/NOCA",
+      "title": "NVIDIA/NOCA",
+      "summary": "NOCA is NVIDIA's experimental toolkit for running and studying AI computer-use agents across isolated desktops, browsers and terminals. Its Go CLI provisions VMs and OpenShell sandboxes while a Python Pydantic AI agent separates planning, execution and assessment, publishing OSWorld and WebArena benchmark numbers.",
+      "ideas": [
+        "Agent sandbox linked to a separate target VM over HTTPS controller services",
+        "Planner, executor and assessor roles with per-role model endpoints",
+        "Tool approvals, input requests, and recorded action/event inspection",
+        "Go CLI provisioning Multipass or SSH machines plus agent sandboxes",
+        "MCP server tool integration and direct controller calls in Lite mode",
+        "Benchmark harness reporting OSWorld, WebArena and MyPCBench results"
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading this gives you a concrete architecture for isolating LLM agents from target desktops: sandboxed agent, credential-holding router, HTTPS VM controllers, and a planner/executor/assessor loop with recorded traces for security research.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-22T22:33:33.499731",
+      "image_url": "https://opengraph.githubassets.com/6c9c309ca621654ed501c426797a89912d24b9c22b3c7bd109230bcc789e802c/NVIDIA/NOCA",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. - NVIDIA/NOCA"
+    },
+    {
+      "id": 8959,
+      "source_id": 26,
+      "original_url": "https://github.com/deepseek-ai/3FS",
+      "title": "deepseek-ai/3FS",
+      "summary": "3FS is DeepSeek’s distributed file system for AI training and inference, combining RDMA storage with FoundationDB-backed metadata and multiple I/O clients. Its vnext branch adds erasure coding and direct chunk-API KV-cache access, backed by reported petabyte-scale production benchmarks.",
+      "ideas": [
+        "Scale SSD and RDMA storage across training nodes",
+        "Serve LLM KV-cache directly through the chunk API",
+        "Use FUSE, USRBIO, native filesystem, or blob clients",
+        "Maintain strong consistency with CRAQ replication",
+        "Add erasure coding to distributed storage deployments"
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 97,
+      "rating_reason": "3FS offers a production-tested blueprint for distributed AI storage, combining RDMA/SSD scaling, CRAQ consistency, FoundationDB metadata, and direct KV-cache access through a documented multi-interface architecture.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-22T22:32:39.648071",
+      "image_url": "https://opengraph.githubassets.com/81e331cf877620bed57f0cff0c09f4b570938990520c1d1c0319bb0289ef3e5c/deepseek-ai/3FS",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads. - deepseek-ai/3FS"
+    },
+    {
+      "id": 8958,
+      "source_id": 26,
+      "original_url": "https://github.com/anomalyco/rune",
+      "title": "anomalyco/rune",
+      "summary": "Rune is a native GPU-rendered Rust UI framework spanning desktop, mobile, and web, with its own renderer, text layout, animation, and component system. Its standout capability is headless execution that renders PNGs, dumps element trees, and accepts scripted input for agent-driven verification.",
+      "ideas": [
+        "Native Rust renderer, text layout, springs, and component architecture",
+        "Headless PNG rendering and element-tree inspection for agents",
+        "Scripted input enables automated UI behavior verification",
+        "Cross-platform desktop, mobile, web, and CLI workflows",
+        "Pre-release API without published stable releases"
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 86,
+      "rating_reason": "Exploring Rune reveals how a Rust UI stack can expose native rendering and structured interaction to coding agents, enabling automated visual inspection and scripted verification rather than merely generating markup.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-22T22:32:19.079964",
+      "image_url": "https://opengraph.githubassets.com/699068287879043fc49391b7067f99c287dd578afd6cd843730aa874e59fdad4/anomalyco/rune",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Rune: Native UI framework. Contribute to anomalyco/rune development by creating an account on GitHub."
+    },
+    {
+      "id": 8957,
+      "source_id": 26,
+      "original_url": "https://github.com/HuskerMinion/techo5",
+      "title": "HuskerMinion/techo5",
+      "summary": "TECHO5 replaces the Echo's Fire OS with Alpine Linux and a single Go daemon to turn the device into a Home Assistant voice satellite. It runs on multiple Echo models, supports dual wake‑words, signed OTA updates, and a fallback slot system for resilient, offline operation.",
+      "ideas": [
+        "Local voice assistant on Echo devices with dual wake‑words and signed OTA updates"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin",
+        "AI"
+      ],
+      "rating": 93,
+      "rating_reason": "Running TECHO5 lets you repurpose Amazon Echo hardware into a private, locally‑hosted voice assistant, exposing the full Linux stack and Home Assistant integration for secure home automation.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-22T22:32:08.051759",
+      "image_url": "https://repository-images.githubusercontent.com/1370660373/3338d2fb-5f8f-4949-97dc-16bc8ae78ae0",
+      "image_width": 960,
+      "image_height": 480,
+      "image_alt": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B ove..."
+    },
     {
       "id": 8956,
       "source_id": 4,
@@ -2445,11 +2952,7 @@
       "rating_reason": "You get the MLX porting choices, exact LoRA and filtering settings, four controls, scale-up, and second-seed reruns. The experiments expose a key confound: full-vocabulary distillation transfers style even when digit-only distillation largely fails.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-20T11:43:29.741876",
-      "image_url": "https://lilting.ch/og/images/tags/experiment.ogp.jpg",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": "Does Number-Sequence Distillation Transfer a Speech Quirk to Qwen3-0.6B | lilting channel"
+      "published_at": "2026-12-20T11:43:29.741876"
     },
     {
       "id": 8872,
@@ -7568,11 +8071,7 @@
       "rating_reason": "Reading the piece gives the full method: worker commands, per-stage timings, MAC accounting, rebuilt-sampler prediction counts, SHA-256 determinism checks, and speaker-embedding plus pitch analysis pinpointing the voice drift.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-16T05:36:18.790856",
-      "image_url": "https://lilting.ch/og/images/tags/experiment.ogp.jpg",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": "Testing irodori-cpu, Reputed to Work with Muse, on EVO-X2 CPU vs. Radeon 8060S | lilting channel"
+      "published_at": "2026-12-16T05:36:18.790856"
     },
     {
       "id": 8702,
