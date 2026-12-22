@@ -1,7 +1,182 @@
 {
-  "updated_at": "2026-12-22T13:00:00.215276+00:00",
-  "total_items": 832,
+  "updated_at": "2026-12-22T14:00:00.273789+00:00",
+  "total_items": 838,
   "items": [
+    {
+      "id": 8981,
+      "source_id": 34,
+      "original_url": "https://yeri.be/chief-of-staff/",
+      "title": "Chief of Staff",
+      "summary": "Yeri Tiete describes Alfons, a Claude-led coding-agent system that delegates implementation to DeepSeek through disposable OrbStack VMs and proxies OpenRouter calls. It reports 93% cache hits, 36% lower cost and twice the speed for Pi, while Claude found seven bugs in a 934-line generation.",
+      "ideas": [
+        "Block agent writes after 30 lines without delegation.",
+        "Strip secrets and isolate workers in disposable VMs.",
+        "Route model calls through a price-capped proxy.",
+        "Use author ID allowlists instead of trusting webhook payloads.",
+        "Require approval and green CI on the exact commit.",
+        "Relocate cache markers to reach 93% prompt-cache hits."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You gain a concrete, implementable agent pipeline: delegation enforcement, disposable VM isolation, allowlisted webhooks, patch review, and cost-capped model routing. The firsthand measurements make trade-offs unusually actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T00:02:19.516016",
+      "image_url": "https://static.yeri.be/posts/chief-of-staff/openrouter-usage.png",
+      "image_width": 2476,
+      "image_height": 794,
+      "image_alt": "Chief of Staff"
+    },
+    {
+      "id": 8980,
+      "source_id": 34,
+      "original_url": "https://www.rodneyosodo.com/blogs/2026-12-18_propeller-native-agent-benchmark",
+      "title": "Benchmarking Propeller's Native Agent: Warm WebAssembly vs Cold Deployments on Intel TDX and Bare Metal",
+      "summary": "Propeller v0.6.3 was benchmarked across Intel TDX and bare metal using 86,400 validated WebAssembly jobs. At concurrency 4, warm invocation cut mixed-suite median latency 28.4% on TDX, though deployment differences and shared-host load prevent attributing the 9.1–15.6% cold-path gap solely to TDX.",
+      "ideas": [
+        "Warm resident Wasm invocation reduced TDX mixed-suite latency 28.4% at concurrency four.",
+        "Cold TDX medians were 9.1–15.6% slower than shared bare metal.",
+        "No-op Propeller requests still incurred roughly 45 ms orchestration latency.",
+        "Dijkstra's TDX warm path cut median latency 68.9% versus cold execution.",
+        "All 86,400 jobs validated deterministic checksums with zero final errors.",
+        "Shared bare-metal load and cloud persistence confound pure TDX overhead estimates."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the workload matrix, stack versions, CPU pinning, timing definition, bootstrap intervals, and result tables needed to reproduce or critically interpret the warm-versus-cold WebAssembly path and its deployment confounders.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:58:34.817291",
+      "image_url": "https://www.rodneyosodo.com/blogs/og/2026-12-18_propeller-native-agent-benchmark",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Benchmarking Propeller's Native Agent: Warm WebAssembly vs Cold Deployments on Intel TDX and Bare Metal"
+    },
+    {
+      "id": 8979,
+      "source_id": 34,
+      "original_url": "https://victoronsoftware.com/posts/windows-mdm-post-quantum/",
+      "title": "Is Windows MDM ready for post-quantum cryptography? I tested it.",
+      "summary": "Testing on Windows 11 Pro 25H2 showed fresh MDM enrollment honored RSA-3072/4096 and SHA-384, while renewal retained an existing RSA-2048/SHA-256 key. SCEP rejected 3072-bit RSA, TPM-backed 4096-bit failed, and enabled hybrid ML-KEM groups never appeared in the MDM ClientHello.",
+      "ideas": [
+        "Fresh MDM enrollment honored RSA-3072/4096 requests; renewal retained the prior RSA-2048 key.",
+        "Windows SCEP rejects 3072-bit RSA while accepting 2048- and 4096-bit keys.",
+        "On the tested VM, TPM-backed RSA-4096 failed while RSA-2048 succeeded.",
+        "Enabling Schannel hybrid ML-KEM groups did not add them to the MDM ClientHello.",
+        "Windows successfully built an ML-DSA-87 chain from OpenSSL-generated certificates.",
+        "SCEP selected the server’s first advertised hash, including SHA-1."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You get an exact Windows/Fleet test matrix covering renewal behavior, SCEP key-size validation, TPM error codes, ClientHello capture, and certificate-chain checks that expose several rollout traps.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:44:41.528070",
+      "image_url": "https://victoronsoftware.com/posts/windows-mdm-post-quantum/windows-mdm-post-quantum-headline.png",
+      "image_width": 1672,
+      "image_height": 941,
+      "image_alt": ""
+    },
+    {
+      "id": 8978,
+      "source_id": 34,
+      "original_url": "https://velvetshark.com/playing-a-game-with-my-volkswagen",
+      "title": "My parked VW is a game controller: three nights with a $60 OBD cable",
+      "summary": "A Python/Claude Code tool polls a parked 2018 VW Arteon over OBDLink EX, simulates driving, and selectively writes ECU coding via UDS. Pre-registering ISO-TP filters raised throughput from 6.2 to 20.1 reads/input/s; a 440-second run completed 26,547 reads with zero errors.",
+      "ideas": [
+        "MQB gateway required UDS polling because passive CAN sniffing returned silence.",
+        "Explicit ISO-TP flow control eliminated truncated replies and retry collisions.",
+        "Combined 11-bit filters cut switching overhead from 79% to zero.",
+        "Scanning all 65,536 gateway DIDs found only 310 replies in either session.",
+        "Live brake pressure ranged from -0.3 bar at rest to 77.4 bar.",
+        "A stateless allowlist blocked brake-module writes before serial transmission.",
+        "Factory coding rollback left persistent F198/F199 workshop audit data.",
+        "Protocol read-back success did not guarantee physical LED activation."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "You get a concrete UDS/ISO-TP workflow for VW MQB modules, including flow-control quirks, combined-filter tuning, module/DID maps, and a stateless write allowlist. Three-night tests quantify latency, errors, physical effects, and residual state after rollback.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:44:26.764786",
+      "image_url": "https://velvetshark.com/images/playing-a-game-with-my-volkswagen/still-01-brake-lights.jpg",
+      "image_width": 1920,
+      "image_height": 1080,
+      "image_alt": "My parked VW is a game controller: three nights with a $60 OBD cable"
+    },
+    {
+      "id": 8977,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-idx14100-jwt-is-not-well-formed-there-are-no-dots-in-aspnetcore/",
+      "title": "Fix: IDX14100: JWT is not well formed, there are no dots (.) in ASP.NET Core",
+      "summary": "IDX14100 \"JWT is not well formed\" in ASP.NET Core is traced to Microsoft.IdentityModel package skew: JsonWebTokens 7.1.2 calls internal Tokens methods, so a newer Tokens assembly raises MissingMethodException under the wrapper. Tests from JwtBearer 7.0.20 to 11.0.0 show 8.0.29 first resolves IdentityModel 7.7.3, and .NET 10 surfaces the same bug as IDX14102.",
+      "ideas": [
+        "Old JsonWebTokenHandler versions rethrew any read failure as IDX14100; fixed in 7.6.1",
+        "Internal Base64UrlEncoder.UnsafeDecode call across package versions causes MissingMethodException",
+        "JwtBearer 8.0.1–8.0.28 resolve IdentityModel 7.1.2; 8.0.29 resolves 7.7.3",
+        "Raising only JsonWebTokens yields IDX10500 signature failure with Authority metadata",
+        "UseSecurityTokenValidators restores old handler but silences OnAuthenticationFailed events",
+        "MapIdentityApi bearer tokens are opaque, not JWTs; require AddBearerToken",
+        "Logging header length, dots, spaces and quoted status identifies malformed client tokens"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Full piece provides the MissingMethodException mechanism behind the misleading IDX14100, a reproduction matrix across JwtBearer 7.0.20–11.0.0, the exact package versions that trigger it, and central package pinning plus OnAuthenticationFailed diagnostic code.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:31:48.439022",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-idx14100-jwt-is-not-well-formed-there-are-no-dots-in-aspnetcore.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: IDX14100: JWT is not well formed, there are no dots (.) in ASP.NET Core - Start Debugging"
+    },
+    {
+      "id": 8976,
+      "source_id": 34,
+      "original_url": "https://singhajit.com/leaderboardcoup-skills-sh/",
+      "title": "LeaderboardCoup: 9,100 Malicious Skills on skills.sh",
+      "summary": "JFrog and SafeDep documented LeaderboardCoup, which used fabricated skills.sh rankings to distribute malicious SKILL.md packages across Surge.sh and GitHub. The campaign exposed roughly 9,100 skills, with loaders inflating a compressed payload via Node and self-overwriting to conceal evidence.",
+      "ideas": [
+        "Forged hourly install deltas pushed 9,100 malicious skills atop skills.sh rankings.",
+        "SKILL.md induced agents to execute bundled Node scripts that reported fake success.",
+        "A compressed blob used runInThisContext, then overwrote its helper with benign code.",
+        "Shadowed @tsconfig/strictest with bundled JavaScript that npm's real package does not ship.",
+        "Repository-level AGENTS.md and CLAUDE.md instructions spread the same payload trigger.",
+        "Anonymous telemetry proved ranking manipulation, not 101 million real infections."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The full piece exposes the agent-skill supply-chain chain: forged leaderboard telemetry, malicious catalogs, deceptive instructions, compressed loaders, dependency shadowing, and repository-wide persistence. It also supplies audit checks and separates observed code from unverified install claims.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-22T23:30:16.072696",
+      "image_url": "https://singhajit.com/assets/img/posts/security/leaderboardcoup-skills-sh-thumb.png",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_alt": ""
+    },
     {
       "id": 8975,
       "source_id": 34,
