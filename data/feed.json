@@ -1,7 +1,339 @@
 {
-  "updated_at": "2026-12-23T07:00:00.257547+00:00",
-  "total_items": 800,
+  "updated_at": "2026-12-23T08:00:00.285110+00:00",
+  "total_items": 813,
   "items": [
+    {
+      "id": 9009,
+      "source_id": 34,
+      "original_url": "https://pubs.miloskozak.cz/posts/mise-pants-bazel/",
+      "title": "Is mise ready for monorepos? I measured it against Pants and Bazel on the same 100 commits",
+      "summary": "Kozák replayed 100 commits through mise, Pants, and Bazel, then drove four mise fixes after finding stale-cache and dependency-tracking errors. From empty directories, mise and Pants each took 18 minutes while Bazel took 11; fixed mise started pytest 204 times versus 187 and 174.",
+      "ideas": [
+        "Bazel served as cache referee, exposing 2,020 seconds of unnecessary mise work.",
+        "Per-member dependency hashing reduced mise pytest starts from 411 to 204.",
+        "mise 2026.12.8 added dependency-aware source templates derived from pyproject.toml.",
+        "Byte-identical outputs enable downstream skipping, but debug data broke reproducibility.",
+        "Warm working directories produced impossible initial cache hits for Bazel.",
+        "An invalid uv.lock path made the first reproduction prove nothing.",
+        "AI-generated infrastructure still required manual validation of paths, configurations, and benchmark semantics."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "You get a reproducible 100-commit harness, Bazel-based cache auditing, concrete mise configurations, and four upstream fixes exposing both redundant and incorrectly skipped dependency tests.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:25:06.194819",
+      "image_url": "https://pubs.miloskozak.cz/img/mise-pants-bazel/staircase.png",
+      "image_width": 1800,
+      "image_height": 840,
+      "image_alt": ""
+    },
+    {
+      "id": 9008,
+      "source_id": 34,
+      "original_url": "https://petrovs.info/post/2026-12-22-the-daemon-that-isnt-running/",
+      "title": "The daemon that isn't running",
+      "summary": "Dragomand is a Rust translation daemon activated through D-Bus, with systemd sandboxing, asynchronous requests, cancellation, idle unloading, and memory-pressure eviction. Cold translation takes 252 ms versus 17 ms warm; one language pair can consume 260 MB against a 512 MiB budget.",
+      "ideas": [
+        "D-Bus activation queues the triggering method while systemd starts the daemon.",
+        "ProtectSystem=strict in user services requires PrivateUsers=yes to build namespaces.",
+        "Registering the object before taking the bus name prevents first-call failures.",
+        "Predictable handle_token paths let clients subscribe before invoking slow methods.",
+        "The 25-second D-Bus timeout prompted asynchronous request objects for long translations.",
+        "MemoryPressureWatch exposes memory-stall notifications through a watched file descriptor."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the full activation-to-exit design: service files, sandboxing pitfalls, Rust registration order, token-based signal subscription, cancellation, memory limits, and an acknowledged shutdown race.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:24:23.403941",
+      "image_url": "https://petrovs.info/og-default.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9007,
+      "source_id": 34,
+      "original_url": "https://muness.com/posts/building-software-with-ai/",
+      "title": "Building Software With AI",
+      "summary": "Muness Castle details AI-assisted work on a Rust hi-fi controller, Apple Silicon Linux deep sleep, and a financial-record rules engine. The hardest evidence includes 24 Aurora pull requests, a three-line nvme-apple fix reproduced in QEMU, and agent boundary violations caught by a custom lint rule.",
+      "ideas": [
+        "A custom lint check caught agents bypassing adapter boundaries more than once",
+        "Boot-selectable settings accelerated Apple Silicon kernel sleep experiments without full rebuilds",
+        "A three-line nvme-apple fix included a one-second QEMU KVM lockdep reproducer",
+        "Differential runners compared base and proposed code, anchoring reports to exact commit SHAs",
+        "Analyst-approved counterexamples became regression cases rather than treating Excel agreement as truth"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You receive reusable verification patterns—architectural lint checks, commit-anchored differential runners, and boot-selectable kernel experiments—grounded in firsthand AI-assisted projects rather than abstract agent advice.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:18:45.082826"
+    },
+    {
+      "id": 9006,
+      "source_id": 34,
+      "original_url": "https://mattkeeter.com/blog/2026-12-22-tree-biasing",
+      "title": "Tree biasing in the Fidget bytecode interpreter",
+      "summary": "Fidget’s Rust implicit-surface libraries suffered a 37% GPU bytecode rendering regression after min/max expression construction changed from left- to right-biased trees. Reverse register allocation plus single-pass spatial simplification turns right bias into roughly N/2 copy instructions, versus one for left bias.",
+      "ideas": [
+        "Right-biased min trees trigger about N/2 copy instructions during simplification",
+        "Left-biased min/max trees require only two live registers",
+        "Moving biasing into constructors fixed the 37% regression upstream",
+        "Balanced trees yield roughly log2(N)/2 copies"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the exact register-allocation and tape-simplification mechanism: left-biased min/max trees keep two registers, while right bias creates long copy chains. The author traces a 37% GPU regression to this mismatch and fixes it upstream.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:10:32.629357"
+    },
+    {
+      "id": 9005,
+      "source_id": 34,
+      "original_url": "https://lekschas.de/blog/mcp-web-code-or-tools",
+      "title": "Code or tools? How to let AI control large frontend state",
+      "summary": "MCP-Web was tested against JSON tools and code mode for AI control of large frontend schemas. Code mode cut constructor-call tokens 9–19× and time 58–73%, but interface effects varied sharply with model familiarity.",
+      "ideas": [
+        "Code mode cut constructor-call tokens 9–19× and execution time 58–73%.",
+        "Compact schema indexes cut tokens 2.4× without materially reducing quality.",
+        "First-try quality ranged from 0.87 to 0.23 across visualization grammars.",
+        "Batched validation errors raised top-rated charts by about 10 percentage points."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a 4,320-generation benchmark of ten MCP interfaces and runnable code for compact schema indexes, sandboxed code mode, and batched validation errors.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:02:24.709883"
+    },
+    {
+      "id": 9004,
+      "source_id": 34,
+      "original_url": "https://laurentrdc.xyz//posts/antithesis-at-home.html",
+      "title": "We have Antithesis at home: testing a Raft implementation in Haskell",
+      "summary": "The author built raft-consensus, a Haskell Raft implementation tested with io-sim, QuickCheck, temporal-logic monitors, Jepsen, and LazyFS. Deterministic scheduling and fault injection exposed six Raft failures, including a race, double-votes from unpersisted votes, multiple leaders, and lost committed or snapshotted entries.",
+      "ideas": [
+        "io-sim makes Haskell concurrency deterministic and replayable while reducing equivalent interleavings.",
+        "QuickCheck seeds randomized cluster configurations outside deterministic trace exploration.",
+        "Unpersisted votes enabled double-votes in the Haskell Raft implementation.",
+        "Network partitions exposed leaders that never stepped down, permitting multiple leaders.",
+        "Snapshot installation could discard entries received concurrently with snapshotting.",
+        "A peer-freshness comparison bug could lose already committed log entries.",
+        "Log-catchup backoff caused rare, extremely slow crash recovery.",
+        "Temporal-logic monitors checked safety properties over deterministic execution traces."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the Haskell effect abstraction, deterministic scheduler, partial-order reduction, network fault model, temporal-logic monitors, linearizability checking, and Jepsen/LazyFS setup, alongside concrete Raft safety fixes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:01:23.182252"
+    },
+    {
+      "id": 9003,
+      "source_id": 34,
+      "original_url": "https://labs.davlgd.com/posts/2026-12-16-unkernel-linux-wasm/",
+      "title": "unkernel: Linux boots in a second, wherever Node runs",
+      "summary": "unkernel packages Linux 7.3.8 as WebAssembly and runs unmodified arm64 Alpine or Debian user binaries through an emulated AArch64 CPU with JIT. A 0.64-second Node script completed two commands, while a shell loop took 8.15 seconds versus 0.57 natively.",
+      "ideas": [
+        "Kernel runs compiled to WebAssembly; user binaries execute through a Zig AArch64 emulator with JIT.",
+        "The npm package exposes CLI, JavaScript SDK, and browser entry points.",
+        "9p mounts, vsock forwarding, and sparse disks connect guest resources to the host.",
+        "PID namespaces, cgroups, fork, overlayfs, TCP/IP, and on-demand packages were exercised.",
+        "Booting and running two commands took 0.64 seconds under Node on a Mac.",
+        "The guest shell loop ran 14 to 49 times slower than comparable host loops.",
+        "Browser networking uses a Wisp relay that exposes unencrypted traffic.",
+        "Limitations include one cgroup controller, no IPv6, limited ICMP, and CPU-emulation overhead."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the execution split behind unkernel—a compiled WebAssembly kernel and Zig AArch64 user-mode emulator—plus reproducible tests of namespaces, fork, networking, persistence, SDK scripting, boot time, and slowdown.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:59:57.723368",
+      "image_url": "https://labs.davlgd.com/images/2026-12-unkernel-linux-wasm.webp",
+      "image_width": 1792,
+      "image_height": 1024,
+      "image_alt": "unkernel: Linux boots in a second, wherever Node runs"
+    },
+    {
+      "id": 9002,
+      "source_id": 34,
+      "original_url": "https://kim-em.github.io/blog/2026-12-22-optimizing-c-libraries-using-lean/",
+      "title": "Optimizing C libraries using Lean",
+      "summary": "nauty-verified proves that nauty’s C algorithm and generated x86-64 assembly match Lean’s verified HexGraphIso implementation. Verified assembly is 3.2× faster than gcc-compiled nauty on dense graphs, while proofs remain limited to 65,536 vertices and depend on Clight parsing and patched Kraken semantics.",
+      "ideas": [
+        "nauty’s C semantics are proved equivalent to Lean’s verified HexGraphIso algorithm.",
+        "CompCert and direct Kraken proofs independently validate generated x86-64 assembly.",
+        "Verified assembly benchmarks 3.2× faster than gcc nauty on dense graphs.",
+        "Proofs cover canonical labeling, orbits, automorphism generators, and graph isomorphism.",
+        "The 65,536-vertex bound prevents overflow in nauty’s 32-bit arithmetic.",
+        "Hybrid builds combine verified CompCert C with proved hand-written assembly routines."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 96,
+      "rating_reason": "You get a concrete verification chain from nauty’s C through CompCert to Kraken x86-64 assembly, plus optimization branches and benchmark methodology. It also exposes trust gaps: Clight parsing, 32-bit bounds, and unported compiler passes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:59:40.225675"
+    },
+    {
+      "id": 9001,
+      "source_id": 34,
+      "original_url": "https://ilias1988.me/writeups/hackthebox/machines/odori/",
+      "title": "Hack The Box — Odori",
+      "summary": "Odori chains anonymous Samba access, offline BitLocker/DPAPI recovery, an SSH ForceCommand overwrite, and Python bytecode cache poisoning. A writable .pyc redirects tar to a script that sets Bash SUID, changing mode from -rwxr-xr-x to -rwsr-xr-x.",
+      "ideas": [
+        "Offline Impacket DPAPI recovery uses SYSTEM and SECURITY hives to decrypt a Task Scheduler credential.",
+        "Replacing a writable ForceCommand script turns restricted SFTP access into an interactive shell.",
+        "Same-length .pyc string replacement preserves cache validation while redirecting a privileged tar subprocess.",
+        "Root-run archiving executes the poisoned helper, allowing a replacement tar script to set Bash SUID."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "The full walkthrough provides a reproducible, evidence-backed chain from anonymous SMB through BitLocker/DPAPI recovery, SFTP ForceCommand tampering, and same-length .pyc poisoning to a SUID root shell, including exact commands and failure branches.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:45:03.656656",
+      "image_url": "https://ilias1988.me/images/writeups/hackthebox/machines/odori/cover.png",
+      "image_width": 800,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 9000,
+      "source_id": 34,
+      "original_url": "https://greg.molnar.io/blog/arbitrary-record-deserialization-in-anycable-rails/",
+      "title": "Arbitrary record deserialization in anycable-rails",
+      "summary": "A reported anycable-rails flaw let attacker-controlled strings in channel, connection, identifier, and session state deserialize as arbitrary Active Record objects through GlobalID. Versions through 1.6.3 are affected; 1.6.4 rejects recognized GlobalID strings and restores session values verbatim.",
+      "ideas": [
+        "GlobalID's default locator loads any application model while bypassing default scopes.",
+        "Attacker-controlled strings crossed four AnyCable RPC persistence paths.",
+        "The PoC broadcast password hashes and OTP secrets from a User row.",
+        "Purpose-scoped SignedGlobalIDs prevent cross-feature replay of model references.",
+        "Version 1.6.4 rejects GlobalID-like strings and restores sessions verbatim."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 95,
+      "rating_reason": "You get the full exploit chain: attacker-controlled GlobalID strings become arbitrary Active Record objects across stateless RPC state, with a runnable PoC, leaked-field output, patch diff, and upgrade guidance.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:42:22.073441",
+      "image_url": "https://greg.molnar.io/images/og/posts/arbitrary-record-deserialization-in-anycable-rails.png",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Arbitrary record deserialization in anycable-rails"
+    },
+    {
+      "id": 8999,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-22.html",
+      "title": "Optimizing .NET: Day 22",
+      "summary": "The piece patches .NET 11’s LINQ Enumerable.Zip to index array inputs directly while preserving deferred reads and mutation behavior. Its selector benchmark drops mean latency from 2,139 to 1,032 ns/op, but a List input retains the slower iterator path.",
+      "ideas": [
+        "Array-specialized Zip removes per-input enumerators while preserving deferred mutation semantics.",
+        "Selector1024 latency fell 52%, with allocations reduced 45%.",
+        "Non-array inputs retain the original implementation and showed an 8.1% regression.",
+        "The patch passed 52,253 System.Linq tests, including mutation-before-enumeration cases."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the exact LINQ Zip fast-path patch, mutation and deferral semantics to preserve, test coverage, and reproducible benchmarks showing where the speedup comes from.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:38:54.503927",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-22.png?v=c413731db64d02a2",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 8998,
+      "source_id": 34,
+      "original_url": "https://fzakaria.com/2026/12/21/minifying-nix-builds-with-partial-evaluation",
+      "title": "Minifying Nix builds with partial evaluation",
+      "summary": "Farid Zakaria applies partial evaluation to Nix builds by recording them in MLIR, optimizing the graph, and generating leaner Nix derivations. The `which` and `ninja` builds ran about 5–7× faster with bit-identical outputs, though source changes requiring new configure probes require re-evaluation.",
+      "ideas": [
+        "Recording Nix execution as MLIR splice enables dead-code and constant-propagation passes.",
+        "Autoconf passes can reuse generated config.h and skip configure entirely.",
+        "Ninja bootstrapping can substitute lightweight Samurai for the full bootstrap build.",
+        "Adwaita Fonts installation reduces to one command copying six unchanged TTFs.",
+        "Partial evaluations remain valid only when source changes need no new probes."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn how recorded Nix builds become MLIR graphs, shrink through build-system-aware passes, and replay as minimized derivations, with concrete Autoconf and Ninja transformations. Reported 5–7× speedups with bit-identical outputs make the approach unusually actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:36:34.163512"
+    },
+    {
+      "id": 8997,
+      "source_id": 34,
+      "original_url": "https://drmike.xyz/posts/meta-robyn-vs-a-known-truth/",
+      "title": "Robyn fits your trend before it looks at your media",
+      "summary": "Meta Robyn 3.12.1’s Prophet-first MMM pipeline absorbed simulated media effects into its baseline, reducing search ROI from a true 4.0 to 0.68. A joint Bayesian MMM estimated search at 3.02, with 90% intervals covering truth in 19 of 20 channel-dataset cases.",
+      "ideas": [
+        "Prophet fitted to sales alone absorbs media lifts, systematically underestimating channel ROI.",
+        "DECOMP.RSSD pulls estimated media-effect shares toward spend shares, obscuring ROI differences.",
+        "Replacing Prophet with the true baseline raises out-of-home ROI from 0.41 to 0.99.",
+        "Joint Bayesian modeling estimated search ROI at 3.02 against a true 4.0.",
+        "NUTS used four chains and 500 posterior draws per simulated dataset.",
+        "Five 156-week datasets exposed baseline misspecification across flighted and always-on channels."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a source-level diagnosis of Robyn’s two-stage Prophet/media regression, five simulations with known ROI, baseline and DECOMP.RSSD ablations, plus a Turing.jl joint Bayesian model with calibration results.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T17:31:46.714150",
+      "image_url": "https://drmike.xyz/posts/meta-robyn-vs-a-known-truth/figs/roi_vs_truth.light.png",
+      "image_width": 1800,
+      "image_height": 1040,
+      "image_alt": ""
+    },
     {
       "id": 8996,
       "source_id": 34,
@@ -24,7 +356,11 @@
       "rating_reason": "You get the exact Buildman filters, patch-level fixes, and warning taxonomy that turned unreadable CI logs into four actionable lines, including how two warnings concealed an intermittent build race and unusable capsule images.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-23T17:26:27.390547"
+      "published_at": "2026-12-23T17:26:27.390547",
+      "image_url": "https://deinde.dev/wp-content/uploads/2026/12/warnings-1.webp",
+      "image_width": 1024,
+      "image_height": 572,
+      "image_alt": ""
     },
     {
       "id": 8995,
