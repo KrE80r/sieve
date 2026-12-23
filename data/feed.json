@@ -1,7 +1,516 @@
 {
-  "updated_at": "2026-12-23T18:00:00.515045+00:00",
-  "total_items": 830,
+  "updated_at": "2026-12-23T19:00:00.275774+00:00",
+  "total_items": 848,
   "items": [
+    {
+      "id": 9044,
+      "source_id": 34,
+      "original_url": "https://paolino.me/takt-0-2/",
+      "title": "Takt is the infrastructure I wish coding agents came with",
+      "summary": "Takt 0.2 coordinates Claude Code and Codex jobs across hosts with cgroup-v2 admission, GPU queuing, MCP notifications, and scratch cleanup. In a 48-job replay, measured memory cut median queue wait from 50 to 40 minutes, though the simulator omitted OOM kills.",
+      "ideas": [
+        "Admit jobs using cgroup v2 usage forecasts, median peaks, and a 10% PSI threshold.",
+        "Replay 48 synthetic jobs to compare reservation and measurement-based scheduling.",
+        "Protect coding agents by placing jobs in separate systemd memory slices.",
+        "Prevent GPU starvation by blocking later jobs after a one-minute wait.",
+        "Share identical in-flight test results and artifacts across agent requests.",
+        "Clean agent scratch directories after three idle days while preserving unpushed work.",
+        "Admit work across hosts based on container-image warmup and job duration."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the concrete cgroup v2 admission logic, PSI backpressure, replayable benchmark method, GPU anti-starvation mechanism, and systemd-slice protections behind a coding-agent job scheduler.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:28:18.550045"
+    },
+    {
+      "id": 9043,
+      "source_id": 34,
+      "original_url": "https://onmyway133.com/posts/how-to-keep-secret-safe-from-ai-agents/",
+      "title": "How to keep secret safe from AI agents",
+      "summary": "The article shows secret controls for AI coding agents: Varlock encryption, Freepass approval, Claude Code and sandbox-runtime isolation, and a Varlock credential proxy. The proxy swaps in a real Stripe key only for `api.stripe.com`, but authorized actions remain possible, requiring scoped, short-lived credentials.",
+      "ideas": [
+        "Hide AWS, SSH, and environment credentials from agent shell and file tools.",
+        "Claude Code shell sandboxing does not cover local MCP servers or hooks.",
+        "Bind real credentials to approved domains through a local proxy.",
+        "Pair same-user credential proxies with OS sandboxing.",
+        "Restrict agent credentials by scope and expiry because proxies cannot constrain actions."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "The full piece maps three secret-exposure stages to concrete mitigations: encrypted `.env` values, OS-enforced read/network denies, and domain-bound credential proxying, with runnable Claude Code, sandbox-runtime, Varlock, and Freepass configurations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:25:16.910996"
+    },
+    {
+      "id": 9042,
+      "source_id": 34,
+      "original_url": "https://mcginniscommawill.com/posts/2026-12-23-formal-verification-guided-development/",
+      "title": "Formal-Verification-Guided Development: A Rampart Case Study",
+      "summary": "Rampart pairs a Go GitHub branch-protection auditor with a TLA+ model of audit and apply decisions. TLC checked 468 distinct states for three repositories, validating four fail-closed invariants, while fuzz and property tests separately narrow—but do not close—the gap to the Go implementation.",
+      "ideas": [
+        "Model reads as four states with nondeterministic repository outcomes.",
+        "Four invariants prohibit silent passes, ineligible writes, and unverified success.",
+        "Three repositories produce 953 generated and 468 distinct TLC states.",
+        "Property and fuzz tests narrow the gap between the TLA+ model and Go code.",
+        "A marshaling property test caught required_checks being silently dropped.",
+        "CI uses pinned tla2tools v1.8.0 with JDK 11 or newer."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "The full case study gives you Rampart’s TLA+ invariants, state model, CI setup, and complementary fuzz/property tests, while candidly showing why a 468-state model cannot prove the Go implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:23:00.941264",
+      "image_url": "https://mcginniscommawill.com/images/defaults/hero.png",
+      "image_width": 1536,
+      "image_height": 1024,
+      "image_alt": ""
+    },
+    {
+      "id": 9041,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/muse-glimmer-1-5-30b-m1max-test/",
+      "title": "Running Muse Glimmer 1.5 30B on M1 Max and EVO-X2",
+      "summary": "Meta’s dense Muse Glimmer 1.5 30B was benchmarked in llama.cpp on an M1 Max and Ryzen AI Max+ 395, covering throughput, memory, speculative decoding, coding, tools, vision, and long context. Drafting accelerated code 1.6–3.1×, but EVO-X2 failed the final-heading recall test at 99,226 tokens.",
+      "ideas": [
+        "Dense 29.6B model sustained roughly 11.7–14.5 tokens/s across 64K contexts",
+        "DFlash-2 speculative decoding accelerated code generation 1.6× to 3.1×",
+        "Japanese prose draft acceptance fell to 5.2–13%, sometimes slowing EVO-X2 by 30%",
+        "EVO-X2 missed the final heading in all five 99,226-token recall trials",
+        "All 80 BST and localStorage BBS trials passed across hardware and reasoning modes",
+        "Tool calls produced valid JSON, but nonexistent-city recovery failed in 11 of 16 runs",
+        "Alternating 39 sliding-window and 13 global layers enabled 120K-token recall"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You gain reproducible llama.cpp flags, model internals, and original measurements exposing how memory bandwidth, draft acceptance, reasoning effort, and positional behavior affect this 30B model.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:18:35.977244"
+    },
+    {
+      "id": 9040,
+      "source_id": 34,
+      "original_url": "https://jtsylve.blog/post/2026/12/22/APFS-Purgeable-Files",
+      "title": "Purgeable Files",
+      "summary": "APFS tracks reclaimable files through inode flags and B-tree records, selecting candidates by urgency and inactivity before deletion, dataless conversion, or offline tombstoning. The hardest details are subtype 16 record layouts, purge-flag bitmasks, and the 14-day, 5-day, then zero-age fallback sequence.",
+      "ideas": [
+        "Expanded APFS purgeable records use subtype 16 and object ID 7.",
+        "Purging preserves metadata while replacing file contents with dataless or tombstoned state.",
+        "APFS filters candidates by urgency, inactivity age, ownership, open status, and start time.",
+        "Offline purge tombstones survive until mount cleanup deletes entries and inodes.",
+        "Forensic records can reconstruct vanished files’ size, owner, and access time."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You gain exact APFS purgeable-record layouts, purge flags, selection rules, and tombstone behavior, plus forensic acquisition pitfalls that a high-level description would omit.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:15:20.074716"
+    },
+    {
+      "id": 9039,
+      "source_id": 34,
+      "original_url": "https://jtsylve.blog/post/2026/12/22/APFS-Attribution-Tags",
+      "title": "File Attribution Tags",
+      "summary": "APFS attribution tags link regular files to the first eligible program that accessed them through a 53-bit identifier hash. Extended field 19 and object-ID 9 file-info records expose tag mappings, but tags omit timestamps and can be altered by later read access.",
+      "ideas": [
+        "Recompute APFS attribution hashes by truncating SHA-256 to 53 bits.",
+        "Enumerate tagged files via inode extended field type 19.",
+        "Resolve identifiers through File System Tree object-ID 9 records.",
+        "Read volumes read-only; mounted reads can create new attribution tags.",
+        "Tags identify first eligible accessor, not creator or modification time."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "The full post provides inode flag and extended-field layouts, deterministic SHA-256 tag derivation, File System Tree record encoding, and forensic acquisition caveats that enable practical APFS artifact enumeration.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:15:00.409630"
+    },
+    {
+      "id": 9038,
+      "source_id": 34,
+      "original_url": "https://j11g.com/configuring-dkim-in-postfix",
+      "title": "Configuring DKIM in Postfix",
+      "summary": "The author migrated four domains from Exim to Postfix and added OpenDKIM before an SMTP smarthost. The setup uses 2048-bit keys and both milter paths; a missing InternalHosts entry left website mail unsigned and failing DMARC.",
+      "ideas": [
+        "Rotate legacy 1024-bit DKIM keys into 2048-bit OpenDKIM selectors.",
+        "List every mail-originating server in InternalHosts, or OpenDKIM silently skips signing.",
+        "Configure smtpd_milters and non_smtpd_milters so every Postfix ingress path invokes OpenDKIM.",
+        "Choose fail-open milter behavior to avoid blocking mail when OpenDKIM is unavailable.",
+        "Sign List-Unsubscribe headers while avoiding duplicate application-generated DKIM signatures.",
+        "Test the production mail path for aligned DKIM, SPF, and DMARC results.",
+        "With a smarthost, aligned DKIM can satisfy DMARC even when provider SPF is misaligned."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a reproducible Postfix/OpenDKIM setup with key rotation, milter wiring, trusted-host troubleshooting, DMARC alignment, and end-to-end Gmail verification. The production-path failure analysis catches a subtle unsigned-mail trap that local sendmail tests miss.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:12:49.180536",
+      "image_url": "https://j11g.com/content/images/configuring-dkim-in-postfix/SCR-20261222-ryor.webp",
+      "image_width": 1200,
+      "image_height": 849,
+      "image_alt": ""
+    },
+    {
+      "id": 9037,
+      "source_id": 34,
+      "original_url": "https://hyper.dev/2026/letloop-3-changing-a-running-world/",
+      "title": "letloop - 3 - changing a running world, a story from Schevana",
+      "summary": "Schevana, Pavel Uvarov’s Chez Scheme desktop, replaces changed libraries while running while preserving selected state and rebinding dependent environments. Its 191-line reload module detects text changes, topologically orders dependencies, defers text snapshots until success, and leaves already-created procedures bound to old code.",
+      "ideas": [
+        "Persistent values live in hidden globals keyed by file path and variable name.",
+        "Reload candidates are topologically sorted to detect circular import dependencies.",
+        "Environment imports are rebound so callers receive newly evaluated libraries.",
+        "Ephemerons prevent reload bookkeeping from retaining closed REPL environments.",
+        "Text snapshots update only after successful reloads, preserving retryability after failure.",
+        "Existing closures retain old code even when their libraries are replaced.",
+        "A reload lock pauses drawing and timers to avoid mixed-version worlds."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a line-by-line account of Schevana’s 191-line live-reload path, including how persistent state, import rebinding, dependency ordering, ephemeron cleanup, and reload locking actually work.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:11:24.306445"
+    },
+    {
+      "id": 9036,
+      "source_id": 34,
+      "original_url": "https://hyper.dev/2026/letloop-2-changing-a-program-while-it-runs/",
+      "title": "letloop - 2 - changing a program while it runs",
+      "summary": "Schevana is a Chez Scheme desktop whose REPL can redefine live procedures, create sandboxed environments, and reload changed libraries without restarting. Its scheduler yields every 10,000 fuel units, while captured closures retain old code and sealed core calls bypass world-level redefinitions.",
+      "ideas": [
+        "Cooperative Chez engines suspend every 10,000 fuel units, preventing infinite REPL loops.",
+        "REPL definitions shadow only world-level names; sealed library calls remain unchanged.",
+        "reload! re-evaluates changed libraries and importers while preserving state and at-load-once effects.",
+        "Environment forwarders follow parent rebindings but reject writes from child scopes.",
+        "The hacker edition splices internals into /, enabling redefinitions at core call sites.",
+        "Captured closures retain pre-reload code even when their library is re-evaluated."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full walkthrough reveals the exact environment, scheduling, name-resolution, and dependency-reload mechanics behind Schevana’s live patching, including where redefinitions fail and why closures stay stale.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:10:32.785727"
+    },
+    {
+      "id": 9035,
+      "source_id": 34,
+      "original_url": "https://henriemategui.com/post/becoming-admin-on-a-deals-platform",
+      "title": "Becoming admin on a deals platform",
+      "summary": "A deals platform exposed a NEXT_PUBLIC GraphQL API key, allowing an unauthenticated email lookup and a changeRole mutation to elevate a test account to ADMIN. The exposed admin panel covered 62,000 users and publishing routes for Discord, Telegram, and WhatsApp audiences totaling nearly 180,000 members.",
+      "ideas": [
+        "NEXT_PUBLIC secrets ship in browser bundles and cannot authorize privileged requests.",
+        "Unauthenticated getUserByEmail enables account enumeration and user-ID discovery.",
+        "A public API key plus changeRole enables direct ADMIN privilege escalation.",
+        "Session middleware copied stale roles, requiring reauthentication after escalation.",
+        "Admin publishing routes exposed nearly 180,000 messaging subscribers to phishing.",
+        "The vendor fixed authorization by removing the key and enforcing session checks."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a reproducible privilege-escalation chain: extract a public Next.js API key, enumerate user IDs through GraphQL, change roles, and reach admin functions, with concrete requests, impact data, and the authorization fix.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:09:07.089673",
+      "image_url": "https://henriemategui.com/posts/becoming-admin-on-a-deals-platform/cover.jpg",
+      "image_width": 1600,
+      "image_height": 900,
+      "image_alt": "Becoming admin on a deals platform"
+    },
+    {
+      "id": 9034,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-23.html",
+      "title": "Optimizing .NET: Day 23",
+      "summary": "A .NET patch specializes Enumerable.TakeLast(1) to replace its bounded queue with a single variable for uncounted streams. On 4,096 items, mean latency fell from 12,501 ns to 2,765 ns and allocations from 168 to 56 bytes, while 52,253 System.Linq tests passed.",
+      "ideas": [
+        "TakeLast(1) can overwrite one variable instead of maintaining a queue.",
+        "The specialized iterator preserves int.MaxValue overflow behavior.",
+        "Disposal must complete before the final value is yielded.",
+        "Count-known lists bypass the stream-specific iteration path.",
+        "Benchmarks show 78% lower latency and 67% fewer allocations."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the exact LINQ iterator patch, compatibility tests, and a reproducible BenchmarkDotNet setup, including the subtle overflow and disposal semantics preserved by the optimization.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:07:37.830106",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-23.png?v=2fdd6fdfd57cfe7f",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9033,
+      "source_id": 34,
+      "original_url": "https://gaggl.com/blogs/2026-12-23-local-is-not-the-same-as-accountable/",
+      "title": "What the Research Asks of Home Assistant",
+      "summary": "The article audits Home Assistant against peer-reviewed smart-home privacy research and proposes destination allowlists enforced at integration boundaries. Its repository count found 295 of 911 hardware integrations use vendor clouds, while IoT tests showed all observed third-party destinations could be blocked without breaking devices.",
+      "ideas": [
+        "Peekaboo manifests constrain outbound smart-home data to declared purpose and detail.",
+        "Home Assistant lacks per-integration destination allowlists and enforceable egress policies.",
+        "295 of 911 audited Home Assistant integrations depend on vendor cloud services.",
+        "Pi-hole’s default list missed 91% of blockable IoT destinations.",
+        "Local-network identifiers exposed 94% of 3,860 households.",
+        "Custom integration flaws enabled unauthenticated reads of stored credentials."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You learn where Home Assistant’s trust boundary fails, how Peekaboo and Karl constrain data, and which router-level egress rules approximate research-grade gatekeeping.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:06:50.712087"
+    },
+    {
+      "id": 9032,
+      "source_id": 34,
+      "original_url": "https://alphasec.io/hardening-gke-nodes-to-cis-level-2-with-a-daemonset/",
+      "title": "Hardening GKE Nodes to CIS Level 2 with a DaemonSet",
+      "summary": "A privileged DaemonSet starts COS's cis-level2.service on every GKE node and reapplies it after replacement or reboot. In the demo, checks expanded from about 64 to 112 with no failures, but privileged access, a pre-hardening scheduling window, configuration drift, and Autopilot restrictions remain.",
+      "ideas": [
+        "COS exposes cis-level2.service and cis-compliance-scanner.timer for automated CIS checks.",
+        "DaemonSet uses host PID namespace and nsenter to invoke systemctl on node PID 1.",
+        "Demo scans expanded from roughly 64 Level 1 checks to 112 checks.",
+        "Privileged pod images should be digest-pinned and protected with Cosign signing.",
+        "Taints can block workload scheduling until hardening completes.",
+        "Autopilot blocks this approach because privileged containers require approved partners."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a reproducible GKE hardening pattern: the exact nsenter command, CIS service and timer behavior, demo scan counts, and operational failure modes involving privilege, scheduling races, drift, and Autopilot.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T04:54:14.819392",
+      "image_url": "https://storage.ghost.io/c/2d/d0/2dd0ff69-8752-4a55-b5f5-6b89036364ec/content/images/2026/12/alphasec-social-card-2.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9031,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/autocolmap",
+      "title": "AutoCOLMAP: an LLM tunes COLMAP, and a rule table does most of the work",
+      "summary": "AutoCOLMAP uses a locally served Qwen3.8-27B agent to tune COLMAP for Gaussian-splatting camera poses. Its ablations attribute 1.80 dB on ARKitScenes to hand-written rules and only 0.44 dB to six LLM trials; median search time reaches 18.2 hours.",
+      "ideas": [
+        "Stage 1 rules contribute 1.80 dB; six LLM trials add 0.44 dB.",
+        "High COLMAP registration counts can conceal catastrophically broken trajectories.",
+        "Original 3DGS conversion keeps only COLMAP's first submodel.",
+        "Median AutoCOLMAP searches consume 3.7 to 18.2 hours.",
+        "Adjacent validation and test frames couple video-search PSNR.",
+        "Video profiles lower SIFT peak threshold to 0.004 and inliers to 15."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get exact COLMAP parameters, capture-profile thresholds, the agent-loop protocol, validation-leakage analysis, and compute budgets, plus ablations attributing 1.80 dB to rules and only 0.44 dB to the LLM.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T04:53:36.457934",
+      "image_url": "https://ai.satyajit.si/articles/autocolmap/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
+    {
+      "id": 9030,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/agx-mesh-thunderbolt-macs",
+      "title": "agx-mesh: two M1 MacBooks, one model, and 80 round trips over Thunderbolt 4 for every pass",
+      "summary": "agx-mesh splits Qwen4-35B-A3B inference across two Linux-booted M1 Pro Macs, using a custom Thunderbolt 4 DMA driver and llama.cpp GPU backend. The pair reaches 39.6 tok/s, but only 1.43× one Mac without drafting, and the benchmark changes kernels, split mode, transport, and drafting together.",
+      "ideas": [
+        "Qwen4’s 40 layers require 80 tensor-split exchanges per decoding pass.",
+        "Synchronized cacheable receives reduced 4 KiB all-reduce latency from 383.6 to 8.8 µs.",
+        "Drafting lowers exchange count per token from roughly 80 to 33.",
+        "Two Macs deliver 39.6 tok/s, but only 1.43× without drafting.",
+        "The experimental stack lacks encryption, authentication, and broad chip support."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a source-level account of how BoltLink’s DMA transport and custom llama.cpp backend cut Thunderbolt RPC latency, plus a careful accounting of why the published 2.1× speedup cannot be attributed to the cable alone.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T04:52:36.779732",
+      "image_url": "https://ai.satyajit.si/articles/agx-mesh-thunderbolt-macs/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
+    {
+      "id": 9029,
+      "source_id": 34,
+      "original_url": "https://ahmedmemon.io/posts/bpf-probe-write-user-linux-6-8/",
+      "title": "bpf_probe_write_user returns -EFAULT on a COW page and -EPERM in a kworker",
+      "summary": "A 16-case libbpf lab on Linux 6.8.0-149 measures bpf_probe_write_user across memory types, BPF attach points, and execution contexts. The helper returned -EFAULT on an inherited COW page, but a 16-byte write across an unmapped boundary changed 8 bytes before failing.",
+      "ideas": [
+        "COW pages fail until a normal write makes the child PTE writable.",
+        "Cross-page writes can partially modify memory before returning -EFAULT.",
+        "Hardirq, kworker, and exiting-task contexts return -EPERM before copying.",
+        "Addresses resolve in the triggering task’s current address space.",
+        "Non-GPL programs fail verification because the helper is GPL-only.",
+        "Loading the helper emits a rate-limited kernel corruption warning."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 94,
+      "rating_reason": "The full lab provides reproducible libbpf code and kernel-path analysis showing exactly when bpf_probe_write_user succeeds, partially writes, faults on COW pages, or returns -EPERM by execution context.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T04:52:17.017728",
+      "image_url": "https://ahmedmemon.io/og/bpf-probe-write-user-linux-6-8.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "bpf_probe_write_user: 16 cases on Linux 6.8 — Ahmed Memon"
+    },
+    {
+      "id": 9028,
+      "source_id": 4,
+      "original_url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
+      "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+      "summary": "DNSSEC's aggressive NSEC synthesis let signed child zones forge authenticated parent-zone answers in BIND, Unbound, PowerDNS Recursor, and Knot Resolver. The attack needs a specific NSEC proof; only 51 of 1,438 surveyed TLDs supplied one.",
+      "ideas": [
+        "Aggressive NSEC synthesis reused child denial proofs for nonexistent parent-zone names.",
+        "A child-zone signature could pass validation as if it covered a parent wildcard.",
+        "Attackers needed only a DNSSEC-signed domain, without traffic interception or stolen keys.",
+        "BIND, Knot Resolver, and PowerDNS returned forged answers carrying DNSSEC's AD flag.",
+        "The AD flag could make trusting clients accept addresses the parent operator never published.",
+        "Unbound blocked the basic attack but permitted a variant lacking the authenticated flag.",
+        "Technitium and Hickory DNS produced no forged answers in researchers' tests.",
+        "Formal verification modeled ten DNSSEC documents to expose the cross-zone proof failure.",
+        "The technique required parent names absent from NSEC records and preserved existing records.",
+        "Aggressive synthesis was enabled by default across all four affected resolver products.",
+        "Unbound's aggressive-nsec setting and BIND's synth-from-dnssec controlled vulnerable synthesis paths.",
+        "The flaws carried CVE-2026-11721, CVE-2026-44690, and CVE-2026-52688.",
+        "All four projects shipped fixes on July 22.",
+        "Fixed releases included Unbound 1.25.2, PowerDNS 5.2.12/5.3.9/5.4.4, and newer BIND branches.",
+        "Knot Resolver 5.7.7 and 6.4.1 carried fixes without an assigned CVE.",
+        "No workaround was known, and BIND's older 9.18 branch lacked a fixed release.",
+        "Debian 12 packages remained vulnerable while Debian 13 shipped fixed PowerDNS and Unbound packages.",
+        "About 6% of 62,618 validating open resolvers used the required caching feature.",
+        "The resolver scan measured feature exposure, not whether each resolver could actually be poisoned.",
+        "Only 51 of 1,438 surveyed top-level domains supplied the required NSEC proof.",
+        "The technique was not demonstrated against the 1,309 surveyed NSEC3 domains.",
+        "PowerDNS rated the flaw 7.5; no active exploitation or CISA KEV listing was known.",
+        "Researchers advised updating affected resolvers while keeping DNSSEC validation enabled.",
+        "Proposed RFC 4035 and 8198 changes would preserve signer-zone boundaries during cached proof reuse.",
+        "The standards change remained an individual IETF submission with its resolution path unresolved.",
+        "Separate analysis findings could cause resolvers to suppress legitimate answers."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "It explains the aggressive-NSEC validation failure, attacker prerequisites, formal-verification method, affected configurations, patch matrix, prevalence limits, and standards remedy.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-24T04:34:29.528530"
+    },
+    {
+      "id": 9027,
+      "source_id": 4,
+      "original_url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+      "summary": "A Russian-language operator used the PentestCode AI penetration-testing framework to compromise five gaming and software-download sites and replace files with malware. Exposed infrastructure contained 3,060 files; Vimm’s Lair received malicious scripts across 129,444 pages and database-trigger persistence.",
+      "ideas": [
+        "Victims included Vimm’s Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World.",
+        "A Russian-language operator used PentestCode to compromise five sites and substitute malicious download files.",
+        "Operationally, the campaign reached 36 domains while successfully compromising five gaming and software-download sites.",
+        "Censys found 3,060 exposed files on 48.102.161[.]144 containing agent logs, scripts, and malware artifacts.",
+        "Short Russian instructions directed the AI agent’s task execution.",
+        "PentestCode combined 20-plus LLM providers with engagement-state tracking in a multi-agent framework.",
+        "Open-source PentestCode had 241 forks and 1,400 GitHub stars.",
+        "At Vimm’s Lair, attackers combined administrative SQL injection with 7-Zip option injection on two servers.",
+        "Fifty-nine game archives were replaced while malicious scripts reached all 129,444 pages.",
+        "Persistent access used a database administrator account, two dormant accounts, and restoration triggers.",
+        "On MyRealGames, an authorization bypass and PHP web shell enabled server-side command execution.",
+        "Across MyRealGames, 474 download buttons on 1,424 pages were repointed to malware.",
+        "Five hundred eight game executables on MyRealGames were replaced with the payload.",
+        "Ziperto’s WP Rocket CVE-2026-125812, rated CVSS 9.8, enabled malicious rewrites across 18,792 posts.",
+        "Windows10Download accepted unauthenticated PAD listing files, allowing 13,442 software entries to be rewritten.",
+        "ETS2World’s WP Rocket cache injection altered 32,263 desktop and 69,574 mobile page versions.",
+        "Those ETS2World variants covered 89,651 posts through stored-content injection.",
+        "SoftDeluxe SQL injection and a weak password yielded 275 hashes, 7,249 records, and administrator access.",
+        "MemuPlay CVE-2022-0434 exposed two administrator hashes and a 6,933-user table.",
+        "Loading setup-instaler.exe installed a remote-access bot, configured Defender exclusions, checked antivirus products, and elevated privileges.",
+        "Marking the bot as critical could crash Windows if the process terminated unexpectedly.",
+        "Sandbox evasion checked drivers, devices, processors, and graphics-card names for virtualized environments.",
+        "Command-and-control infrastructure used moooooooooooops[.]cv, intelij[.]cv, msicenterservice[.]com, and mops[.]to.",
+        "To disguise delivery, attackers named payload archives after corresponding game titles.",
+        "Afterward, the agent registered ordinary user accounts on at least six additional scanned sites.",
+        "Overall, agentic offensive frameworks such as ARTEX and PentestCode lowered barriers to sophisticated intrusion."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 84,
+      "rating_reason": "Reading it exposes five distinct intrusion paths, database-trigger persistence, Windows loader evasion, and artifacts tying PentestCode to the operation.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-24T04:33:38.922307"
+    },
     {
       "id": 9026,
       "source_id": 4,
