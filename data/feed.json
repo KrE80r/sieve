@@ -1,7 +1,113 @@
 {
-  "updated_at": "2026-12-23T19:00:00.275774+00:00",
-  "total_items": 848,
+  "updated_at": "2026-12-23T20:00:00.268465+00:00",
+  "total_items": 852,
   "items": [
+    {
+      "id": 9048,
+      "source_id": 34,
+      "original_url": "https://www.blogbyben.com/2026/12/termux-part-1-why-go-binaries-break-on.html",
+      "title": "Termux, Part 1: Why Go Binaries Break on Android, and How to Fix Them",
+      "summary": "Linux Go binaries fail in Termux because Android lacks expected passwd, resolver, and CA files; the post fixes 1Password CLI and AWS session-manager-plugin. Android 11 blocks syscalls checked since Go 1.23, making 1Password CLI 2.30.3 the newest compatible release.",
+      "ideas": [
+        "Termux lacks usable passwd, resolver, and CA files expected by static Go binaries.",
+        "A bind-mounted empty /etc reproduces Go user, DNS, and HTTPS failures on Linux.",
+        "tinyproxy plus USER and SSL_CERT_FILE repairs 1Password CLI networking on Termux.",
+        "Android 11 blocks Go 1.23+ startup syscalls; 1Password CLI 2.30.3 remains compatible.",
+        "Building session-manager-plugin with Termux's Android-targeted Go restores DNS resolution."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "Reproducible commands diagnose Linux Go failures on Termux and supply exact proxy, certificate, and version workarounds. The session-manager build recipe also demonstrates how Termux’s Android-targeted Go changes DNS behavior.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:39:30.236824"
+    },
+    {
+      "id": 9047,
+      "source_id": 34,
+      "original_url": "https://startdebugging.net/2026/12/fix-xmlcommentoperationtransformer-nullreferenceexception-openapi-dotnet-10/",
+      "title": "Fix: NullReferenceException in XmlCommentOperationTransformer (Scalar 'Document could not be loaded') on .NET 10",
+      "summary": "Microsoft.AspNetCore.OpenApi 10.0.0 throws during XML-comment transformation when a route parameter is unbound. Version 10.0.1 added a null-metadata guard, while upgrading the package—not merely the runtime—resolves the 500 error.",
+      "ideas": [
+        "Unbound route parameters trigger a generated transformer null dereference.",
+        "Microsoft.AspNetCore.OpenApi 10.0.1 adds the missing metadata null guard.",
+        "Runtime upgrades cannot fix code compiled from the 10.0.0 package.",
+        "Disabling XML documentation output alone does not remove the transformer.",
+        "Scalar can display bearer credentials while serializing empty security requirements.",
+        "An API Explorer endpoint identifies parameters lacking model metadata."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get a reproducible source-generator bug analysis, version matrix, diagnostic endpoint, and concrete fixes, plus practical OpenAPI 2.x migration pitfalls involving null collections and security references.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:33:12.672141",
+      "image_url": "https://startdebugging.net/og/2026/12/fix-xmlcommentoperationtransformer-nullreferenceexception-openapi-dotnet-10.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fix: NullReferenceException in XmlCommentOperationTransformer (Scalar 'Document could not be loaded') on .NET 10 - Start Debugging"
+    },
+    {
+      "id": 9046,
+      "source_id": 34,
+      "original_url": "https://singhajit.com/why-git-skipped-to-2-98/",
+      "title": "Why Git Skipped to 2.98: Preparing Repos and CI/CD for Git 3.0",
+      "summary": "Git 2.98 and the planned Git 3.0 are analyzed as a compatibility exercise for SHA-256 repositories, reftable refs, and changed defaults. Git 3.0 would create 64-character object IDs and binary ref tables for new repositories while leaving cloned SHA-1 repositories unchanged.",
+      "ideas": [
+        "Git 3.0 creates SHA-256 repositories with 64-character IDs; cloned SHA-1 repositories remain unchanged.",
+        "Audit CI for 40-character regexes, fixed-width columns, truncation, and hardcoded abbreviated hashes.",
+        "Test SHA-256 and reftable locally with Git 2.98's renamed object and ref-format flags.",
+        "Reftable enables transactional ref updates and avoids case-insensitive filesystem ref collisions.",
+        "SHA-256 support requires compatible libgit2 bindings; JGit lacked support in the cited summit."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get an actionable compatibility drill: where to search for 40-character SHA assumptions, how to test SHA-256 and reftable locally, and which forge, libgit2, JGit, and GitHub API limitations can break CI.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:32:35.044517",
+      "image_url": "https://singhajit.com/assets/img/posts/git/git-2-98-git-3-thumb.png",
+      "image_width": 1200,
+      "image_height": 1200,
+      "image_alt": ""
+    },
+    {
+      "id": 9045,
+      "source_id": 34,
+      "original_url": "https://rohitghumare.com/blog/review-is-a-policy/",
+      "title": "About a Third of Claude Code Changes Merge With No Human Review",
+      "summary": "Claude Approvals and Go's human-accountability policy are tested through a YAML review workflow and a Git-log audit. The audit finds 42 reverts in 4,477 Go commits; 20 failures yields a 56–94% catch-rate interval, while Anthropic omits raw counts behind its headline merge percentages.",
+      "ideas": [
+        "Anthropic allows zero-human-review merges when policy classifies changes as low risk",
+        "Repository YAML defines approval seats, overrides, machine reviewers, and enforcement modes",
+        "Fork pull requests require write-access vouching before classifier results count",
+        "A Go audit found 42 reverts among 4,477 commits over twelve months",
+        "Twenty known failures leaves a 56–94% exact 95% catch-rate interval",
+        "Anthropic's revert rate fell while monthly revert counts rose from about 65 to 161"
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 86,
+      "rating_reason": "You get approval-policy mechanics, a reproducible Go revert audit, and clear limits on what Anthropic's outcomes validate. Interactive YAML examples and fork restrictions turn agent-governance concerns into testable implementation choices.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T05:31:16.689407",
+      "image_url": "https://rohitghumare.com/blog/review-is-a-policy/og.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": ""
+    },
     {
       "id": 9044,
       "source_id": 34,
@@ -26,7 +132,11 @@
       "rating_reason": "You get the concrete cgroup v2 admission logic, PSI backpressure, replayable benchmark method, GPU anti-starvation mechanism, and systemd-slice protections behind a coding-agent job scheduler.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-24T05:28:18.550045"
+      "published_at": "2026-12-24T05:28:18.550045",
+      "image_url": "https://paolino.me/assets/images/og/posts/takt-0-2.png",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Takt is the infrastructure I wish coding agents came with"
     },
     {
       "id": 9043,
