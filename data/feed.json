@@ -1,7 +1,288 @@
 {
-  "updated_at": "2026-12-23T08:00:00.285110+00:00",
-  "total_items": 813,
+  "updated_at": "2026-12-23T09:00:00.275615+00:00",
+  "total_items": 823,
   "items": [
+    {
+      "id": 9019,
+      "source_id": 34,
+      "original_url": "https://zmievsa.org/posts/token-costs-and-caching-explained/",
+      "title": "Token Costs and Caching Explained",
+      "summary": "Stanislav Zmiev explains why 1.74B Haiku tokens cost $317.23 while 2.56B Opus tokens cost $981.65. He attributes the reversal to output volume, cache discounts and misses, and a 5× over-100k pricing cliff, showing 94% of Haiku’s bill came from oversized requests.",
+      "ideas": [
+        "Dynamic prompt content can collapse prefix-cache reuse.",
+        "Requests over 100k accounted for 94% of Haiku’s bill.",
+        "Opus reached 98.75% cache hits; Haiku reached 89.6%.",
+        "Haiku generated 7.6× more output per input token than Opus.",
+        "The 100k context cliff multiplied Haiku input and output prices fivefold."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a forensic account of agent inference costs, including cache-hit ratios, cache-write TTLs, output-token behavior, and long-context multipliers. Concrete bill breakdowns show which configurations and prompt patterns materially change LLM-agent cost.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T19:14:06.464156",
+      "image_url": "https://zmievsa.org/static/posts/token-costs-og.png?v=8f80d072",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Wasn't Haiku supposed to be 40x cheaper? Opus $383 vs. Haiku $182 per billion tokens, with an arrow pointing to the tiny 40x-cheaper strip at the bottom of Haiku's bar."
+    },
+    {
+      "id": 9018,
+      "source_id": 34,
+      "original_url": "https://www.tamirdresher.com/blog/2026/12/22/onedrive-passkey-loop-credential-manager",
+      "title": "OneDrive Kept Asking for My Passkey. My Credential Manager Was Full.",
+      "summary": "A OneDrive passkey loop on Windows was traced to a full Credential Manager, not WebAuthn: CredWriteW failed with 0x80070008 after Copilot CLI MCP OAuth entries filled the store. Probing showed ~1,093 bytes of headroom; removing 245 stale entries restored sign-in.",
+      "ideas": [
+        "ETW trace of Microsoft-Windows-LiveId exposes CredWriteW failing with 0x80070008",
+        "Credential capacity probed by binary search: only ~1,093 bytes remained",
+        "192 copilot-keychain-chunk and 61 .copilot-mcp-oauth entries held ~87% of blobs",
+        "First failure after sign-in was the credential write, not the authenticator",
+        "Removing 245 stale MCP OAuth entries restored one-shot passkey sign-in"
+      ],
+      "labels": [
+        "Tech",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the ETW capture recipe, the credential-write failure chain (0x80070008), and cleanup PowerShell that removes orphaned Copilot CLI MCP OAuth chunks; the measured ~1,093-byte headroom explains the repeated passkey prompt.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T19:09:36.395336",
+      "image_url": "https://www.tamirdresher.com/assets/onedrive-passkey-loop-credential-manager/credential-write-loop.png",
+      "image_width": 1400,
+      "image_height": 900,
+      "image_alt": ""
+    },
+    {
+      "id": 9017,
+      "source_id": 34,
+      "original_url": "https://www.morling.dev/blog/now-it-writes-too-hardwood-1-1/",
+      "title": "Now It Writes, Too: Hardwood 1.1 Is Out",
+      "summary": "Hardwood 1.1 adds local and S3 Parquet writing to the JVM library, plus faster reads, vector columns, ALP encoding, and malformed-file hardening. Nightly benchmarks show an 8.5× nested-scan speedup and 50× dictionary-filter improvement on a 16-core Ryzen 9 9950X, while ColumnWriter remains experimental.",
+      "ideas": [
+        "Parallel column encoding and compression use one thread per available processor.",
+        "Bulk decoding and JIT-aware tuning cut nested scans from 4,232 ms to 497 ms.",
+        "Dictionary pruning and Bloom filters skip row groups before evaluating predicates.",
+        "S3 page-index coalescing cut an emulated 12-file read from 3,203 ms to 182 ms.",
+        "Malformed-file size and count fields are rejected to prevent attacker-controlled allocations.",
+        "Projection-order changes can silently alter index-based column access after upgrading.",
+        "FLOAT16 vector storage halves embedding size with configurable precision loss."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 87,
+      "rating_reason": "You get runnable writer APIs, S3 and row-group controls, decoder and read-scheduling mechanisms, benchmark conditions, and upgrade caveats—not merely a release feature list.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T19:04:32.746664",
+      "image_url": "https://www.morling.dev/images/hardwood_1_1_0_final_og.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": ""
+    },
+    {
+      "id": 9016,
+      "source_id": 34,
+      "original_url": "https://www.gabrielebartolini.it/articles/2026/12/cnpg-recipe-29-controlling-the-lifetime-of-postgresql-client-certificates-in-cloudnativepg-1.31/",
+      "title": "CNPG Recipe 29 - Controlling the lifetime of PostgreSQL client certificates in CloudNativePG 1.31",
+      "summary": "CloudNativePG 1.31 adds per-role duration and renewBefore settings for PostgreSQL mTLS client certificates, demonstrated with a five-minute certificate in kind. Renewal preserved open sessions and allowed new connections with the old certificate until expiry, while no revocation list exists.",
+      "ideas": [
+        "CloudNativePG 1.31 supports per-role client-certificate duration and renewBefore settings.",
+        "A five-minute certificate renewed roughly every 3.5 minutes because of clock-skew backdating.",
+        "Existing sessions survive certificate expiry; new connections must load the renewed keypair.",
+        "Mounted Secrets refresh automatically, but subPath mounts retain expired certificates.",
+        "No certificate revocation list exists; early invalidation requires rotating the client CA.",
+        "External client CAs lacking the private key disable operator-managed renewal."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get reproducible YAML and commands for per-role PostgreSQL client-certificate rotation, plus measured renewal timing, client compatibility behavior, and the revocation and reload pitfalls that determine whether deployments survive rotation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T19:02:18.835153",
+      "image_url": "https://www.gabrielebartolini.it/articles/2026/12/cnpg-recipe-29-controlling-the-lifetime-of-postgresql-client-certificates-in-cloudnativepg-1.31/cover.jpg",
+      "image_width": 1280,
+      "image_height": 512,
+      "image_alt": ""
+    },
+    {
+      "id": 9015,
+      "source_id": 34,
+      "original_url": "https://vivekdhami.com/blog/gateway-ttft-vs-engine-ttft/",
+      "title": "Gateway TTFT vs engine TTFT: measuring what the AI gateway adds before the first token",
+      "summary": "A paired gateway-versus-vLLM probe measures client-observed TTFT and exposes where Azure API Management adds latency. Its default 8 KiB response buffering can hold roughly 27–55 150–300-byte token chunks, while body logging and several policies can silently restore buffering.",
+      "ideas": [
+        "vLLM TTFT excludes gateway, ingress, TLS, and client-network latency.",
+        "Response headers can precede prefill, so curl time_starttransfer cannot measure TTFT.",
+        "Paired direct and gateway probes isolate gateway overhead with identical streamed requests.",
+        "API Management's default 8 KiB buffering delays streamed tokens until enough content accumulates.",
+        "Prometheus median gaps reveal whether latency comes from buffering, policies, networking, or the engine.",
+        "Body logging, caching, validation, and content-safety policies can reintroduce streaming delays."
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You learn to isolate gateway latency from vLLM TTFT with a paired probe, PromQL gap metrics, and buffering signatures. Key safeguards include 8 KiB chunks, content-token detection, and disabling API Management’s buffer-response.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:49:47.198161",
+      "image_url": "https://vivekdhami.com/blog/gateway-ttft-vs-engine-ttft/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9014,
+      "source_id": 34,
+      "original_url": "https://vanja.io/burden-of-proof/",
+      "title": "Every Sentence Stands Trial",
+      "summary": "A Colombian legal-AI harness uses up to 14 agents, 19 checks, and human approval to verify claims against original evidence. It spans 20,000 Python lines and 821 tests, but exact quote matching cannot establish that a source supports a claim.",
+      "ideas": [
+        "Content hashing deduplicates renamed evidence while preserving byte-level provenance.",
+        "Exact substring validation catches altered quotations but cannot prove semantic support.",
+        "Dual OCR passes preserve disagreements and flag uncertain transcription rather than deleting evidence.",
+        "Adversarial reviewers test claims before a mandatory human signature stops publication.",
+        "Legal retrieval tools still hallucinated on 17–33% of claims in a cited 2024 study.",
+        "Cloud LLM inference leaves local machines despite local OCR and transcription pipelines.",
+        "Strict and everyday ingestion pipelines expose where production shortcuts remain unvalidated.",
+        "The harness contains 378 rules, 19 checks, 821 passing tests, and 13 skills."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Reading it yields a concrete provenance-first agent design: content-addressed evidence, deterministic quote checks, adversarial review, dual OCR, and explicit separation of citation existence from support.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:48:43.593538",
+      "image_url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/12/burden-of-proof-626129dad997.png",
+      "image_width": 1200,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 9013,
+      "source_id": 34,
+      "original_url": "https://vanja.io/la-carga-de-la-prueba/",
+      "title": "Cada frase va a juicio",
+      "summary": "A Claude Code–based legal harness ingests evidence, coordinates specialist agents, verifies citations against originals, and has adversarial reviewers attack drafts. At about 20,000 Python lines and 821 passing tests, it still checks quote presence, not whether a citation supports the claim.",
+      "ideas": [
+        "Exact citations can pass deterministic checks while failing semantic entailment.",
+        "SHA-256 identity and immutable originals make ingestion evidence traceable.",
+        "Seven generations progressively replaced model judgment with deterministic programs.",
+        "The harness combines 13 skills, specialized roles, hooks, and 821 passing tests.",
+        "Citation verification separates existence, exact wording, and contextual support."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a production legal-agent harness with 20,000 Python lines, 821 tests, deterministic citation checks, adversarial reviewers, and a reproducible verification lab. Its key limitation is explicit: quotation validation still does not prove semantic entailment.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:48:38.100023",
+      "image_url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/12/la-carga-de-la-prueba-e8fe96ffad3d.png",
+      "image_width": 1200,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 9012,
+      "source_id": 34,
+      "original_url": "https://tapoueh.org/blog/2026/12/maintaining-pgloader-pgcopydb-and-pg_auto_failover-without-an-employer/",
+      "title": "Maintaining pgloader, pgcopydb and pg_auto_failover Without an Employer",
+      "summary": "Dimitri Fontaine details pgloader v4’s JVM rewrite, pg_auto_failover’s split-brain and logical-slot fixes, and pgcopydb’s logical-decoding CDC pipeline. Its SQLite spool rewrite reads and commits 300× faster, cutting apply latency from 62 ms to 1 ms.",
+      "ideas": [
+        "Funded projects answered 69–95% of issues within a week; best-effort ones answered 10–13%.",
+        "pgloader v4 ships as one Java 21 JAR using vendor JDBC drivers.",
+        "Failover tests execute one state-machine transition at a time.",
+        "Synchronized standby slots preserve CDC positions across primary promotion.",
+        "Typed logical-decoding messages carry source DDL to pgcopydb targets.",
+        "pg_walserver would serve WAL and base backups without PostgreSQL.",
+        "Issue analysis, reproduction tests, trusted CI, and review enabled 202 merged PRs."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get implementation-level detail on failover state transitions, logical replication slots, DDL-over-CDC, and the planned WAL server, plus benchmark numbers and a disciplined issue-to-test workflow.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:42:45.791769",
+      "image_url": "https://tapoueh.org/blog/2026/12/maintaining-pgloader-pgcopydb-and-pg_auto_failover-without-an-employer/og.png",
+      "image_width": 1200,
+      "image_height": 627,
+      "image_alt": "Maintaining pgloader, pgcopydb and pg_auto_failover Without an Employer"
+    },
+    {
+      "id": 9011,
+      "source_id": 34,
+      "original_url": "https://shreyansh26.github.io/post/2026-12-22_speculative-decoding-cuda-graphs/",
+      "title": "Implementing Speculative Decoding with CUDA Graphs",
+      "summary": "The post builds single-sequence speculative decoding for full-attention Qwen3 models, capturing draft, verify, and append stages as CUDA Graphs. Its core invariant leaves target and draft KV caches at L−1 and L−2, while target verification always processes four tokens for three proposals.",
+      "ideas": [
+        "Accept proposals with min(1,p/q), redistributing rejected mass using positive p−q residuals.",
+        "Maintain target and draft KV lengths at L−1 and L−2.",
+        "Use fixed query shapes and gathered inputs so CUDA Graphs can replay decoding stages.",
+        "Apply modified rejection sampling only through the first rejected proposal.",
+        "Discard later proposals because each was conditioned on an invalid prefix."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete implementation path: modified rejection sampling, exact dual-cache invariants, static-shape gather logic for CUDA Graph capture, and source code for a single-sequence Qwen3 decoder.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:37:13.853743"
+    },
+    {
+      "id": 9010,
+      "source_id": 34,
+      "original_url": "https://sekoudoumbouya.com/blog/the-tool-that-built-its-own-replacement/",
+      "title": "The Tool That Built Its Own Replacement",
+      "summary": "Rust Anvil replaced Python Anvil's control plane while the old ledger supervised the rewrite, reducing warm MCP calls from 159.8 to 1.56 milliseconds. Controlled trials found large tasks passed 0/16 attempts while consuming 34.1 million tokens; PR landing took 35.1 of 45.4 phase-median minutes.",
+      "ideas": [
+        "Eager imports consumed 304.1 ms of a 405–431 ms Python startup.",
+        "Runtime surface fell from 39 MCP tools to 12 and 20 SQLite tables to 15.",
+        "Batched event appends cut 1,000-task planning from 10.76 seconds to 71 milliseconds.",
+        "Environment scrubbing prevented inherited pytest options from spoofing test success.",
+        "PR landing consumed 35.1 of 45.4 summed phase-median minutes.",
+        "Large tasks passed 0/16 trials and consumed 59% of benchmark tokens."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 93,
+      "rating_reason": "You get a Rust rewrite playbook: import profiling, Docker-isolated A/B benchmarks, ledger integrity checks, and the pytest environment leak that spoofed verification. Task measurements also show PR landing, not coding, consumed 78% of phase-median time.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-23T18:35:17.139280",
+      "image_url": "https://sekoudoumbouya.com/og/the-tool-that-built-its-own-replacement.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The Tool That Built Its Own Replacement"
+    },
     {
       "id": 9009,
       "source_id": 34,
