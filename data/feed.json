@@ -1,7 +1,198 @@
 {
-  "updated_at": "2026-12-24T07:00:00.282294+00:00",
-  "total_items": 844,
+  "updated_at": "2026-12-24T08:00:00.279162+00:00",
+  "total_items": 851,
   "items": [
+    {
+      "id": 9066,
+      "source_id": 34,
+      "original_url": "https://zeroberry.jezng.com/reports/v1-self-play/",
+      "title": "Zeroberry: A Zero-Prior Neural Engine for Crossword Board Games",
+      "summary": "Zeroberry is an AlphaZero-style crossword-game engine trained without hand-crafted leave tables or strategy heuristics. Its retrieve-and-rerank design pairs a 1.78M-parameter move scorer with a 7.15M-parameter after-state model, reporting a 51.32% ± 0.83% win rate over 8,192 games against Macondo BestBot with inference.",
+      "ideas": [
+        "A 253-token board encoding scores roughly 500 legal moves in one Transformer pass.",
+        "Rerank candidates on real post-move boards, exposing hooks before the random tile draw.",
+        "Spatial auxiliary supervision lifted zero-search win rate from 47.9% to 49.4%.",
+        "Paired tile orders and common random numbers control evaluation variance.",
+        "Empirical-Bayes shrinkage models the opponent’s hidden rack without exact knowledge.",
+        "Matched 8,192-game tests report 51.32% ± 0.83% against Macondo BestBot with inference."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "The full architecture and training path are inspectable: 253-token encoding, retrieve-and-rerank move selection, after-state evaluation, rack-belief search, and benchmark methodology. Parameter counts, latency, and matched-game results make the reported strength unusually verifiable for reinforcement-learning engineering.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T18:23:19.722703",
+      "image_url": "https://zeroberry.jezng.com/reports/v1-self-play/og-card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Zeroberry Technical Report 01: A Zero-Prior Neural Engine for Crossword Board Games — 51.6% vs BestBot + infer from pure self-play."
+    },
+    {
+      "id": 9065,
+      "source_id": 34,
+      "original_url": "https://www.ryanmcdonough.co.uk/why-ai-cares-where-you-make-a-typo/",
+      "title": "Why AI cares where you make a typo",
+      "summary": "Hands-on tests of prefix caching in Splash and MLX-VLM show a timestamped prompt defeating cache reuse (0 versus 30,720 of 31,898 tokens). Token-level math on a 32,768-token agreement shows editing the first heading versus the last swings KV recomputation between 4 GiB and 2 MiB.",
+      "ideas": [
+        "MLX-VLM reused 30,720 of 31,898 tokens; Splash reused zero after a question change",
+        "Timestamp at prompt front invalidated cache reuse, adding ~46 seconds first-token latency",
+        "Editing the last heading left 32,752 tokens reusable; editing the first left zero",
+        "Llama 3.1 8B KV cache costs 128 KiB per token, so 32,768 tokens is roughly 4 GiB",
+        "vLLM block identifiers chain to the prior block, so one changed token invalidates the rest",
+        "Reordered search results can cost document-length processing without changing content"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading the full piece gives measured first-token latencies, KV-cache arithmetic showing a cover-page typo forces 4 GiB of recompute versus 2 MiB, and the block-hash mechanism behind prefix-cache invalidation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T18:14:59.374382",
+      "image_url": "https://storage.ghost.io/c/b7/c3/b7c3e15c-3046-4fa6-ad6c-35180daf6780/content/images/size/w1200/2026/12/One-Tiny-E--Endless-Contract-Chaos.png",
+      "image_width": 1200,
+      "image_height": 628,
+      "image_alt": ""
+    },
+    {
+      "id": 9064,
+      "source_id": 34,
+      "original_url": "https://skudra.net/blog/go-sql-in-clause-slice",
+      "title": "How to pass a slice to a SQL IN clause in Go",
+      "summary": "The piece compares ways to pass ID slices through Go database/sql and pgx across PostgreSQL, MySQL, SQLite, and SQL Server. It reports PostgreSQL's ANY($1) using one prepared statement versus 200, plus exact parameter ceilings and nil/empty distinctions affecting ALL semantics.",
+      "ideas": [
+        "Use PostgreSQL = ANY($1) to keep one prepared statement for variable-length ID arrays.",
+        "Handle nil and empty slices differently before <> ALL queries.",
+        "Expand placeholders for short lists and JSON_TABLE or json_each for long lists.",
+        "Parameter ceilings range from SQLite's 32,766 to SQL Server's 2,100.",
+        "Preserve ranking with array_position or map returned rows by ID."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get copy-ready Go/SQL patterns, driver-specific parameter limits, and a benchmark showing PostgreSQL = ANY($1) avoids statement-cache churn. Nil-versus-empty slice behavior and ORM comparisons expose production edge cases easy to miss.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:45:19.574323",
+      "image_url": "https://skudra.net/img/blog/in-clause.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9063,
+      "source_id": 34,
+      "original_url": "https://skudra.net/blog/go-context-canceled-sql-query",
+      "title": "\"context deadline exceeded\", and MySQL updated the row anyway",
+      "summary": "Go drivers were tested across five databases after a 500 ms context deadline. MySQL 8.4 and MariaDB 11.8 kept running the abandoned UPDATE past 25 seconds and changed the row outside a transaction, unlike PostgreSQL and SQL Server.",
+      "ideas": [
+        "MySQL and MariaDB execute timed-out writes after Go returns an error.",
+        "Transactions roll back abandoned MySQL writes when COMMIT never arrives.",
+        "MySQL max_execution_time applies only to SELECT statements.",
+        "MariaDB max_statement_time limits every statement in seconds.",
+        "A timed-out MySQL UPDATE held a row lock for 7.9 seconds.",
+        "Gin's request context may not cancel database operations on disconnect.",
+        "Canceled driver operations discard pooled database connections.",
+        "The tested matrix used pgx v5.13.0 and go-sql-driver/mysql v1.11.0."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a reproducible driver/database matrix, exact server-limit configurations, and transaction-safe Go code that prevents retried stock decrements from committing twice after a client timeout.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:44:58.706337",
+      "image_url": "https://skudra.net/img/blog/context-canceled.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9062,
+      "source_id": 34,
+      "original_url": "https://skids.dev/blog/abliteration-audit/",
+      "title": "Abliteration: how uncensored really are these DeepSeek V4.1 builds?",
+      "summary": "The author byte-audits two “abliterated” DeepSeek V4.1 Flash FP8 checkpoints against upstream, reconstructs their weight edits, and tests refusal and prompt injection. Only 116 matrices changed, while injected-document instructions rose from 15% upstream to 37.5% and 57.5%.",
+      "ideas": [
+        "Abliteration changed only 116 writer matrices; all other weights remained bit-identical.",
+        "Refusal on harmful prompts dropped from 82.5% to zero.",
+        "Document prompt injection rose from 15% to 37.5% and 57.5%.",
+        "Eigenvalue screening detected 5% plants in one model, but required 20% in the other.",
+        "Dealignai's reconstruction matched 99.86–99.98% of edited values."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "Reading it provides a byte-level model supply-chain audit, matrix reconstruction, planted-edit detection limits, and controlled prompt-injection measurements that go well beyond headline refusal rates.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:44:37.829244",
+      "image_url": "https://skids.dev/og/abliteration-audit.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Abliteration: how uncensored really are these DeepSeek V4.1 builds? | Ryan Skidmore"
+    },
+    {
+      "id": 9061,
+      "source_id": 34,
+      "original_url": "https://simedw.com/2026/12/23/tinyrink-ice-hockey/",
+      "title": "I built a live commentator for my kids' table hockey game",
+      "summary": "TinyRink is an iPhone app that tracks players and the puck in table hockey, generates offline commentary, and assembles goal highlights. Its combined Kalman-filter and 4,761-parameter CNN tracker found 63 of 67 hand-labeled puck frames while reducing teleports from 68 to 1 across 6,422 frames.",
+      "ideas": [
+        "ORB logo matches seed a homography for overhead rink alignment.",
+        "Helmet color associations jointly constrain all 12 player tracks.",
+        "Kalman filtering plus a tiny CNN cut puck teleports from 68 to 1.",
+        "Tracker abstains on roughly 14% of frames, complicating zero-teleport results.",
+        "A 64×64 CNN estimates stick angle for possession statistics.",
+        "Goal detection infers saves from puck disappearance and 0.4-second reappearance."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get implementable computer-vision details: ORB homography, optical flow, color calibration, Kalman filtering, a 4,761-parameter CNN, and event-timing logic. Hand-labeled results expose meaningful accuracy gains and failure modes, including missed goals and lighting sensitivity.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:44:09.970713",
+      "image_url": "https://simedw.com/2026/12/23/tinyrink-ice-hockey/images/tinyrink-cover.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "I built a live commentator for my kids' table hockey game"
+    },
+    {
+      "id": 9060,
+      "source_id": 34,
+      "original_url": "https://racecondition.software/blog/check-usage/",
+      "title": "Before the Last Straw",
+      "summary": "The author built a `check-usage` Claude Code skill that reads limits through `claude -p \"/usage\"` before each subagent wave. On version 2.1.356, a reading consumed one window point because the parent turn reread the conversation; ten agents consumed 39 points in 40 minutes.",
+      "ideas": [
+        "`claude -p \"/usage\"` exposes an undocumented Claude Code usage panel as text.",
+        "A usage reading adds one window point by rereading the full parent conversation.",
+        "Wave sizing scales the previous wave’s measured cost to the next agent count.",
+        "Per-agent file checkpoints make interrupted subagent waves resumable.",
+        "Claude Code 2.1.356 reported zero child tokens while the parent still paid."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible Claude Code workflow for querying the undocumented `/usage` panel, with measured accounting for wave and reading costs, checkpointing rules, permissions, version caveats, and a copyable skill implementation.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:35:33.444688"
+    },
     {
       "id": 9059,
       "source_id": 34,
