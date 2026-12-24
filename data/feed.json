@@ -1,7 +1,305 @@
 {
-  "updated_at": "2026-12-24T06:00:00.496219+00:00",
-  "total_items": 833,
+  "updated_at": "2026-12-24T07:00:00.282294+00:00",
+  "total_items": 844,
   "items": [
+    {
+      "id": 9059,
+      "source_id": 34,
+      "original_url": "https://kellegous.com/j/2026/12/23/tdfiglet/",
+      "title": "tdfiglet: amusement, nostalgia, and memory corruption",
+      "summary": "The author ported tdfiglet from C to Go and Rust, then used the Codex agent to investigate rendering mismatches. Differential fixtures exposed nine blink-bit out-of-bounds reads and three descender-marker parsing bugs, including one 64-cell overrun; 1,071 TDF files held 3,474 variants.",
+      "ideas": [
+        "Blink bit 7 made tdfiglet read beyond its color lookup table.",
+        "The & byte encodes descender cells outside a glyph’s declared grid.",
+        "One misparsed descender row copied 64 cells beyond a 132-cell buffer.",
+        "Differential fixtures over all 94 characters exposed 12 cross-port mismatches.",
+        "Codex inferred the descender marker, then confirmed it against TheDraw 4.63.",
+        "The 1,071 TDF files contained 3,474 font variants, not just 1,071."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading the full piece reveals the exact font-parsing paths: the blink bit causes out-of-bounds color-table reads, while TheDraw’s one-byte descender tags trigger 64-cell buffer overruns; all-94-glyph fixtures drove the diagnosis.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:17:53.643814",
+      "image_url": "https://kellegous.com/j/2026/tdfiglet/preview.png",
+      "image_width": 1143,
+      "image_height": 600,
+      "image_alt": ""
+    },
+    {
+      "id": 9058,
+      "source_id": 34,
+      "original_url": "https://karay.me/2026/12/23/your-classifier-has-always-been-a-multiple-instance-learner.html",
+      "title": "Your Classifier Has Always Been a Multiple-Instance Learner",
+      "summary": "The post demonstrates bypassing global average pooling in GAP-trained image classifiers to obtain dense, per-cell class logits across five CNN and transformer models. On ImageNet-A, ResNet-50 scores 7.2% image-level top-1, yet one local cell predicts the true class on 38.9% of images.",
+      "ideas": [
+        "Bypassing GAP preserves averaged logits exactly while exposing each spatial cell’s class scores.",
+        "ResNet-50 localizes ImageNet labels in 94.3% of images despite 80.3% top-1 accuracy.",
+        "ImageNet-A local cells recover true labels on 38.9% of images versus 7.2% global accuracy.",
+        "Removing objects leaves their classes predicted, exposing dataset-scale contextual shortcuts.",
+        "Dense readouts show targeted PGD attacks flip selected instances before the global prediction."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading the full piece gives you an exact GAP/linear-head derivation, extraction code for five architectures, and experiments on localization, contextual shortcuts, and targeted PGD behavior.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:16:50.183782",
+      "image_url": "https://karay.me/assets/img/posts/gap-mil/preview.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "A photo of a cat and a dog at a window passes through a ResNet-50 encoder, and its features branch two ways. Through GAP and the linear head they give a single prediction, sliding door. Sent straight to the linear head they give a predictio"
+    },
+    {
+      "id": 9057,
+      "source_id": 34,
+      "original_url": "https://jtsylve.blog/post/2026/12/23/APFS-Container-Consistency",
+      "title": "Container Consistency",
+      "summary": "Joe T. Sylve derives APFS container consistency rules from Apple’s private nx_check and btree_check code in macOS 27.3.1, then tests them against a macOS-created container. The checker enforces checkpoint-scoped relations such as 32,768 blocks per chunk, 126 chunks per CIB, and exact internal-pool bitmap accounting.",
+      "ideas": [
+        "Apple’s dormant APFS checker defines checkpoint-wide cross-object invariants for parser validation.",
+        "At 4096-byte blocks, APFS allows 32,768 blocks per chunk.",
+        "Internal-pool bitmap accounting must satisfy an exact 2×U relationship.",
+        "Transaction IDs exceeding a checkpoint’s space manager can indicate mixed-time acquisition.",
+        "Unused B-tree node regions may retain remnants of deleted records.",
+        "A valid Fletcher-64 checksum does not establish APFS container consistency."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading the full piece yields exact cross-object invariants extracted from Apple’s dormant APFS checker, including allocation formulas, checkpoint caveats, B-tree validation rules, and forensic implications for corruption versus possible tampering.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:14:07.092144"
+    },
+    {
+      "id": 9056,
+      "source_id": 34,
+      "original_url": "https://jtsylve.blog/post/2026/12/23/APFS-Snapshot-Delta-Streams",
+      "title": "Snapshot Delta Streams",
+      "summary": "Reverse engineering of macOS 27.3.1 exposes APFS’s undocumented snapshot stream format, including 15 packed operation types and complete binary layouts. It details 4 KiB-only blocks, 1 MiB writes, decrypted payloads, CRC-32C framing, and interrupted-restore cleanup.",
+      "ideas": [
+        "APFS streams encode snapshots as 15 packed operation types.",
+        "Delta streams require the base snapshot’s exact UUID.",
+        "Only 4 KiB blocks are supported; writes cap at 1 MiB.",
+        "Streams carry decrypted data but never encryption keys.",
+        "Interrupted restores trigger volume deletion or snapshot reversion.",
+        "Stream creation fails at 2,048 per-file-keyed data streams.",
+        "Attribution-tag records prevent full and delta stream creation.",
+        "Sealed volumes support only full streams with intact seals.",
+        "End framing records total length and CRC-32C.",
+        "Full-stream fingerprints hash normalized operations with SHA-512."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You gain the undocumented operation schemas, encryption model, and restore state machine needed to parse or generate APFS delta streams, including concrete failure boundaries around 4 KiB blocks, attribution tags, and per-file keys.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:13:59.597416"
+    },
+    {
+      "id": 9055,
+      "source_id": 34,
+      "original_url": "https://einheit.dev/blog/filtering-by-name/",
+      "title": "Filtering by name: where f's Layer 7 stands",
+      "summary": "f 0.18.0 adds proxyless Layer 7 firewalling by TLS SNI, HTTP Host, and QUIC Initial names, with Kubernetes policies and optional PROXY-protocol handoff. Its hold–read–release daemon blocked an overlap-race bypass in 278 tests, but ECH, connection coalescing, and QUIC migration remain visible limits.",
+      "ideas": [
+        "XDP holds opening TCP segments while an unprivileged daemon parses names once.",
+        "Overlap-race guard blocked every evasion attempt across 278 tries.",
+        "QUIC Initial decryption costs 0.8 µs plus roughly 7 µs for post-quantum hellos.",
+        "Held handshakes stayed below 21 milliseconds in Chromium and Firefox tests.",
+        "Prototype sustained 128,650 held connections per second with 16 clients.",
+        "ECH, HTTP/3 coalescing, and QUIC migration expose fundamental visibility gaps."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the hold–read–release design, an overlap-race bypass and mitigation, QUIC Initial inspection, browser and Kubernetes validation, proxy handoff, and measured performance limits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:02:00.112438",
+      "image_url": "https://einheit.dev/img/blog/filtering-by-name.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9054,
+      "source_id": 34,
+      "original_url": "https://eigenwise.io/writing/why-i-turn-even-a-single-claude-code-skill-into-a-plugin",
+      "title": "Why I Turn Even a Single Claude Code Skill into a Plugin",
+      "summary": "Claude Code plugins bundle skills, hooks, scripts, and dependencies, letting teams enable or disable a complete coding workflow as one unit. Tests on Claude Code 2.1.355 exposed stale hosted updates, personal-skill shadowing, and silent CI hook non-loading.",
+      "ideas": [
+        "skillOverrides disables skills but not separately configured hooks.",
+        "Marketplace plugin skills cannot use skillOverrides for selective disabling.",
+        "Hosted plugin updates require a version bump to deliver script changes.",
+        "Local marketplaces load plugin files directly without reinstalling.",
+        "Personal skills can shadow project skills with identical names.",
+        "PostToolUse formatting can delete imports added across separate edits.",
+        "Read-tool hooks bypass shell commands, so CI must enforce policy.",
+        "Plugin hooks can silently fail loading in untrusted CI repositories."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get exact Claude Code plugin and hook configurations plus reproduced failure modes: disabled skills leave hooks active, hosted updates need version bumps, and untrusted CI can silently skip plugin hooks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:01:32.433944",
+      "image_url": "https://eigenwise.io/images/articles/why-i-turn-even-a-single-claude-code-skill-into-a-plugin/cover.webp",
+      "image_width": 1200,
+      "image_height": 675,
+      "image_alt": "Why I Turn Even a Single Claude Code Skill into a Plugin"
+    },
+    {
+      "id": 9053,
+      "source_id": 34,
+      "original_url": "https://doug.sh/research/do-agents-follow-skills/",
+      "title": "Asked to Break a Skill's Rule, Three Coding Agents Did Three Different Things",
+      "summary": "A 3,700-run experiment tested whether Codex CLI, Oh My Pi, and Claude Code honor agent-skill rules when requests conflict. Adding OpenAI’s precedence text changed Oh My Pi’s rule adherence from 160/160 to 26/160; Codex CLI followed rules in only 58/160 plain requests.",
+      "ideas": [
+        "Harness precedence instructions changed identical-model rule adherence from 160/160 to 26/160.",
+        "Removing precedence passages raised Codex CLI’s rule adherence from 58/160 to 156/160.",
+        "Skill descriptions or descriptive names fixed Codex CLI’s documentation lookup from 7/20 to 20/20.",
+        "Only one of 102 violating Codex CLI runs mentioned the rule it had broken.",
+        "Permission-level enforcement remains necessary because project-file instructions still allowed unsafe exceptions.",
+        "Marking rules as defaults or limits changed exception behavior across harnesses."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "This provides a reproducible 3,700-run comparison of skill enforcement across Codex CLI, Oh My Pi, and Claude Code, including prompt wording, harness versions, intervention tests, failure cases, and concrete permission and instruction changes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:00:57.109787",
+      "image_url": "https://doug.sh/images/og/do-agents-follow-skills.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Asked to Break a Skill's Rule, Three Coding Agents Did Three Different Things"
+    },
+    {
+      "id": 9052,
+      "source_id": 34,
+      "original_url": "https://debugagent.com/build-a-static-linux-server-binary-on-your-mac",
+      "title": "Build a Static Linux Server Binary on Your Mac",
+      "summary": "Codename One adds native macOS-to-Linux musl cross-compilation, hardened deployment tooling, virtual-thread scheduling fixes, and build-time ORM schema checks. Its musl server benchmarked 595,610 requests/second with a 0.249 ms p99, while Java waits can unpark carrier threads unless a monitor is held.",
+      "ideas": [
+        "Cross-compile static Linux ARM64 or x86_64 binaries from macOS with a musl sysroot.",
+        "musl reached 595,610 requests/second and 0.249 ms p99 in the cited benchmark.",
+        "CN1_TRACE_PINNED identifies blocking virtual threads that retain a held monitor.",
+        "Virtual-thread waits poll every 1–20 milliseconds instead of occupying an OS thread.",
+        "DB Studio compares compiled ORM mappings against multiple live database engines."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading it gives reproducible musl cross-compilation commands, deployment hardening, benchmark data, and precise virtual-thread debugging controls. You also learn when Java waits still pin carrier threads and how ORM mappings are validated before deployment.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T17:00:22.123419",
+      "image_url": "https://cdn.hashnode.com/uploads/covers/5762357f734d6d686c0f568a/e69571fa-2922-4b47-ab82-b322a687135a.jpg",
+      "image_width": 1024,
+      "image_height": 512,
+      "image_alt": ""
+    },
+    {
+      "id": 9051,
+      "source_id": 34,
+      "original_url": "https://cmdcolin.github.io/posts/2026-12-23-scalingagents",
+      "title": "Strategies for scaling up agentic coding",
+      "summary": "The author documents a scaled Claude Code workflow using Linux tmpfs fixes, per-agent worktrees, hooks, resource-limited queues, remote SSH test runners, and CI gates. On 8,600 TypeScript files, swapping tsgo for tsrs cut typechecking from 8.7 seconds/5.7GB to 1.8 seconds/1.6GB.",
+      "ideas": [
+        "Ubuntu's RAM-backed /tmp can exhaust memory during concurrent Claude Code sessions.",
+        "tsrs reduced 8,600-file typechecking from 8.7 seconds and 5.7GB to 1.8 seconds and 1.6GB.",
+        "Per-agent worktrees isolate edits, but shared stashes and symlinked node_modules still conflict.",
+        "Session hooks can kill orphaned Node servers and block agents from bypassing queued checks.",
+        "Remote SSH test execution needs retry limits, job caps, and case-sensitivity-aware platform handling.",
+        "CI-aware pre-push hooks prevented broken main from collecting 10–15 later pushes."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get deployable Linux/Claude Code configurations for controlling memory, isolating worktrees, enforcing hooks, queuing builds, and offloading tests, plus measurements showing typechecking drop from 8.7s/5.7GB to 1.8s/1.6GB.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T16:56:38.284567"
+    },
+    {
+      "id": 9050,
+      "source_id": 34,
+      "original_url": "https://blog.victorsilva.com.uy/github-apps-workload-federation-gcp/",
+      "title": "GitHub App Workload Federation: Keyless Tokens Tested on GCP",
+      "summary": "A hands-on lab federates a private GitHub App to GCP IAM without stored keys, using an IAM-drift bot and REST API pull requests. An extracted token with 287 seconds remaining minted a one-hour installation token, while an issue comment under “All events” received write permissions.",
+      "ideas": [
+        "Exfiltrated workflow OIDC tokens mint one-hour GitHub App installation tokens.",
+        "Issue comments can trigger App minting when policies allow all events.",
+        "Workflow permissions do not restrict the federated GitHub App installation token.",
+        "GCP independently enforces repository, branch, workflow, and role trust.",
+        "GitHub limits federation to ten policies per App and five REST endpoints."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a reproducible lab exposing token exfiltration, event-triggered minting, workflow-file pinning, and independent GCP admission versus authorization.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T16:52:48.764433",
+      "image_url": "https://blog.victorsilva.com.uy/assets/images/previews/github-apps-workload-federation-gcp.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9049,
+      "source_id": 34,
+      "original_url": "https://anmolkabra.com/blog/2026/phantom-environments/",
+      "title": "PhantomEnvironments and the Promise of Fictional Worlds for Agent Training",
+      "summary": "PhantomEnvironments trains Qwen3.5-based search agents with RL in code-generated fictional Wikipedias, then swaps in a live retriever for evaluation. Phantom-2B rises from 4.9% to 44.3% BrowseComp accuracy, while the 4B model reaches 51.2% using eight H100s.",
+      "ideas": [
+        "Synthetic fictional-world RL transfers search behavior to BrowseComp without real-world overlap.",
+        "Qwen3.5-2B improved BrowseComp accuracy from 4.9% to 44.3%.",
+        "Qwen3.5-4B reached 51.2% BrowseComp accuracy with eight H100s.",
+        "A fictional Wikipedia with one million people generates in three minutes on an M3.",
+        "Pi harness, MCP search, bubblewrap sandboxes, and final-answer F1 form the training loop.",
+        "The trained models cost about $0.02 per BrowseComp question."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the RL pipeline and harness details—bubblewrap sandboxes, Pi/MCP search, exact F1 rewards—and benchmark evidence that fictional-world training transfers from Qwen models to BrowseComp.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-24T16:38:35.483591"
+    },
     {
       "id": 9048,
       "source_id": 34,
