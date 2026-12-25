@@ -1,7 +1,190 @@
 {
-  "updated_at": "2026-12-25T07:00:00.272292+00:00",
-  "total_items": 843,
+  "updated_at": "2026-12-25T08:00:00.283688+00:00",
+  "total_items": 850,
   "items": [
+    {
+      "id": 9085,
+      "source_id": 34,
+      "original_url": "https://zlu.me/2026/12/24/digital-camouflage-shirt-yolo-detection.html",
+      "title": "Digital Camouflage shirt and YOLO detection",
+      "summary": "An independent rerun of Simon Weckert's Digital Camouflage shirt on public Ultralytics checkpoints found every YOLO model still detected the wearer in full-body stills, YOLO11s at 0.911. The same torso crop produced no person box at 640-pixel input but 0.569 at 1280.",
+      "ideas": [
+        "Public YOLO weights detect the camouflaged wearer full-body at 0.7-0.94",
+        "Input size alone flips torso-crop detection: missed at 640, detected at 320 and 1280",
+        "RT-DETR-L scores the torso crop 0.974 where YOLO11s returns no person",
+        "AdvTexture trains via expectation-over-transformation with thin-plate-spline warps and a JSD diversity term",
+        "Threshold reduction barely helps: YOLO11s fabric-crop person peaks at 0.119"
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Gives the full score tables, the paint-out and IoU-matching method, and the Hu et al. training objective, so you can see exactly where the camouflage fails on public weights.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T18:20:20.939087"
+    },
+    {
+      "id": 9084,
+      "source_id": 34,
+      "original_url": "https://vxlang.org/blog/how-fast-is-ml-kem-in-vx.html",
+      "title": "How fast is ML-KEM in Vx?",
+      "summary": "Vx added ML-KEM to vx_pqc, with compiler-proved coefficient-range contracts, NIST and C2SP vector tests, and benchmarks versus libcrux and mlkem-native. On an Apple M4, Vx ML-KEM-768 decapsulation took 21.11 µs, about 0.98× libcrux portable and 0.33× mlkem-native asm.",
+      "ideas": [
+        "Vx's compiler proves i16 NTT coefficient ranges through requires contracts",
+        "ML-KEM-768 decapsulation measured 21.11 µs on an Apple M4 in Vx",
+        "Bounds checks cost at most 3.1% in the M4 benchmark",
+        "Keccak consumed 49% of profiled Vx samples on the M4",
+        "Vx's geometric mean was 0.97× libcrux portable speed on the M4"
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 85,
+      "rating_reason": "The full piece gives compiler contracts, failure-mode test vectors, and detailed benchmark methodology plus instrumentation; read it for implementation and verification specifics.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T18:04:50.387295",
+      "image_url": "https://vxlang.org/cards/blog-how-fast-is-ml-kem-in-vx.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "How fast is ML-KEM in Vx? 0.97× libcrux portable on an Apple M4, 0.69× on an Intel Xeon."
+    },
+    {
+      "id": 9083,
+      "source_id": 34,
+      "original_url": "https://vincentzed.com/writing/pytorch-in-inference-engines",
+      "title": "Where PyTorch Actually Fits in a Modern GPU Inference Engine",
+      "summary": "Vincent Zhong argues PyTorch should be the tensor ABI and control plane of a modern GPU inference engine, not the decode loop. The hardest facts include 11 µs custom-op dispatch versus ~1 µs direct calls and 5–40 seconds Dynamo cold-start tracing on large models.",
+      "ideas": [
+        "torch.library.custom_op dispatch costs ~11 µs versus about 1 µs directly.",
+        "cuDNN Python SDPA overhead is ~80 µs warm versus ~18 µs in C++.",
+        "Dynamo tracing takes 5–40 seconds even when Inductor backend cache hits in 1–2 seconds.",
+        "PDL can regress multi-wave kernels up to ~1.6× on GB200; single-wave gating avoids that.",
+        "Functional all-reduce clones input before NCCL-style in-place allreduce.",
+        "fusible_store can fuse quantization, gated norms, and residual adds into Triton kernels."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It tells you exactly why eager PyTorch cannot sit between decode kernels—quantified dispatch, cuDNN, and Dynamo costs—and how to split C++/Rust hot paths from PyTorch control-plane and weight-loading duties.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T18:03:09.509551",
+      "image_url": "https://vincentzed.com/og/pytorch-in-inference-engines.png",
+      "image_width": 1200,
+      "image_height": 900,
+      "image_alt": "Vincent Zhong"
+    },
+    {
+      "id": 9082,
+      "source_id": 34,
+      "original_url": "https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html",
+      "title": "THE TCP RCE: The Remote Write Missing from the Patch Notes",
+      "summary": "Hyunwoo Kim presents a remote Linux kernel TCP exploit chain using a request-socket UAF race and an IPv4 IP-ID KASLR leak, with code paths and a Debian/nginx demo. The hardest detail is the 64-byte remote write overwriting poweroff_cmd.",
+      "ideas": [
+        "TCP MD5 validation bug can free listener early from plain packets",
+        "Request-socket IPv4 option race creates UAF read/write via children",
+        "Out-of-order queue stale tail enables a 64-byte remote write",
+        "IPv4 IP-ID hash leaks KASLR slide via fragment ICMP replies"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 96,
+      "rating_reason": "It walks the request-socket option race, the out-of-order queue stale-pointer write, and the IP-ID KASLR leak with kernel call paths and code snippets.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T18:02:23.547753"
+    },
+    {
+      "id": 9081,
+      "source_id": 34,
+      "original_url": "https://stacktoheap.com/blog/2026/12/24/pi-roam-plugins/",
+      "title": "Pi Roam: Plugins All the Way Down",
+      "summary": "Pi Roam is a self-hosted agent workspace whose UI, tools, and session machinery are mostly plugins, demonstrated by a Vercel Board kanban integration. Version 1.11.0 ships 44 built-in plugins, uses server/worker/browser facets, and forbids dynamic imports.",
+      "ideas": [
+        "Roam 1.11.0 has 44 built-in plugins totaling 259,000 TypeScript lines, versus 109,000 in its base.",
+        "Plugin contracts evolve additively, preserving existing objects without migration.",
+        "Separate server, worker, and browser facets divide plugin responsibilities across processes.",
+        "Dynamic imports are forbidden, forcing plugin authors toward direct HTTP APIs.",
+        "Agents claim board tasks using short-lived leases renewed through Roam's database.",
+        "Contract ticks map viewer, participant, editor, and admin roles onto capabilities."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading this gives you a source-grounded map of Pi Roam’s plugin contracts, process facets, permissions, runtime replacement, and evolution model, plus a working Vercel Board integration with agent task leasing.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:56:56.031956",
+      "image_url": "https://stacktoheap.com/images/pi-roam-plugins-hero.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9080,
+      "source_id": 34,
+      "original_url": "https://skudra.net/blog/go-binary-size-methodbyname",
+      "title": "Reduce Go binary size: the reflect call that keeps every method",
+      "summary": "Dynamic reflect.Type.MethodByName calls force Go's linker to retain exported methods, inflating binaries; ant's fix cuts a 21-model program from 27.9 MB to 18.9 MB. It provides -dumpdep diagnostics, four program-size benchmarks, and a validator_novalidatefn build tag for Gin.",
+      "ideas": [
+        "Dynamic MethodByName forces Go's linker to retain every exported method.",
+        "Trace ReflectMethod retention with go build -ldflags=-dumpdep and whydeadcode.",
+        "Gin's validator_novalidatefn build tag removes one reflection-driven bloat source.",
+        "Replace dynamic reflection with constant-name switches or interface assertions.",
+        "Reject ReflectMethod dependencies in CI to prevent binary-size regressions."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You learn why dynamic reflect.MethodByName defeats Go method pruning, then get linker dependency commands, four size benchmarks, a CI regression check, and concrete mitigations for Gin and custom reflection.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:55:14.033767",
+      "image_url": "https://skudra.net/img/blog/binary-size.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9079,
+      "source_id": 34,
+      "original_url": "https://muratbuffalo.blogspot.com/2026/12/reflex-verifying-real-world-distributed.html",
+      "title": "REFLEX: Verifying Real-World Distributed Systems in Rust through Refinement",
+      "summary": "REFLEX extends Verus to prove optimized Rust implementations refine trusted TLA+-style protocols without rewriting code to match specifications. Across six systems, 121,132 proof lines exposed 48 bugs, 34 newly discovered, while preserving 86%-93% of code and keeping most runtime performance within 1%-6%.",
+      "ideas": [
+        "Ghost logs and tickets regroup interleaved effects into legal specification steps.",
+        "Incremental closure avoids global permutation search using local mover checks.",
+        "Boundary auditing exposed six environmental-contract bugs outside verified modules.",
+        "Claude Code generated 121,132 proof lines and exposed 48 bugs.",
+        "Verus erases ghost state, keeping verification runtime overhead near zero."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the ghost-log/ticket refinement mechanism, incremental ordering strategy, audit boundaries, and hard evidence from six systems, including 48 bugs and measured performance overhead.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:35:30.467229",
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgszTRK3swBWlwoTXVAta3vRpFXFUcWvhV7A1JPpjLPOlOSd5AmrGy53_iL_3wy1h2DQxh6NPUFZoQTSsNJObRLsF5a_p0LaS6MwTQ8J2oZPm9mfdBrCToocPvplngx8z0Pikxx0M-03I0UOZB3GG3pNxDQ99-aasv2q2nIFat892C9SGE2GmfbdPqEh2c/w1200-h630-p-k-no-nu/Screenshot%202026-12-24%20at%201.05.42%E2%80%AFPM.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 9078,
       "source_id": 34,
