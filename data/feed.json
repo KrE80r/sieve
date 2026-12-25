@@ -1,7 +1,266 @@
 {
-  "updated_at": "2026-12-25T06:00:00.518501+00:00",
-  "total_items": 833,
+  "updated_at": "2026-12-25T07:00:00.272292+00:00",
+  "total_items": 843,
   "items": [
+    {
+      "id": 9078,
+      "source_id": 34,
+      "original_url": "https://kraghavan.ca/llm-infrastructure/inference/evaluation/2026/12/24/does-the-judge-verdict-survive.html",
+      "title": "Deterministic Inference, Part 2: Does the Judge Verdict Survive?",
+      "summary": "On H100, Qwen3-8B outputs from vLLM and SGLang were judged by Qwen3-14B with reversed response positions. Default kernels stabilized 0 of 4 prompts across batch sizes 1–32; deterministic modes stabilized all 4, while 25 of 92 comparisons flipped solely from slot order.",
+      "ideas": [
+        "Batch-invariant vLLM and SGLang FA3 produced identical outputs across batch sizes.",
+        "Default kernels diverged for every prompt at some tested batch size.",
+        "Twenty-seven percent of real judge comparisons flipped with response slot order.",
+        "Position-consistent judging never preferred a token-diverged candidate over the anchor.",
+        "Duplicate trials produced zero mismatches across all 96 generation cells.",
+        "One judge and four prompts limit downstream generalization."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible H100 harness spanning vLLM and SGLang, deterministic kernel flags, batch sweeps, duplicate trials, bidirectional judging, and concrete failure-recovery recipes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:26:42.288355"
+    },
+    {
+      "id": 9077,
+      "source_id": 34,
+      "original_url": "https://ivkin.dev/blog/agents-scale-my-attention-doesnt/",
+      "title": "Agents Scale. My Attention Doesn't",
+      "summary": "A personal LLM 'chief of staff' coordinates about 20 coding agents across six automation levels, logging corrections and routing merge-request events. Hardest fact: all five planned design ideas failed within a month, with a batching-questions slot catching only 6 of 50 answers.",
+      "ideas": [
+        "Agents push 53 questions per workday; door classification drops it to 36.",
+        "Cold-reader check needs a verbatim quote: 20 of 20 vs 0 of 20.",
+        "Attachment beats optionality: 0 of 12 tool uses became 18 of 93.",
+        "Chase rate only improves after dividing by total messages sent.",
+        "Agent picks were accepted only 116 of 188 times after one month.",
+        "Correction log: 11 stale-state claims, 9 unchecked causes, 7 premature readies.",
+        "Read-only Slack posting tools prevent prompt-injection replies."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 88,
+      "rating_reason": "You get five agent-automation designs that failed inside a month, each replaced by a measured alternative: a 53-to-36 daily-question split via door classification, a cold-reader verbatim quote check for approvals, and chase rates that only improve once you divide by total messages.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:19:18.661012"
+    },
+    {
+      "id": 9076,
+      "source_id": 34,
+      "original_url": "https://ilias1988.me/writeups/hackthebox/machines/odyssey/",
+      "title": "Hack The Box — Odyssey",
+      "summary": "A Hack The Box write-up traces Odyssey from an unauthenticated MongoDB aggregation endpoint through WebAuthn, template injection, JSONPath, SQL coercion, and AD attacks to domain compromise. It includes exact primitives such as the AB 5E 91 A3 pipe magic and an AES-GCM operator-key decryption step.",
+      "ideas": [
+        "Unauthenticated MongoDB $facet subpipeline exposed pending invitation tokens",
+        "WebAuthn response.userHandle binding turned a valid operator assertion into administrator",
+        "Nunjucks merge sets allowRawBlocks true, letting LaTeX read files",
+        "JSONPath constructor expression executes arbitrary Node commands",
+        "SQL BULK INSERT coerces svc-mssql NetNTLMv2 authentication",
+        "DPAPI decrypt oracle recovers the operator signing key",
+        "Unsafe YAML ObjectDataProvider runs commands as svc-aegis-stream"
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 88,
+      "rating_reason": "It gives the complete multi-stage exploit chain with concrete configuration, commands, and code for the Mongo leak, WebAuthn binding abuse, SQL coercion, DPAPI oracle, and YAML RCE.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:17:08.544586",
+      "image_url": "https://ilias1988.me/images/writeups/hackthebox/machines/odyssey/cover.png",
+      "image_width": 800,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 9075,
+      "source_id": 34,
+      "original_url": "https://ideia.me/pg-bio-v031-dark-proteome-readstream-ecifp-prosupport-foldseek-interface",
+      "title": "pg_bio v0.31.0: Four Simple Ideas That Let PostgreSQL Read a Dark-Proteome Protein",
+      "summary": "pg_bio v0.31.0 adds PostgreSQL 19-native structural-bioinformatics primitives for vector reranking, atom-contact fingerprints, split-interface matching, and constant SMILES parsing. Its reported tests show 19.3 ms for exact reranking over 250 scattered pages, 2.14 million ECIFP comparisons per second, and a 0.795 ms 20,000-to-243 GiST filter.",
+      "ideas": [
+        "ReadStream reranking returns exact cosine results across scattered pages.",
+        "ECIFP fingerprints compress atom-level contacts into 166–194 bytes.",
+        "Foldseek-Interface checks direct and swapped split patches with bit operations.",
+        "Planner support functions preparse constant SMILES once per query.",
+        "Combined GiST ranges filter 20,000 windows to 243 matches in 0.795 ms."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get concrete PostgreSQL 19/Rust extension mechanics: batched ReadStream reranking, support-function rewriting, combined GiST range indexing, and reproducible SQL with benchmark tradeoffs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:17:07.943199"
+    },
+    {
+      "id": 9074,
+      "source_id": 34,
+      "original_url": "https://genbox.github.io/2026/12/optimizing-dotnet-day-24.html",
+      "title": "Optimizing .NET: Day 24",
+      "summary": "A .NET 11 LINQ patch specializes Union, Except, and Intersect on default-comparer integer ranges into composed intervals, preserving order without constructing a HashSet. Counting two 65,536-element ranges fell from 1,528,756 ns and 4.8 MB to 23 ns and 136 bytes; oversized unions retain the fallback.",
+      "ideas": [
+        "Recognize default-comparer integer ranges and compose set operations as intervals.",
+        "Fall back to hash sets when union cardinality can exceed Int32.MaxValue.",
+        "Use long endpoints and length arithmetic for oversized .NET ranges.",
+        "Benchmark count versus materialization paths, including streamed operands.",
+        "Validate patched LINQ behavior against 52,256 System.Linq tests."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 94,
+      "rating_reason": "The full piece provides the LINQ patch, interval-composition logic, integer-overflow handling, tests, and a reproducible benchmark harness for optimizing .NET runtime operations without materializing hash sets.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:14:45.985540",
+      "image_url": "https://genbox.sh/assets/social/2026-12-optimizing-dotnet-day-24.png?v=e64c8dd868d96b6f",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9073,
+      "source_id": 34,
+      "original_url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+      "title": "Running an AI agent non-stop for under $5 a month: the design, the numbers, the code",
+      "summary": "Garrett Stimpson built a 'central intake' proxy that cuts always-on agent inference costs through prompt-cache ordering, an event-gated idle loop, and read-ahead. Live runs: a 40-report job fell from $0.2152 to $0.027 with correct output, and watchers woke the model on 2.2% of looks.",
+      "ideas": [
+        "Order prompt parts by p/(s·(1−p)); large stable parts first to protect the cache prefix.",
+        "Held-net refresh optimum g* = √(2(1−r)(K−1+b)/r) cuts summary cost 13.0→1.92 steps.",
+        "Event-gated idle loop woke the model on 2.2% of looks; bound λ/(1−e^−λ).",
+        "Recall answered 39/39 questions vs 9/39 plain chat; input fell 12,921→7,234 tokens per turn.",
+        "Short tool lists save ~40% on uncached models but cost more when cache discounts are deep.",
+        "Read-ahead answered 20 of 24 eligible tick openings itself, cutting provider calls 4.1→3.5.",
+        "Budget governor charges worst case per call; greedy agent spent $4.80–$5.00, delayed not refused."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full piece gives the cache-ordering heuristic, the g* refresh formula, the gated-loop failure rules, per-model cost tables, and ~400 lines of dependency-free code with tests.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:13:01.896107",
+      "image_url": "https://garrettstimpson.ca/assets/og/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/index-4d2d476a0c0d.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Running an AI agent non-stop for under $5 a month: the design, the numbers, the code"
+    },
+    {
+      "id": 9072,
+      "source_id": 34,
+      "original_url": "https://e-whisper.com/posts/51184/",
+      "title": "Ubuntu 26.04 Desktop Failure Root Cause Correction: AweSun Remote Control Software Bug",
+      "summary": "AweSun Remote Desktop's capture pipeline exhausts a 256 MiB RTX 2060 BAR1 at about 7 MiB/min, causing NV_ERR_NO_MEMORY and GTK4 segfaults. Controlled sessions showed BAR1 pinned at 255 MiB and released immediately when awesun_desktop exited.",
+      "ideas": [
+        "BAR1 fills at 7 MiB per minute during active AweSun sessions",
+        "GSK_RENDERER=cairo lets GTK4 survive BAR1 exhaustion",
+        "AweSun exit drops BAR1 from 255 MiB to about 25 MiB immediately",
+        "Closing other GPU clients does not release capture-pipeline mappings"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "The full ticket includes the 30-second BAR1 sampling loop, awesun log excerpt, controlled reproduction steps, and the environment-variable workaround that keeps GTK4 usable at 255/256 MiB.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:10:58.716826"
+    },
+    {
+      "id": 9071,
+      "source_id": 34,
+      "original_url": "https://daniel.du-pless.is/how-to-fine-tune-a-model-to-d-major",
+      "title": "How to fine-tune a model (to D major)",
+      "summary": "The author built a physics simulation of a 64-string 8×8 soundboard tuned with JAX and Adam to classify handwritten digits 0–6 as D-major notes. It reaches 88.9% accuracy and tuning all 219 physical parameters takes about six and a half minutes.",
+      "ideas": [
+        "Interactive demo links 64 strings' rest and travel to pixel values",
+        "Saturating feedback acts as winner-takes-all across seven pitches",
+        "Loss decomposes into Credit, Margin, and Phase terms",
+        "Nine spring-loaded resonators add 27 physical parameters",
+        "All pixel interactions come from a shared wave medium"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full piece lets you step through 219 tuned physical parameters, hear chords collapse to single pitches via feedback, and inspect why three loss terms are each needed.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T17:04:16.786640"
+    },
+    {
+      "id": 9070,
+      "source_id": 34,
+      "original_url": "https://blog.leiysky.dev/untitled-parquet-joke/",
+      "title": "Untitled Parquet Joke",
+      "summary": "A database engineer dissects the Apache Parquet format specification, tracing type-system, encoding, and layout quirks to 2012-era implementations. The hardest fact: INT96 is a raw 12-byte memcpy of Impala's C++ TimestampValue, so bytewise min/max statistics sort 2024 01:00 below 1999 23:59, wrongly pruning row groups.",
+      "ideas": [
+        "INT96 timestamps are a raw memcpy of Impala's TimestampValue struct: 8-byte nanoseconds first, 4-byte Julian day last",
+        "Bytewise min/max stats on INT96 mis-sorted timestamps until PARQUET-1065 deprecated its sort order",
+        "DECIMAL is big-endian because Java's BigInteger.toByteArray() returns big-endian; neighboring FLOAT16 and INTERVAL are little-endian",
+        "DataPageV1 bit_width is absent from the stream and computed from schema nesting depth; RLE_DICTIONARY carries it as the first payload byte",
+        "Deprecated BIT_PACKED packs MSB-first while the RLE hybrid's bit-packing branch packs LSB-first, forcing two unpacking kernels",
+        "One dictionary page per column chunk: mid-chunk overflow silently falls back to PLAIN pages mid-scan",
+        "PARQUET-1996 introduced LZ4_RAW because Java's Hadoop LZ4 framing header made files unreadable to standard C++ LZ4"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading gives the full archaeology: parquet.thrift enums, the INT96 C++ struct layout, ticket numbers (PARQUET-323, 1065, 1996), and exact byte-order and framing failure mechanics.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-25T16:53:42.557294",
+      "image_url": "https://blog.leiysky.dev/og/en/untitled-parquet-joke.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9069,
+      "source_id": 4,
+      "original_url": "https://calif.io/research/airdrop",
+      "title": "AirDrop Me If You Can | Calif",
+      "summary": "Calif (Stefan Esser) turned a patched Apple TLS bug (CVE-2026-114015) into a five-link 0-click AirDrop chain against iOS 27.3 with Contacts Only. The flaw: a parse-failed leaf certificate gets dropped, so BoringSSL verifies an attacker's key while sharingd reads a real name.",
+      "ideas": [
+        "A malformed certificate at position 0 shifts a valid cert into the leaf slot downstream",
+        "BoringSSL buffers mode opens only the SPKI; signature key is never compared to the surviving certificate",
+        "The patch makes certificate-0 parse failure fatal instead of merely skipping the broken entry",
+        "Five of thirteen deliberate certificate corruptions still pass Apple's SecCertificateParse validation",
+        "AirDrop Contacts Only fully trusts a sender whose altDSID matches the phone's own account",
+        "Apple validation records bind only an account, never a key, certificate, or device",
+        "Advisories mentioning only servers caused everyone to test servers; client certificates were neglected",
+        "Old coreTLS destroyed the whole list on one bad certificate; the BoringSSL glue rewrite became forgiving",
+        "Any 1-click document exploit is upgraded to 0-click delivery through this MITM transport",
+        "Firmware diffing with ipsw isolated the changed function in libboringssl 583.62.1 to 583.62.2",
+        "sharingd log lines like 'Found same account match' serve as indicators of compromise",
+        "AirDrop identity resolves sender-side via Apple-signed hashes of verified emails and phone numbers"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "You get the full exploit chain logic, the firmware diff, the exact parser checks that malformed certificates slip past, and unified-log lines to build AirDrop detections from.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-25T16:33:31.088176"
+    },
     {
       "id": 9068,
       "source_id": 4,
