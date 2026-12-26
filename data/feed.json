@@ -1,7 +1,38 @@
 {
-  "updated_at": "2026-12-26T06:00:00.515308+00:00",
-  "total_items": 825,
+  "updated_at": "2026-12-26T07:00:00.287611+00:00",
+  "total_items": 826,
   "items": [
+    {
+      "id": 9090,
+      "source_id": 4,
+      "original_url": "https://morph3.blog/posts/Exotic-ways-of-hiding-shellcode-Part-2-TLS/",
+      "title": "Exotic ways of hiding shellcode. Part 2 : TLS | morph3's blog",
+      "summary": "morph3's blog part 2 walks through building a custom TLS 1.2 client and server in Python to smuggle shellcode through RFC-permitted handshake fields. It implements the full TLS_RSA_WITH_AES_128_CBC_SHA256 path: PRF-derived master secret, expanded key block, HMAC-SHA256 MAC over seq numbers, AES-CBC records.",
+      "ideas": [
+        "Shellcode can hide in TLS fields RFC 5246 explicitly permits, keeping traffic fully legitimate",
+        "Author wrote a custom TLS 1.2 client and server from scratch in Python",
+        "Complete TLS_RSA_WITH_AES_128_CBC_SHA256 handshake flow explained message by message",
+        "PRF and P_hash implemented as iterative HMAC-SHA256 chains",
+        "Master secret and key block derived from client/server random plus PRF labels",
+        "CBC records built with explicit IV, MAC-then-encrypt order, and TLS padding bytes",
+        "Finished verify_data computed over the entire concatenated handshake transcript",
+        "WRITE_SEQ and READ_SEQ counters feed the per-record HMAC computation",
+        "Obscure legacy certificate types like fortezza_dms_RESERVED expose hiding spots",
+        "Unused protocol features accumulate over decades and become covert channel candidates",
+        "CertificateRequest message offers a rarely used, RFC-legal location for payload",
+        "Record layer separates handshake, change_cipher_spec, alert, and application_data types",
+        "Fortezza encryption cards trace back to the Clipper chip and Defense Message System"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 80,
+      "rating_reason": "You get a working Python TLS 1.2 stack — record layer, PRF, key expansion, CBC/MAC record encryption — plus RFC-grounded guidance on where shellcode rides in legitimate handshake fields.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-26T16:32:32.490072"
+    },
     {
       "id": 9089,
       "source_id": 4,
