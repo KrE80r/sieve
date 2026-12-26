@@ -1,11 +1,216 @@
 {
   "schema_version": 1,
-  "sequence": 2995,
-  "revision": "sha256:a7299a406867b52437b8f91cfb9b15e44d82009cd0430dbd16616bf5d4cb9276",
-  "generated_at": "2026-12-26T19:00:00.282375+00:00",
+  "sequence": 2996,
+  "revision": "sha256:d06bd4cd7d5918a0f22447b3065aedc6a67a423a2b0f98942451c1e3f459e849",
+  "generated_at": "2026-12-26T20:00:00.267777+00:00",
   "complete": true,
-  "total_items": 832,
+  "total_items": 829,
   "items": [
+    {
+      "article_id": "article:9114",
+      "original_url": "https://www.nodejs-security.com/blog/command-injection-in-interactive-git-checkout/",
+      "title": "How I'd fix command injection in interactive-git-checkout",
+      "summary": "interactive-git-checkout had command injection (CVE-2025-59046) from a branch name interpolated into a shell-executed git checkout. The fix runs git switch --no-guess -- branch through execFile with the branch as one argv element, verified against locally enumerated branches.",
+      "rating": 85,
+      "rating_reason": "The full piece explains why execFile with an argument array plus git switch and for-each-ref eliminates the quoting risk, and includes a regression test exercising apostrophe branch names and the hyphen shorthand.",
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:25:28.949266+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:25:28.949266+00:00",
+      "image": {
+        "url": "https://www.nodejs-security.com/og/command-injection-in-interactive-git-checkout.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "How I'd fix command injection in interactive-git-checkout"
+      }
+    },
+    {
+      "article_id": "article:9113",
+      "original_url": "https://www.elicited.blog/posts/moving-github-ci-to-my-mac/",
+      "title": "How I'm Halving My GitHub Actions Bill With a Mac I Already Own",
+      "summary": "The author moved Android emulator CI to a self-hosted Mac and deduplicated repeated main runs using git tree hashes in artifact names. Billed minutes dropped from about $102 to about $54 per month; sparse checkout cut checkout from 2.5 minutes to 6 seconds.",
+      "rating": 87,
+      "rating_reason": "You get the full tree-hash artifact deduplication trick, the macOS staff-group isolation fix, and a phased agent prompt for migrating heavy CI jobs to a self-hosted Mac runner.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:22:58.500242+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:22:58.500242+00:00",
+      "image": {
+        "url": "https://www.elicited.blog/posts/moving-github-ci-to-my-mac/index.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9112",
+      "original_url": "https://vivianvoss.net/blog/led",
+      "title": "led Blinks the Fairy Lights",
+      "summary": "A dissection of FreeBSD's led(4): 340 lines in sys/dev/led/led.c, 13 drivers calling led_create(), and a parser translating f/d/s/m commands into one tick pattern. Rebuilding led_parse() in userland exposed a 2005 typo (`*s <= 'u'`) letting stray characters stretch lamp-on time; Morse 'Merry Christmas' takes 14.4 seconds.",
+      "rating": 85,
+      "rating_reason": "You get the exact led(4) grammar mapped to tick patterns, the 2005 comparison typo that silently lengthens lamp-on time, and a userland rebuild of led_parse() reproducing manual examples and Morse timing.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:18:49.949041+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:18:49.949041+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9111",
+      "original_url": "https://sunaabh.com/systems/2026/12/22/arm-bti.html",
+      "title": "Why Linux Broke Arm’s Branch Target Identification (and How 7.5 Fixes It)",
+      "summary": "Linux 7.5 restores GCC-built AArch64 kernel BTI support by co-locating module .text and .init.text. The fix retains initialization code that could otherwise be freed, adding an average of 104 bytes per module while avoiding veneers that bypass landing pads.",
+      "rating": 88,
+      "rating_reason": "You get a reproducible QEMU test of guarded-page BTI faults, compiler landing-pad behavior, and the kernel-module veneer failure that made AArch64 kernel BTI unsafe.",
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:13:00.226628+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:13:00.226628+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9110",
+      "original_url": "https://rng0.io/blog/the-backdoor-brought-its-own-bug-report/",
+      "title": "The Backdoor Brought Its Own Bug Report",
+      "summary": "An anacron Debian package change masqueraded as a fix for its author's bug while adding a root backdoor, tracked as CVE-2026-159651. Exploitation required a hash-matched 4 KB file in /tmp; versions 2.3-46 through 2.3-53 were affected, and 2.3-53.1 reverted the feature.",
+      "rating": 87,
+      "rating_reason": "You get the complete anacron trigger chain: a hash-matched 4 KB /tmp file, unlogged injected job, and root shell, plus affected-version detection and remediation. The capability-based patch-review method is actionable, though the model-review proposal is speculative.",
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:08:50.209232+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:08:50.209232+00:00",
+      "image": {
+        "url": "https://rng0.io/og/the-backdoor-brought-its-own-bug-report.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9109",
+      "original_url": "https://rfcorner.in/posts/thoughts-on-gps-security/",
+      "title": "A ₹17,000 Lie: Thoughts on 'GPS' Security",
+      "summary": "Dhiru Kholia surveys cheap GNSS spoofing and defends with authenticated navigation, multi-band diversity, and MCU cross-checks. The hardest detail is a live OSNMAlib trace verifying a 128-bit KROOT and DSM plus NavIC's 128-bit key chain and 32-bit tag.",
+      "rating": 85,
+      "rating_reason": "Readers get a layered GNSS defense architecture plus concrete costs, protocol details, and a live OSNMAlib verification trace beyond a general overview.",
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:08:19.856688+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:08:19.856688+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9108",
+      "original_url": "https://prasadkhake.com/blog/whisper-smoothquant-broken/",
+      "title": "SmoothQuant alone was enough to break Whisper",
+      "summary": "A faulty llm-compressor SmoothQuant mapping for Whisper unintentionally scaled cross-attention projections, corrupting output before quantization. Scoping regexes to self-attention reduced relative logit change from 0.88 to 1.1e-6 and restored 100% top-token agreement on four clips, though only whisper-tiny on CPU was tested.",
+      "rating": 91,
+      "rating_reason": "The full post provides the exact regex misconfiguration, explains why scaling breaks cross-attention mathematically, and reports a controlled before-and-after test that isolates the supposedly lossless preprocessing step.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:06:46.884965+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:06:46.884965+00:00",
+      "image": {
+        "url": "https://prasadkhake.com/blog/whisper-smoothquant-top1-agreement.png",
+        "width": 2480,
+        "height": 1060,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9107",
+      "original_url": "https://pipeawk.com/anacron-backdoor-cve-2026-159651-debian-ubuntu-2026/",
+      "title": "A Year-Old Backdoor in Debian’s anacron (CVE-2026-159651) Shipped in Ubuntu 26.10",
+      "summary": "Google Security disclosed a local‑root backdoor in Debian’s anacron (CVE‑2026‑159651) that shipped by default in Ubuntu 26.10. The trigger matches a hard‑coded SHA‑256 hash d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d in a 4 KB /tmp file.",
+      "rating": 88,
+      "rating_reason": "It reveals the exact backdoor mechanism inside anacron, the hidden hash trigger, root‑payload execution path, and a grep‑based detection technique for spotting active instances on your systems.",
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:06:09.813777+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:06:09.813777+00:00",
+      "image": {
+        "url": "https://pipeawk.com/wp-content/uploads/2026/12/pipeawk-default-post.jpeg",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9106",
+      "original_url": "https://mrn1gativ3.github.io/posts/sora_malware/",
+      "title": "Inside SORA: Reverse Engineering an HMAC-Authenticated Linux DDoS Botnet",
+      "summary": "A stripped x86-64 SORA ELF uses XOR-obfuscated endpoints, process masquerading, cron/systemd persistence, HTTP discovery, and an HMAC-SHA256 TCP channel. The lab observed a 159-byte authenticated hello, but DDoS sends failed with ENETUNREACH and Telnet propagation was never validated.",
+      "rating": 88,
+      "rating_reason": "You get the ELF layout, XOR-recovered configuration, HMAC framing, persistence artifacts, and an evidence matrix that separates implemented capabilities from behavior actually demonstrated in the lab.",
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-26T19:00:10.893615+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-25T19:00:10.893615+00:00",
+      "image": {
+        "url": "https://mrn1gativ3.github.io/og.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
     {
       "article_id": "article:9105",
       "original_url": "https://matthewtrent.me/blog/a/bmw",
@@ -18399,270 +18604,6 @@
       "admitted_at": "2026-11-26T20:01:33.860536+00:00",
       "source_published_at": null,
       "expires_at": "2026-12-26T20:01:33.860536+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8285",
-      "original_url": "https://www.jonadas.com/writing/research/state-of-external-agentic-exposure-2026-baseline",
-      "title": "The MCP Servers You Didn't Ship",
-      "summary": "Jónadas audited 100 major brands and statically inspected 632 unverified brand-named MCP packages, finding zero prompt-injection payloads but widespread supply-chain risks like mutable binaries and governance-bypass wrappers. Thirty-three brands sit in an Official Registry Vacuum where every MCP answer belongs to third parties.",
-      "rating": 86,
-      "rating_reason": "Reading gives the passive scan methodology, exact per-signal package counts with exploit chains like postinstall binary fetches and TLS impersonation, plus cohort tables no abstract reproduces.",
-      "labels": [
-        "CyberSecurity",
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:59:00.227126+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:59:00.227126+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8284",
-      "original_url": "https://www.jacobquatier.com/testing-tools-built-for-agents/",
-      "title": "Cold Agents - Testing a Tool Built for Agents",
-      "summary": "Squinch’s author built a gauntlet that gives fresh Claude agents identical skills, prompts, and binaries, then scores and logs their attempts. Across 40 rounds and nearly 5,000 checks, it exposed missing icons, misleading fixes, and harness gaps; one answer was discarded for an out-of-box path.",
-      "rating": 85,
-      "rating_reason": "You get a concrete agent-evaluation design: isolated prompt boxes, externally logged CLI calls, retry-based telemetry, and transcript-driven fixes, along with specific failures that exposed both documentation and checker defects.",
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:58:19.139127+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:58:19.139127+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8283",
-      "original_url": "https://www.catchkill9.dev/posts/etcd-service-nobody-called.html",
-      "title": "The Service nobody called: etcd writes with zero traffic",
-      "summary": "A platform engineer traced EKS etcd growth to an unused Service and duplicated PolicyEndpoints, then deleted the Service and merged six allow policies into one Egress. Seven NetworkPolicies on the same pods rewrite seven pod-list copies on every pod change.",
-      "rating": 85,
-      "rating_reason": "You get the PromQL for byte-ranked write attribution, the conntrack proof, the reversible selector-removal test, three misleading-metric traps, and the two-step policy merge sequence — reproducible on any EKS cluster.",
-      "labels": [
-        "Sysadmin",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:53:05.549781+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:53:05.549781+00:00",
-      "image": {
-        "url": "https://www.catchkill9.dev/_astro/card.Bv8e6P1K.jpg",
-        "width": 2400,
-        "height": 1256,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8282",
-      "original_url": "https://wenhaochai.com/blogs/agentic-ppl.html",
-      "title": "AgenticPPL: Perplexity (on what?) is intelligence",
-      "summary": "The article presents AgenticPPL, a metric that scores LLM agents by capping perplexity on selected command tokens. Using only 0.30% of bytes, it achieves a Spearman correlation of +0.89 with Terminal‑Bench 2.1.",
-      "rating": 85,
-      "rating_reason": "You’ll obtain the exact token‑selection rule, per‑token perplexity caps, and runnable toolkit that turn 0.30% of an agent’s output into a Spearman ρ≈+0.89 predictor of Terminal‑Bench performance.",
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:48:09.359955+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:48:09.359955+00:00",
-      "image": {
-        "url": "https://wenhaochai.com/assets/img/blogs/agentic-ppl/pretrain-ppl-eval-poster.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "AgenticPPL: Perplexity (on what?) is intelligence"
-      }
-    },
-    {
-      "article_id": "article:8281",
-      "original_url": "https://vivianvoss.net/blog/kernel-on-orders",
-      "title": "The Kernel Loads Only on Orders",
-      "summary": "An nginx HTTP/2 flow-control bug chain can load the Linux kernel's SCTP module via an unprivileged socket call, reaching root and escaping containers. Debian 13 ships 4,230 kernel modules auto-loadable by any process that opens a socket.",
-      "rating": 86,
-      "rating_reason": "Reading the full piece gives the exact code paths behind Linux module autoloading, the CVE and version specifics, and the contrasting FreeBSD permission model.",
-      "labels": [
-        "CyberSecurity",
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:45:01.435384+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:45:01.435384+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8280",
-      "original_url": "https://vanja.io/claude-artifacts-desktop-apps/",
-      "title": "The Artifact Gets a Terminal",
-      "summary": "Claude’s Artifact runtime can install generated pages as Mac or Windows apps with tiered OS permissions. Runtime contract 0.2.99 exposes fs, childProcess, pty and shell after full-access consent, while remotely loaded CDN code can change without renewed approval and host actions are not audited.",
-      "rating": 87,
-      "rating_reason": "You learn the concrete path from a CDN-loaded script to a full-access shell without renewed consent, plus runtime API limits, revocation delays, and gaps that leave host activity unaudited.",
-      "labels": [
-        "AI",
-        "CyberSecurity",
-        "Sysadmin",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:44:29.672602+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:44:29.672602+00:00",
-      "image": {
-        "url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/11/claude-artifacts-desktop-apps-e2bbd49a6ae8.png",
-        "width": 1200,
-        "height": 675,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8279",
-      "original_url": "https://useraven.org/news/stopped-queueing/",
-      "title": "Raven stopped queueing",
-      "summary": "Raven, a Linux-hosted Windows compatibility runtime, moved guest threads onto dedicated host threads and added layered sandboxing. Startup took 0.04 seconds versus Wine 11.0's 3.91 seconds, while Notepad++ opened in 0.52 seconds after fixing a thread-enqueue race.",
-      "rating": 89,
-      "rating_reason": "You get concrete implementation mechanics: per-thread Windows-call handling, Rust waits modeled in TLA+ and checked with loom, Landlock confinement, plus reproducible benchmarks and the 87-thread Notepad++ scheduling bug.",
-      "labels": [
-        "Tech",
-        "Sysadmin",
-        "CyberSecurity"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:42:52.466299+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:42:52.466299+00:00",
-      "image": {
-        "url": "https://useraven.org/covers/news/stopped-queueing.png",
-        "width": 1200,
-        "height": 630,
-        "alt": "Raven stopped queueing - Raven"
-      }
-    },
-    {
-      "article_id": "article:8278",
-      "original_url": "https://strebkov.dev/posts/tell-clients-no/",
-      "title": "Tell clients no: load spikes, slowdowns and retries, live",
-      "summary": "The author rebuilt a simulated pipeline as a real Go, Redis, and browser-client system, then induced a metastable retry storm with an eight-second load spike. With a 429 in-flight quota of 70, the same spike held the queue at 66 items instead of 11,900.",
-      "rating": 86,
-      "rating_reason": "You get the live dashboard runs, retry-loop arithmetic matching measured queue growth, the Go quota and deadline-margin code, and the ordering insight: break the retry loop before flushing the queue.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:38:05.176331+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:38:05.176331+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8277",
-      "original_url": "https://scarlet.engineering/blog/micropolis-and-the-math-behind-the-1989-simcity/",
-      "title": "Micropolis and the Math behind the 1989 SimCity",
-      "summary": "Micropolis is modeled as a phase-driven city simulation whose three demand valves steer residential, commercial, and industrial growth. Its proof shows growth never rests: incompatible residential and industrial equilibria, 50.5% versus 45.5% share, and conserved commercial loops.",
-      "rating": 88,
-      "rating_reason": "Reading walks through the demand-valve update equations, census-lag proof, and how no-friction integral control with conflicting targets sustains perpetual city oscillation.",
-      "labels": [
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:32:06.120121+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:32:06.120121+00:00",
-      "image": {
-        "url": "https://scarlet.engineering/blog/images/micropolis_01.png",
-        "width": 1526,
-        "height": 1251,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8276",
-      "original_url": "https://lemire.me/blog/2026/11/25/command-line-json-filtering-at-20-gb-s/",
-      "title": "Command-line JSON filtering at 20 GB/s",
-      "summary": "Daniel Lemire released sjq, a jq-compatible command-line filter built on simdjson, benchmarked on 1 GB of 230,138-tweet NDJSON. It filters at 3.5 GB/s single-threaded and 20 GB/s across 32 workers, versus jq 1.8.2's 0.1 GB/s.",
-      "rating": 86,
-      "rating_reason": "Full piece gives the benchmark setup, the selective-parsing mechanism behind the speedup, jq-compatibility test results, and install commands for a drop-in jq replacement you can use today.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:05:24.654044+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:05:24.654044+00:00",
-      "image": {
-        "url": "https://lemire.me/blog/wp-content/uploads/2026/11/sjq-feature-1024x538.jpg",
-        "width": 1024,
-        "height": 538,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8275",
-      "original_url": "https://kendell.dev/blog/arkwrapper/",
-      "title": "Novita, StreamLake, etc are Ark wrappers",
-      "summary": "The author traces Novita, StreamLake, and Ant Digital API traffic back to ByteDance’s Ark model service, showing identical request IDs, tool‑call IDs, and censorship responses. Token volumes reached 120‑160 billion per day before the ZDR label was removed.",
-      "rating": 86,
-      "rating_reason": "Reading the full article gives you the precise routing evidence, request‑ID patterns, token‑volume metrics, and the URL‑leak experiment that reveal how these providers expose traffic to ByteDance’s Ark backend.",
-      "labels": [
-        "AI",
-        "CyberSecurity",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:03:10.042408+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:03:10.042408+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8274",
-      "original_url": "https://jm33.me/a-malware-factory-powered-by-ai-autonomous-evasion.html",
-      "title": "A Malware Factory Powered by AI: Autonomous Evasion",
-      "summary": "The author built an autonomous AI factory using the ARTEX harness to edit, rebuild, and test emp3r0r payloads, logging changes in SQLite and a shadow Git repo. In 17 Linux cycles detections fell to zero, and Windows static findings dropped from 30 to 1.",
-      "rating": 85,
-      "rating_reason": "Reading it reveals the full AI‑driven malware‑evasion pipeline, including Go harness setup, SQLite ledger, budget enforcement, and measured detection reductions on Linux and Windows.",
-      "labels": [
-        "CyberSecurity",
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-26T19:00:45.767683+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-26T19:00:45.767683+00:00",
       "image": null
     }
   ]

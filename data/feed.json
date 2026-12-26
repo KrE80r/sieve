@@ -1,7 +1,242 @@
 {
-  "updated_at": "2026-12-26T19:00:00.282375+00:00",
-  "total_items": 841,
+  "updated_at": "2026-12-26T20:00:00.267777+00:00",
+  "total_items": 850,
   "items": [
+    {
+      "id": 9114,
+      "source_id": 34,
+      "original_url": "https://www.nodejs-security.com/blog/command-injection-in-interactive-git-checkout/",
+      "title": "How I'd fix command injection in interactive-git-checkout",
+      "summary": "interactive-git-checkout had command injection (CVE-2025-59046) from a branch name interpolated into a shell-executed git checkout. The fix runs git switch --no-guess -- branch through execFile with the branch as one argv element, verified against locally enumerated branches.",
+      "ideas": [
+        "execFile spawns Git directly, so the branch name stays a literal argv with no shell parsing",
+        "git checkout -- README.md can overwrite file changes, whereas git switch -- is safer",
+        "git switch - is a shorthand for the previous branch; reject it in a picker",
+        "Branch names can contain apostrophes that Git accepts but /bin/sh misparses",
+        "Regression test uses two same-commit branches so commit SHA cannot prove switching"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "The full piece explains why execFile with an argument array plus git switch and for-each-ref eliminates the quoting risk, and includes a regression test exercising apostrophe branch names and the hyphen shorthand.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:55:28.949266",
+      "image_url": "https://www.nodejs-security.com/og/command-injection-in-interactive-git-checkout.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "How I'd fix command injection in interactive-git-checkout"
+    },
+    {
+      "id": 9113,
+      "source_id": 34,
+      "original_url": "https://www.elicited.blog/posts/moving-github-ci-to-my-mac/",
+      "title": "How I'm Halving My GitHub Actions Bill With a Mac I Already Own",
+      "summary": "The author moved Android emulator CI to a self-hosted Mac and deduplicated repeated main runs using git tree hashes in artifact names. Billed minutes dropped from about $102 to about $54 per month; sparse checkout cut checkout from 2.5 minutes to 6 seconds.",
+      "ideas": [
+        "Git tree hash in artifact name dedupes main runs matching prior PR pass",
+        "New macOS user joins staff group; deny rule blocks home folder access",
+        "Sparse checkout cut repository checkout from 2.5 minutes to 6 seconds",
+        "Mac is ~3x faster only when not building iOS; shared machine tradeoff",
+        "Dropping repeated main runs saved more than moving emulators to Mac"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the full tree-hash artifact deduplication trick, the macOS staff-group isolation fix, and a phased agent prompt for migrating heavy CI jobs to a self-hosted Mac runner.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:52:58.500242",
+      "image_url": "https://www.elicited.blog/posts/moving-github-ci-to-my-mac/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9112,
+      "source_id": 34,
+      "original_url": "https://vivianvoss.net/blog/led",
+      "title": "led Blinks the Fairy Lights",
+      "summary": "A dissection of FreeBSD's led(4): 340 lines in sys/dev/led/led.c, 13 drivers calling led_create(), and a parser translating f/d/s/m commands into one tick pattern. Rebuilding led_parse() in userland exposed a 2005 typo (`*s <= 'u'`) letting stray characters stretch lamp-on time; Morse 'Merry Christmas' takes 14.4 seconds.",
+      "ideas": [
+        "led(4) f/d/s/m commands compile into one pattern language read at 0.1 s ticks",
+        "13 FreeBSD drivers call led_create(), from AHCI disk bays to acpi_ibm ThinkLight",
+        "A 2005 typo (`*s <= 'u'`) makes stray pattern characters count as extra lit tenths",
+        "Rebuilt led_parse() reproduced d12 as 44 tenths and sAaAbBa exactly as documented",
+        "morse -l 'Merry Christmas' emits 144 tenths, a 14.4 second loop on the ThinkLight",
+        "Device nodes are root:wheel 0600, single writes capped at 512 bytes, no network input",
+        "echo f > /dev/led/ahci0.3.locate identifies a failed disk tray in an identical rack"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the exact led(4) grammar mapped to tick patterns, the 2005 comparison typo that silently lengthens lamp-on time, and a userland rebuild of led_parse() reproducing manual examples and Morse timing.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:48:49.949041"
+    },
+    {
+      "id": 9111,
+      "source_id": 34,
+      "original_url": "https://sunaabh.com/systems/2026/12/22/arm-bti.html",
+      "title": "Why Linux Broke Arm’s Branch Target Identification (and How 7.5 Fixes It)",
+      "summary": "Linux 7.5 restores GCC-built AArch64 kernel BTI support by co-locating module .text and .init.text. The fix retains initialization code that could otherwise be freed, adding an average of 104 bytes per module while avoiding veneers that bypass landing pads.",
+      "ideas": [
+        "Guarded pages fault when indirect branches miss matching BTI landing pads.",
+        "GCC may omit BTI c for functions proven locally callable.",
+        "Out-of-range direct calls become indirect branches through linker veneers.",
+        "Linux 7.5 co-locates module text and init.text to avoid unsafe veneers.",
+        "QEMU reproduces AArch64 BTI violations as SIGILL."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible QEMU test of guarded-page BTI faults, compiler landing-pad behavior, and the kernel-module veneer failure that made AArch64 kernel BTI unsafe.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:43:00.226628"
+    },
+    {
+      "id": 9110,
+      "source_id": 34,
+      "original_url": "https://rng0.io/blog/the-backdoor-brought-its-own-bug-report/",
+      "title": "The Backdoor Brought Its Own Bug Report",
+      "summary": "An anacron Debian package change masqueraded as a fix for its author's bug while adding a root backdoor, tracked as CVE-2026-159651. Exploitation required a hash-matched 4 KB file in /tmp; versions 2.3-46 through 2.3-53 were affected, and 2.3-53.1 reverted the feature.",
+      "ideas": [
+        "A hash-matched 4 KB /tmp file enabled anacron's hidden root execution path.",
+        "Affected Debian builds span 2.3-46 through 2.3-53; 2.3-53.1 reverts the backdoor.",
+        "Reviewing new execution capabilities can expose backdoors hidden by legitimate-looking bug-fix framing.",
+        "Empty /tmp does not prove compromise because the matching payload can delete itself."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get the complete anacron trigger chain: a hash-matched 4 KB /tmp file, unlogged injected job, and root shell, plus affected-version detection and remediation. The capability-based patch-review method is actionable, though the model-review proposal is speculative.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:38:50.209232",
+      "image_url": "https://rng0.io/og/the-backdoor-brought-its-own-bug-report.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9109,
+      "source_id": 34,
+      "original_url": "https://rfcorner.in/posts/thoughts-on-gps-security/",
+      "title": "A ₹17,000 Lie: Thoughts on 'GPS' Security",
+      "summary": "Dhiru Kholia surveys cheap GNSS spoofing and defends with authenticated navigation, multi-band diversity, and MCU cross-checks. The hardest detail is a live OSNMAlib trace verifying a 128-bit KROOT and DSM plus NavIC's 128-bit key chain and 32-bit tag.",
+      "ideas": [
+        "Spoofing can reportedly be assembled for about ₹17,000.",
+        "OSNMA-capable modules cost around ₹4,500.",
+        "NavIC NMA uses a 128-bit key chain and 32-bit HMAC.",
+        "Optional authentication fails unless downgrade is refused.",
+        "Dual receivers on a known baseline expose one-direction spoofing."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Readers get a layered GNSS defense architecture plus concrete costs, protocol details, and a live OSNMAlib verification trace beyond a general overview.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:38:19.856688"
+    },
+    {
+      "id": 9108,
+      "source_id": 34,
+      "original_url": "https://prasadkhake.com/blog/whisper-smoothquant-broken/",
+      "title": "SmoothQuant alone was enough to break Whisper",
+      "summary": "A faulty llm-compressor SmoothQuant mapping for Whisper unintentionally scaled cross-attention projections, corrupting output before quantization. Scoping regexes to self-attention reduced relative logit change from 0.88 to 1.1e-6 and restored 100% top-token agreement on four clips, though only whisper-tiny on CPU was tested.",
+      "ideas": [
+        "Unscoped Whisper projection regexes matched both self- and cross-attention.",
+        "Cross-attention weights were multiplied without compensating input normalization.",
+        "Scoping mappings to self-attention restored 100% top-token agreement on four clips.",
+        "Relative logit change fell from 0.88 to 1.1e-6 with the corrected mapping.",
+        "Validation covered only whisper-tiny on CPU with eight calibration clips."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "The full post provides the exact regex misconfiguration, explains why scaling breaks cross-attention mathematically, and reports a controlled before-and-after test that isolates the supposedly lossless preprocessing step.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:36:46.884965",
+      "image_url": "https://prasadkhake.com/blog/whisper-smoothquant-top1-agreement.png",
+      "image_width": 2480,
+      "image_height": 1060,
+      "image_alt": ""
+    },
+    {
+      "id": 9107,
+      "source_id": 34,
+      "original_url": "https://pipeawk.com/anacron-backdoor-cve-2026-159651-debian-ubuntu-2026/",
+      "title": "A Year-Old Backdoor in Debian’s anacron (CVE-2026-159651) Shipped in Ubuntu 26.10",
+      "summary": "Google Security disclosed a local‑root backdoor in Debian’s anacron (CVE‑2026‑159651) that shipped by default in Ubuntu 26.10. The trigger matches a hard‑coded SHA‑256 hash d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d in a 4 KB /tmp file.",
+      "ideas": [
+        "Base64‑encoded SHA‑256 hash hidden in err_msgs[] creates a secret execution path.",
+        "Backdoor runs payload as root when a 4 KB /tmp/anacron‑* file matches the hash.",
+        "Detect it by grepping /tmp/anacron‑* for the specific Message‑ID marker."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It reveals the exact backdoor mechanism inside anacron, the hidden hash trigger, root‑payload execution path, and a grep‑based detection technique for spotting active instances on your systems.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:36:09.813777",
+      "image_url": "https://pipeawk.com/wp-content/uploads/2026/12/pipeawk-default-post.jpeg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9106,
+      "source_id": 34,
+      "original_url": "https://mrn1gativ3.github.io/posts/sora_malware/",
+      "title": "Inside SORA: Reverse Engineering an HMAC-Authenticated Linux DDoS Botnet",
+      "summary": "A stripped x86-64 SORA ELF uses XOR-obfuscated endpoints, process masquerading, cron/systemd persistence, HTTP discovery, and an HMAC-SHA256 TCP channel. The lab observed a 159-byte authenticated hello, but DDoS sends failed with ENETUNREACH and Telnet propagation was never validated.",
+      "ideas": [
+        "Recovered XOR-obfuscated C2 endpoints, identity strings, and configuration override variables.",
+        "Distinguished PR_SET_NAME task masquerading from actual procfs executable identity.",
+        "Mapped cron, systemd, profile, and SysV persistence with explicit validation status.",
+        "Verified HMAC-SHA256 hello authentication while exposing replay-protection caveats.",
+        "Separated statically identified DDoS and Telnet capabilities from unsuccessful runtime tests.",
+        "Supplied sample hashes, embedded indicators, and concrete Linux threat-hunting telemetry."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the ELF layout, XOR-recovered configuration, HMAC framing, persistence artifacts, and an evidence matrix that separates implemented capabilities from behavior actually demonstrated in the lab.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:30:10.893615",
+      "image_url": "https://mrn1gativ3.github.io/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 9105,
       "source_id": 34,
