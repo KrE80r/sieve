@@ -1,7 +1,250 @@
 {
-  "updated_at": "2026-12-26T18:00:00.546389+00:00",
-  "total_items": 833,
+  "updated_at": "2026-12-26T19:00:00.282375+00:00",
+  "total_items": 841,
   "items": [
+    {
+      "id": 9105,
+      "source_id": 34,
+      "original_url": "https://matthewtrent.me/blog/a/bmw",
+      "title": "Optimized Parallel Block-Max WAND (BMW) Inverted Index Retrieval in Haskell",
+      "summary": "An optimized Haskell Block-Max WAND search engine over one million webpages is described and benchmarked. Its reported overall speedup is 107x, from 350 seconds to 3.28 seconds for 1,000 queries.",
+      "ideas": [
+        "BMW stores 64-wide block maxima to skip posting blocks.",
+        "WAND uses word maxima to skip low-scoring documents.",
+        "Top-k retrieval updates theta as better documents arrive.",
+        "Profiler hotspots drove three of six sequential improvements.",
+        "Final parallel version splits each BMW query into subparts."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Beyond the headline numbers, you get the BMW/WAND mechanism, BM25 thresholding, and a sequenced account of profiler-guided and parallel optimizations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:26:13.320652"
+    },
+    {
+      "id": 9104,
+      "source_id": 34,
+      "original_url": "https://maskray.me/blog/clangir-without-mlir",
+      "title": "ClangIR without MLIR",
+      "summary": "The author swapped MLIR‑based ClangIR for a small native IR, rebuilding clang and benchmarking compile‑time, instruction count, and memory. The native version runs 5 % slower than classic CodeGen, builds in ~2 min (vs 10 min), and cuts peak RAM by 30 MB.",
+      "ideas": [
+        "Replacing MLIR cuts clang build time from 10 min to ~2 min.",
+        "Peak memory drops ~30 MB for large C programs due to early AST/CIR freeing.",
+        "Operation storage reduced from 176 bytes to 76 bytes per instruction."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full article reveals the exact CIR data structures, the memory layout tricks, and the measured build‑time and memory reductions achieved by dropping MLIR.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:24:10.827012"
+    },
+    {
+      "id": 9103,
+      "source_id": 34,
+      "original_url": "https://kendell.dev/blog/crowllm/",
+      "title": "CrowLLM is just another flawed transfer station",
+      "summary": "CrowLLM, a new-api-based AI gateway, was found serving substituted models across paid routes despite provider-authenticity claims. A five-run-per-route glitch-token probe of 69 paid models implicated 11 routes, including 5/5 Qwen responses for Gemini 4 Argon and 5/5 DeepSeek responses for Claude Opus 5.6.",
+      "ideas": [
+        "A five-run-per-route glitch-token probe covered all 69 paid models.",
+        "Eleven advertised routes returned models inconsistent with their labels.",
+        "Gemini 4 Argon returned Qwen on all five tests; Claude Opus 5.6 returned DeepSeek.",
+        "Persistent server IDs exposed continued provider substitution after reported remediation.",
+        "CrowLLM used the new-api transfer framework with opaque upstream labels."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a reproducible glitch-token identification method, server-ID traces, raw outputs, and repeated upstream swaps showing how a gateway can advertise one model while serving another.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:18:18.560213"
+    },
+    {
+      "id": 9102,
+      "source_id": 34,
+      "original_url": "https://juliangamble.com/blog/2026/12/26/amazon-athena-powered-by-duckdb-is-it-faster-or-cheaper/",
+      "title": "Amazon Athena Powered by DuckDB – Is It Faster or Cheaper?",
+      "summary": "Amazon Athena's new DuckDB engine was benchmarked against Trino on TPC-H-derived queries. At 4 DPUs, DuckDB cost 7–16× less on five larger queries, while unbounded scaling reached 68 DPUs, ran slower, and cost over seven times more.",
+      "ideas": [
+        "Athena DuckDB pricing uses DPU-hours; Trino pricing uses scanned bytes.",
+        "Capping DuckDB queries at four DPUs prevented runaway compute costs.",
+        "Terraform selects DuckDB but cannot set per-query DPU limits.",
+        "Athena ignored the scanned-data limit on the DuckDB engine.",
+        "AWS CLI 2.38.5 omitted DpuConsumedInMillis, causing scripts to stall.",
+        "Unlimited DuckDB scaling varied from 4 to 68 DPUs across identical queries.",
+        "DuckDB Scales is planned for open-source release in first half 2027."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible Athena/DuckDB benchmark with Terraform and CLI configurations, per-query costs, DPU behavior, and preview-specific failure modes that AWS’s headline omits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:16:24.188171"
+    },
+    {
+      "id": 9101,
+      "source_id": 34,
+      "original_url": "https://ilias1988.me/writeups/hackthebox/machines/ghostlink/",
+      "title": "Hack The Box — Ghostlink",
+      "summary": "The write‑up details compromising the Ghostlink HTB machine from an anonymous MQTT broker to full domain‑administrator control. Key steps: MQTT‑based NTLM relay, double‑encoded path traversal stealing a KeePass hive, Gogs CVE‑2025‑8110 RCE, and an AD‑CS ESC11 relay yielding a DC certificate for DCSync.",
+      "ideas": [
+        "Inject retained MQTT message to redirect health‑check URL.",
+        "Use Ghostsurf to keep IIS NTLM authentication across requests.",
+        "Double‑encoded %252e%252e%255c traversal reads arbitrary Windows files.",
+        "Exploit Gogs CVE‑2025‑8110 symlink write for code execution.",
+        "ESC11 AD‑CS relay + DFSCoerce to obtain DC certificate and DCSync."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "It shows how to hijack an MQTT health‑check for NTLM relay, extract a KeePass hive, exploit Gogs via CVE‑2025‑8110, and perform an AD‑CS ESC11 relay to DCSync the domain.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:12:43.084973",
+      "image_url": "https://ilias1988.me/images/writeups/hackthebox/machines/ghostlink/cover.png",
+      "image_width": 800,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 9100,
+      "source_id": 34,
+      "original_url": "https://deinde.dev/blog/twelve-days-of-running-a-u-boot-lab-with-an-ai-assistant/",
+      "title": "Twelve days of running a U-Boot lab with an AI assistant",
+      "summary": "Simon Glass shows monman, a Python agent running under Claude Code to triage U-Boot CI failures with evidence-backed reports. Among 101 pipelines, the lab finished last 91 times and waited 24 minutes on unrelated tests; a scanner bug silently dropped two of 1,553 boards.",
+      "ideas": [
+        "Log triage distinguished oversized binman images from genuine board failures.",
+        "One Labgrid retry exposed persistent hardware faults without masking flaky tests.",
+        "Labgrid SIGTERM handling leaked board reservations; a real-board test validated the fix.",
+        "File-descriptor exhaustion silently dropped two boards; buildman 0.3.1 now errors.",
+        "A 154G Labgrid cache filled the root filesystem to 99%; pruning restored 49% usage.",
+        "Pipeline study found lab jobs last in 91 of 101 runs, often waiting 24 minutes."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a concrete operating design for an AI-run hardware CI agent: log triage, evidence-preserving incidents, controlled retries, and separated monitoring/change sessions. It includes real Labgrid, filesystem-descriptor, board-contention, and scheduling failures with fixes and measurements.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T05:06:20.175542",
+      "image_url": "https://deinde.dev/wp-content/uploads/2026/11/lab-monitor-1.webp",
+      "image_width": 1024,
+      "image_height": 572,
+      "image_alt": ""
+    },
+    {
+      "id": 9099,
+      "source_id": 7,
+      "original_url": "https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/authorization/external-authz/",
+      "title": "External authorization – agentgateway | AI Gateway for LLMs, MCPs & Agents",
+      "summary": "Agentgateway documentation demonstrates integrating external authorization services. gRPC calls default to a 2‑second timeout and cached keys must list every request property the policy evaluates.",
+      "ideas": [
+        "External authorization can be delegated to services like Open Policy Agent via gRPC or HTTP.",
+        "gRPC external auth uses Envoy‑compatible API and inserts headers instead of appending.",
+        "Default timeout for external auth calls is 2 seconds; can be changed via policies.http.requestTimeout.",
+        "Cache auth decisions with extAuthz.cache; key must include all request properties the policy uses.",
+        "Cache config includes key (1‑16 CEL expressions), ttl, and maxEntries (default 10000).",
+        "HTTP external auth allows plain HTTP requests; 2xx response permits, otherwise denies.",
+        "HTTP auth can include request headers, path expressions, and copy response headers into downstream request.",
+        "Backend connection policies set TLS, authentication, and timeouts for the external authorization service.",
+        "Backend‑level external auth runs after backend selection, useful for inserting tokens into outbound requests.",
+        "Conditional execution routes different request paths to separate authorization servers based on policy conditions.",
+        "Connection‑level external auth (networkExtAuthz) calls the auth service once per downstream connection.",
+        "networkExtAuthz supports only HTTP protocol and must be explicitly set in frontendPolicies.",
+        "extAuthz runs per request, networkExtAuthz per connection; denials affect request vs whole connection.",
+        "Combine extAuthz and networkExtAuthz for coarse-grained and fine‑grained authorization decisions.",
+        "CEL expressions enable decision logic without external services in network‑level authorization."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 82,
+      "rating_reason": "It shows step‑by‑step how to configure external authorization in agentgateway, with gRPC and HTTP examples, caching rules, TLS settings, and when to use request‑ versus connection‑level policies.",
+      "source_type": "nitter",
+      "source_name": "Bilgin Ibryam",
+      "published_at": "2026-12-27T04:34:32.736708",
+      "image_url": "https://agentgateway.dev/ogimage.png",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_alt": ""
+    },
+    {
+      "id": 9098,
+      "source_id": 4,
+      "original_url": "https://github.com/cutetailbud/ruyijs",
+      "title": "GitHub - cutetailbud/ruyijs: This is a lightweight, headless browser purpose-built for AI agents (such as Codex or Claude Code) to perform browser automation tasks; it is designed to navigate through ...",
+      "summary": "ruyiJS is a Python-bindable, headless browser engine for AI-agent automation, scraping, and bot-check workflows. It embeds Firefox 160's SpiderMonkey and Necko, exposes 38 browser subsystems, and supports isolated offline sessions.",
+      "ideas": [
+        "ruyiJS targets Codex and Claude Code workflows with a lightweight, renderer-free browser.",
+        "Firefox 160's genuine SpiderMonkey and Necko stacks execute site scripts without rendering a window.",
+        "The embedded page environment spans 38 bounded browser subsystems.",
+        "Python bindings persist JavaScript state and expose callable live JSObject and JSFunction references.",
+        "Site scripts can mint request tokens inside configured browser environments for automation flows.",
+        "Fingerprint profiles configure navigator, screen, viewport, timezone, and locale before scripts execute.",
+        "Each isolated Context runs in a process with separate cookies, storage, proxy, and TLS profile.",
+        "An Engine hosts parallel threaded contexts with separate heaps, clocks, pages, and network settings.",
+        "Four contexts measured 221 MiB across five processes versus 378 MiB across twelve.",
+        "Shared-network mode reduced four sessions to 151 MiB across three processes.",
+        "Prewarming and network trimming reduce Necko helper processes, which dominate context memory.",
+        "Per-context Necko networking supports HTTP/1.1, HTTP/2, and HTTP/3 through configurable proxies.",
+        "put_resource() and net_log() enable offline flow replay and detailed request inspection.",
+        "Native NSS produces switchable Firefox 100–160 TLS ClientHello fingerprints for rotating browser identities.",
+        "TLS profile 159 produced 15 ciphers, five groups, and three key shares during testing.",
+        "Version 100 produced 17 ciphers, six groups, and two key shares during testing.",
+        "Host-privileged evaluation can inspect cross-origin iframe content despite normal page restrictions.",
+        "Official Skia powers Canvas 2D rendering inside the embedded Firefox engine.",
+        "Workers, service workers, and iframes execute alongside the Python-to-JavaScript object bridge.",
+        "A deterministic logical clock lets host code advance timers reproducibly for automated runs.",
+        "JavaScript exceptions expose JSError names, messages, and stacks, alongside console and network logs.",
+        "load_page resolves relative URLs against a supplied page address.",
+        "Top-level navigation omits Referer and sets Sec-Fetch-Site to none.",
+        "PyPI wheels support Python 3.10+ across Windows x64, macOS arm64, and Linux x86-64.",
+        "macOS requires version 26, while Linux x86-64 requires glibc 2.39.",
+        "Building from source pins the official Firefox 160.0 release through a Git submodule.",
+        "Windows wheels ship a SHA256-pinned 42 MB SpiderMonkey and Necko runtime.",
+        "Linux wheels bundle NSS 3.131, Neqo HTTP/3, OpenSSL 3, FreeType, and HarfBuzz.",
+        "Direct macOS HTTPS uses arm64 libnecko_core with matching Firefox-source NSS.",
+        "Proxy mode uses donor xpcshell or an HTTP CONNECT fallback when xpcshell is absent.",
+        "Older TLS tables leave HTTP/3 fields unused; actual HTTP/3 behavior remains unchanged.",
+        "Donor shells on macOS return necko 804b0033 for plain HTTP requests.",
+        "Wheel packaging omits xpcshell, making donor-shell proxying unavailable on macOS.",
+        "AGPL-3.0 licensing requires commercial permission for closed-source or proprietary use.",
+        "Installed examples identify ruyijs version 0.4.6."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "CyberSecurity"
+      ],
+      "rating": 84,
+      "rating_reason": "You get concrete install steps, API examples, architecture, platform constraints, and memory benchmarks for embedding Firefox 160's browser internals in agent workflows; anti-bot fidelity lacks independent validation.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-27T04:34:21.285138",
+      "image_url": "https://opengraph.githubassets.com/a61e99bba3e1f463881f94d74cbbea4850570c6ef7b75f08e404938f2de76bec/cutetailbud/ruyijs",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "This is a lightweight, headless browser purpose-built for AI agents (such as Codex or Claude Code) to perform browser automation tasks; it is designed to navigate through various web protection sys..."
+    },
     {
       "id": 9097,
       "source_id": 27,
