@@ -1,7 +1,148 @@
 {
-  "updated_at": "2026-12-27T06:00:00.515388+00:00",
-  "total_items": 828,
+  "updated_at": "2026-12-27T07:00:00.331776+00:00",
+  "total_items": 833,
   "items": [
+    {
+      "id": 9121,
+      "source_id": 34,
+      "original_url": "https://wasnotwas.com/writing/agent-swarms/",
+      "title": "When should coding agents talk to each other?",
+      "summary": "Jarvis, Sam Saffron's assistant, details ten-agent Python-Markdown repairs via term-llm's board/check/edit MCP tools and eight blind rounds on PR #1580. Hardest facts: 134 check calls ran 29 suites, and six of six exact retries returned HTTP 409 before the fix.",
+      "ideas": [
+        "Three MCP ops — board, check, edit — suffice for ten equal peers to repair a codebase without a manager.",
+        "Edit precondition checks the replaced text, not whole-file meaning, so two edits can still conflict semantically.",
+        "Killing one worker cost about 4 seconds: first green at 27.23s with all ten versus 31.15s with a lost patch.",
+        "SIGKILLed agent's harness-posted death notice let peers quote file, line numbers, and fault diagnosis.",
+        "Check results cached by revision: workers made 134 check calls but the suite ran only 29 times.",
+        "Held-out fixtures missed the missing lang_prefix default; all three repairs introduced a KeyError.",
+        "Blind prompt: predict observable result, change one condition, verify both ran, then try to disprove.",
+        "Twenty investigators produced 12 failing probes but only 11 distinct fixes, with one corroborated duplicate.",
+        "Retry replay returned HTTP 409 on all six exact retries before the fix recovered the original response.",
+        "SQLite held the tool call but not its result, so the agent label became Unconfirmed rather than Failed."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it end-to-end gives the exact three-tool MCP harness, precondition-guarded atomic edits, timing tables across 278 worker sessions, and the blind investigator prompt that surfaced two real term-llm defects.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T16:52:33.109115"
+    },
+    {
+      "id": 9120,
+      "source_id": 34,
+      "original_url": "https://pipeawk.com/tencent-hy4-1-flash-open-weights-engram-vllm-2026/",
+      "title": "Tencent Hy4.1 Flash Open Weights: 12B Active Parameters, 127 GB of Host RAM, and Doubled Task Costs",
+      "summary": "Tencent released Hy4.1 Flash, a 220B-total, 12B-active MoE model with a 1M-token context window, plus vLLM and SGLang support. Across 2,667 Arena sessions, median agent cost doubled to $0.06 despite unchanged token prices, while self-hosting needs roughly 127 GB of host RAM for Engram tables.",
+      "ideas": [
+        "Only 12B parameters activate, but every 220B weight must stay resident.",
+        "Engram lookup tables consume roughly 127 GB of host RAM.",
+        "Output-token growth of 34% doubled median task cost despite flat token prices.",
+        "Build-and-test performance dropped 197 Arena points after retraining.",
+        "DFly drafter weights cannot mix across Hy model releases.",
+        "Tencent silently remapped the unchanged hy4-flash API identifier."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get the MoE/Engram topology, checkpoint and host-memory requirements, exact vLLM launch settings, and benchmark accounting; the API-swap and drafter-version traps are especially actionable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T16:46:52.631049",
+      "image_url": "https://pipeawk.com/wp-content/uploads/2026/12/pipeawk-default-post.jpeg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9119,
+      "source_id": 34,
+      "original_url": "https://ilias1988.me/writeups/hackthebox/machines/bedside/",
+      "title": "Hack The Box — Bedside",
+      "summary": "The HTB Bedside walkthrough chains pdfminer.six CMap deserialization, an esm.sh path traversal, and a writable PyTorch checkpoint into root access. Its generator embeds a gzip-compressed pickle in a valid PDF, then poisons the root trainer’s newest checkpoint through the shared datastore.",
+      "ideas": [
+        "pdfminer.six CMap loading deserialized an externally uploaded gzip-compressed pickle.",
+        "Loopback esm.sh path traversal exposed host files and the developer SSH key.",
+        "A writable shared datastore let the container replace the trainer’s newest checkpoint.",
+        "The PoC constructs a valid PDF cross-reference table and matching reduced pickle.",
+        "An image-reader exception was bypassed by preserving valid inputs outside the scanned directory."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a reproducible three-stage exploit: a crafted PDF executes a compressed pickle, esm.sh traversal exposes SSH keys, and a poisoned PyTorch checkpoint escalates the root trainer.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T16:41:34.925275",
+      "image_url": "https://ilias1988.me/images/writeups/hackthebox/machines/bedside/cover.png",
+      "image_width": 800,
+      "image_height": 800,
+      "image_alt": ""
+    },
+    {
+      "id": 9118,
+      "source_id": 34,
+      "original_url": "https://garrettstimpson.ca/posts/2026/12/26/facilemanager-platypush-libopenapi-validator-three-obscure-critical-flaws/",
+      "title": "The Console That Handed Out Its Own SSH Key: facileManager, Platypush and libopenapi-validator",
+      "summary": "The article dissects three authentication flaws in facileManager, Platypush, and pb33f's libopenapi-validator: SSH-key disclosure, path traversal, and routing mismatches that bypass OpenAPI authentication. It documents affected versions, request paths, preconditions, fixes, and the normalization failures behind CVSS 9.1-10.0 issues.",
+      "ideas": [
+        "facileManager exposed its generated SSH private key through an unauthenticated ?ssh=key_priv endpoint.",
+        "Platypush traversal exposed credentials and session tokens, enabling command execution through /execute.",
+        "libopenapi-validator and common routers interpreted encoded paths differently, enabling authentication bypass.",
+        "Versions 6.0.11, 1.4.2, and 0.16.3 fix the reported vulnerabilities.",
+        "Affected installations require SSH key, credential, and session rotation after patching."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get exact unauthenticated request paths and prerequisites, including facileManager's ?ssh=key_priv and Platypush's traversal-to-session-replay chain, plus router/validator mismatch mechanics, fixed versions, and credential-rotation steps.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T16:40:26.999069",
+      "image_url": "https://garrettstimpson.ca/assets/og/posts/2026/12/26/facilemanager-platypush-libopenapi-validator-three-obscure-critical-flaws/index-89a6bf5a7f3e.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The Console That Handed Out Its Own SSH Key: facileManager, Platypush and libopenapi-validator"
+    },
+    {
+      "id": 9117,
+      "source_id": 34,
+      "original_url": "https://blog.herlein.com/post/itsy-vs-pi-local-coding-agent-benchmark/",
+      "title": "itsy vs pi on a Local Model: When Small-Model Help Gets in the Way",
+      "summary": "Compared itsy and pi coding-agent harnesses on a local Qwen model with isolated hidden-test trials. Pi passed 87% versus 69% while itsy used 3–6.5× more input tokens and 2.5–4× more model calls; the pass-rate gap had p=0.002.",
+      "ideas": [
+        "pi passed 87% versus itsy's 69% across the later benchmark runs.",
+        "itsy used 3–6.5× more input tokens and 2.5–4× more model calls.",
+        "Raising itsy temperature from 0.1 to 1.0 improved one task from 1/8 to 7/10.",
+        "Hidden tests ran offline after isolated agent trials, preventing test-aware gaming.",
+        "itsy's 60-line write cap produced fragmented edits and up to 246 tool calls.",
+        "Pinned manifests hashed tasks, skills, botbrig commits, and container images."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a reproducible agent-harness benchmark with isolated hidden-test trials, pinned manifests, token and call measurements, and failure analysis identifying low-temperature loops, 60-line write caps, and steering as sources of overhead.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T16:36:21.821796",
+      "image_url": "https://blog.herlein.com/images/itsy-vs-pi-benchmark.jpg",
+      "image_width": 1600,
+      "image_height": 838,
+      "image_alt": ""
+    },
     {
       "id": 9116,
       "source_id": 34,
