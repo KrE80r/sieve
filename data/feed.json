@@ -1,7 +1,292 @@
 {
-  "updated_at": "2026-12-27T12:00:00.605043+00:00",
-  "total_items": 833,
+  "updated_at": "2026-12-27T13:00:00.268192+00:00",
+  "total_items": 844,
   "items": [
+    {
+      "id": 9132,
+      "source_id": 34,
+      "original_url": "https://vincentzed.com/writing/inference-cold-starts",
+      "title": "The Speed of Light of Inference Cold Starts",
+      "summary": "Vincent Zhong presents a custom SGLang cold-start branch for DeepSeek-V4.1-Flash on four B300s, combining zero-copy slab loading, deferred imports, graph persistence, and autotune replay. It reports a 3.61-second weight-load phase versus 482 seconds cold, while integration gaps block end-to-end capture.",
+      "ideas": [
+        "Pipelined weight DMA makes startup bandwidth-bound rather than stage-sum-bound.",
+        "Zero-copy mapping exposed 1,899 tensors in 29 milliseconds.",
+        "A custom branch reported a 3.61-second weight phase, 133× faster than cold disk.",
+        "Lazy imports and a shared zygote reduced vLLM startup from 50 to 29 seconds.",
+        "Warm-cache DeepSeek startup reached readiness in 129 seconds, 4.6 times faster.",
+        "Persisted FlashInfer tactics reduced autotuning from 186 seconds to 1.1–7 seconds."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece exposes the startup pipeline’s bottlenecks and a detailed optimization path: zero-copy packed slabs, daemon-resident weights, deferred imports, persisted autotuning, CUDA-graph persistence, and measured phase timings.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T23:09:23.953987",
+      "image_url": "https://vincentzed.com/og/inference-cold-starts.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Vincent Zhong"
+    },
+    {
+      "id": 9131,
+      "source_id": 34,
+      "original_url": "https://rng0.io/blog/masking-is-for-accidents-not-attackers/",
+      "title": "Log Masking Is for Accidents, Not Attackers",
+      "summary": "Adoptium bot accounts pushed malicious GitHub Actions workflows across 11 repositories, exposing release secrets and briefly redirecting a signed Temurin JDK 17 marketplace download. Decimal byte lists bypassed GitHub’s exact-value log masking; the change was reverted four minutes later.",
+      "ideas": [
+        "Transforming secrets before printing them bypasses GitHub’s exact-value log masking.",
+        "Repository and organization secrets remain available to workflows on arbitrary branches.",
+        "Environment deployment policies can constrain secrets to protected release refs.",
+        "Bot accounts need merge rights removed or branch reviews made unbypassable.",
+        "The GitHub CLI can inventory repository, organization, and environment secret configurations."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading this gives you the exact-value masking bypass, CLI commands for auditing exposed secrets, and environment controls that constrain workflow access. It also details how bot merge rights defeated initial containment.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T23:04:32.263016",
+      "image_url": "https://rng0.io/og/masking-is-for-accidents-not-attackers.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9130,
+      "source_id": 34,
+      "original_url": "https://ronaldbradford.com/blog/2026-12-27-upgrading-my-local-dgx-spark-to-qwen-4/",
+      "title": "Upgrading my local DGX Spark to Qwen 4",
+      "summary": "Ronald Bradford documents moving a DGX Spark LLM server from Qwen 3.6 to Qwen 4 via a patched vLLM Docker image. Benchmarks show about 126 tokens/s decode while prompt processing stays near 6,000 tokens/s up to 32K context.",
+      "ideas": [
+        "Qwen 4 reaches about 126 tok/s on DGX Spark with NVFP4 and DFlash2.",
+        "Code generation is roughly 60% faster than prose from speculative decoding.",
+        "Decode speed stays roughly flat out to 32K context.",
+        "Quantizing roughly 4GB bf16 weights to NVFP4 avoids per-token reads."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "The full article yields runnable vLLM commands, measured decode and prompt-processing figures, context-depth behavior, and trade-offs between extra quantization and speculative decoding.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T23:04:13.340009"
+    },
+    {
+      "id": 9129,
+      "source_id": 34,
+      "original_url": "https://paquari.com/posts/musl-qsort-masks/",
+      "title": "Are the masks in musl’s qsort ever needed?",
+      "summary": "musl's qsort CVE-2026-40200 was checked with Harmonic's Lean-based prover Aristotle, which reports the added index masks are unnecessary for both 64- and 32-bit size words. On 32-bit musl 1.2.5 the bug needs 11,405,773 one-byte elements, and shrinking the bitset to 8-bit words reproduces it at 110.",
+      "ideas": [
+        "musl qsort CVE-2026-40200 hangs 32-bit sorts at 11,405,773 one-byte elements.",
+        "Shrinking smoothsort's bitset words to 8 bits exposes the bug at just 110 elements.",
+        "musl 1.2.5 iconv writes before the output buffer on GB18030 bytes E3 32 9A 35.",
+        "SQLite's merge-sort overflow bucket follows a null pointer after the 3.45.0 page-limit change.",
+        "CPython's contextvars iterator allowed room for 7 levels when 8 are possible.",
+        "Prover results omit termination, -fno-strict-aliasing, and the x86-64 assembly bit-count path."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 93,
+      "rating_reason": "You get a runnable qsort CVE repro via 8-bit words (110 elements), a pre-1.2.6 iconv out-of-bounds write from GB18030 bytes E3 32 9A 35, a SQLite merge-sort null deref, and the formal proof's caveats.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T23:02:45.280260"
+    },
+    {
+      "id": 9128,
+      "source_id": 34,
+      "original_url": "https://antorm.dev/blog/go-binary-size-methodbyname",
+      "title": "Reduce Go binary size: the reflect call that keeps every method",
+      "summary": "The ant ORM maintainer traces a 9 MB binary-size regression in a 21-model Go program to reflect.Type.MethodByName with a variable name. It measures cases such as 22.6 MB versus 31.2 MB for Gin and lists exact reflect calls that preserve methods.",
+      "ideas": [
+        "Go drops uncalled methods unless reflect.MethodByName gets a non-constant name.",
+        "dumpdep with grep <ReflectMethod> identifies which call keeps methods.",
+        "Gin's ShouldBindJSON can be disabled with the validator_novalidatefn build tag.",
+        "Interfaces can replace reflect when the hook signature is known."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading shows how a variable-named reflect.MethodByName forces the linker to retain every exported method, with measured binary-size deltas and dumpdep commands to locate offenders.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T22:45:11.146442",
+      "image_url": "https://antorm.dev/img/blog/binary-size.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9127,
+      "source_id": 34,
+      "original_url": "https://antorm.dev/blog/cached-plan-must-not-change-result-type",
+      "title": "\"cached plan must not change result type\" in Go",
+      "summary": "PostgreSQL cached statements can reject queries after column or type migrations, especially under pgx and explicitly prepared GORM statements. On PostgreSQL 17, pgx recovered once per query and connection while explicit prepares failed until reconnect; 50 of 1,000 requests failed.",
+      "ideas": [
+        "Explicit prepared statements retain stale result metadata until their PostgreSQL connection closes.",
+        "pgx automatic preparation fails once per affected query and pool connection after schema changes.",
+        "Retries must exceed pool size to cover stale plans on every connection.",
+        "Naming query columns avoids SELECT-star result-shape mismatches when migrations add columns.",
+        "Changing int to bigint can exceed stale binary parameter OID int4 limits.",
+        "Exec mode disables preparation but removes pgx parameter inference for jsonb maps."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it provides a reproducible failure matrix across pgx, lib/pq, and GORM, plus Go retry code, pool-reset strategies, transaction-abort behavior, and a deployment-safe schema-change sequence.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T22:44:54.334169",
+      "image_url": "https://antorm.dev/img/blog/cached-plan.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9126,
+      "source_id": 34,
+      "original_url": "https://ahmedmemon.io/posts/figlet-2-2-5-addchar-heap-oob-read/",
+      "title": "figlet 2.2.5 reads before and past its glyph rows when a .flf's rows differ in length",
+      "summary": "The article dissects a heap‑buffer‑read bug in figlet 2.2.5 triggered by .flf fonts whose glyph rows have differing lengths. It shows ASan traces, reproduces the crash with minimal fonts, and proposes a patch that clamps smushamt to prevent negative or oversized overlaps.",
+      "ideas": [
+        "Unequal glyph‑row lengths produce negative smushamt, leading to a before‑buffer read.",
+        "Positive smushamt exceeding a short row causes a past‑buffer read.",
+        "Patch clamps smushamt to 0 and caps it to each row’s length, eliminating the overflow."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You’ll get the exact ASan out‑of‑bounds read, the row‑length mismatch causing negative or oversized smush amounts, and a minimal patch that safely clamps those values.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T22:44:52.873100",
+      "image_url": "https://ahmedmemon.io/og/figlet-2-2-5-addchar-heap-oob-read.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "figlet 2.2.5 addchar heap OOB read — Ahmed Memon"
+    },
+    {
+      "id": 9125,
+      "source_id": 27,
+      "original_url": "https://github.com/deepspeedai/DeepSpeed",
+      "title": "deepspeedai/DeepSpeed",
+      "summary": "DeepSpeed is Microsoft's deep learning optimization library for distributed training and inference of very large models. Its ZeRO partitioning and offload pipeline trained the 530B-parameter Megatron-Turing NLG and 176B-parameter BLOOM, and it now runs on NVIDIA, AMD, Gaudi, Ascend, and Apple MPS hardware.",
+      "ideas": [
+        "ZeRO optimizer-state partitioning slashes per-GPU memory for trillion-parameter training",
+        "3D parallelism combining data, pipeline, and model parallelism in one run",
+        "ZeRO-Infinity offloads parameters to CPU and NVMe, breaking the GPU memory wall",
+        "SuperOffload and DeepNVMe scale superchip training and I/O bandwidth",
+        "Drop-in integration with Hugging Face Transformers, Accelerate, Lightning, and MosaicML"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 95,
+      "rating_reason": "Reading its papers and configs teaches how ZeRO partitioning, offload, and multi-axis parallelism combine to train models beyond single-GPU memory limits.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-27T22:32:45.602136",
+      "image_url": "https://opengraph.githubassets.com/2b73a555e9ea880937581aea9d20d91db04af200273aafe6c8d6e917a058ca00/deepspeedai/DeepSpeed",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective. - deepspeedai/DeepSpeed"
+    },
+    {
+      "id": 9124,
+      "source_id": 26,
+      "original_url": "https://github.com/lusor-ai/lusor",
+      "title": "lusor-ai/lusor",
+      "summary": "Lusor drives real iPhone and Android apps through an InteractEngine spanning agents, SDK, and CLI. Its sharpest mechanism is generational {ref,seq} snapshot refs that reject stale taps, plus deterministic phone.* code that can escalate to an agent.",
+      "ideas": [
+        "Generational {ref,seq} snapshot refs gate stale taps",
+        "Deterministic phone.* scripts with AI-agent fallback",
+        "Real-device drivers over Wi-Fi, USB, or cloud",
+        "Kits return schema-validated JSON from real runs",
+        "Composable App Skills and Kits layers"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 95,
+      "rating_reason": "A genuinely engineered mobile-automation stack with generational ref/seq snapshot refs, a deterministic phone.* layer that falls back to an AI agent, and real-device drivers—documented with runnable CLI examples and structured Kit outputs.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-27T22:32:32.421026",
+      "image_url": "https://repository-images.githubusercontent.com/1400177826/ead6a855-f5d4-431f-b465-d638e57f6f70",
+      "image_width": 2560,
+      "image_height": 1280,
+      "image_alt": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale. - lusor-ai/lusor"
+    },
+    {
+      "id": 9123,
+      "source_id": 27,
+      "original_url": "https://github.com/DenisSergeevitch/ex-ussr-kinship-research",
+      "title": "DenisSergeevitch/ex-ussr-kinship-research",
+      "summary": "ex‑ussr‑kinship‑research provides a skill for AI agents to perform archival genealogical investigations across former Soviet republics. Its distinguishing feature is a formal evidence protocol with status categories and an audit script ensuring traceable claims.",
+      "ideas": [
+        "Evidence‑first genealogy workflow with status tags and audit script for reproducible reports"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 75,
+      "rating_reason": "It equips AI agents with a structured evidence-first workflow for ex‑USSR genealogy, handling name variants, jurisdiction models, and audit‑ready reports.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2026-12-27T22:32:21.036045",
+      "image_url": "https://opengraph.githubassets.com/adfaf5370d42ae779b54910a740757510c06840d4deb377477aab6e2bd300dbf/DenisSergeevitch/ex-ussr-kinship-research",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Evidence-first genealogy skill for AI agents (Codex, Claude Code): church books, civil, military, deportation and repression records across the former USSR. Replies in your language. - DenisSergeev..."
+    },
+    {
+      "id": 9122,
+      "source_id": 26,
+      "original_url": "https://github.com/google/or-tools",
+      "title": "google/or-tools",
+      "summary": "Google's OR-Tools is a C++ combinatorial optimization suite bundling CP-SAT, Glop, PDLP, routing, and graph solvers with Python, Java, and C# bindings. CP-SAT is a competition-winning SAT-based constraint solver, and the suite ships prebuilt binaries for Linux, macOS, and Windows.",
+      "ideas": [
+        "CP-SAT solver: SAT-based constraint programming with lazy clause generation and cumulative cuts",
+        "MPSolver/MathOpt wrappers around Glop, PDLP, and commercial mixed-integer solvers",
+        "Vehicle routing and traveling salesman algorithms for logistics problems",
+        "Prebuilt wheels across four languages with Bazel and CMake build support"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "Hands-on CP-SAT modeling unlocks exact solutions to scheduling, routing, and assignment problems that hand-rolled heuristics approximate poorly; studying its solver architecture also teaches modern SAT-based optimization technique.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-27T22:32:12.788368",
+      "image_url": "https://opengraph.githubassets.com/7f2c8e28cc0ca5587354ae2cdc02a8a27f5e393ab420af2c59e430c8c267e285/google/or-tools",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Google's Operations Research tools:. Contribute to google/or-tools development by creating an account on GitHub."
+    },
     {
       "id": 9121,
       "source_id": 34,
