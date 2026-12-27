@@ -1,7 +1,58 @@
 {
-  "updated_at": "2026-12-27T00:00:00.705574+00:00",
-  "total_items": 850,
+  "updated_at": "2026-12-27T01:00:00.265923+00:00",
+  "total_items": 852,
   "items": [
+    {
+      "id": 9116,
+      "source_id": 34,
+      "original_url": "https://byroot.github.io/ruby/performance/2026/12/26/shrinking-memory-iseq-constant-body.html",
+      "title": "Shrinking Ruby Memory Part 2: ISeqs",
+      "summary": "Boussier shrinks Ruby's rb_iseq_constant_body from 384B to 256B via field repacking, relocation of rare members, and buffer collocation. The key limit: jemalloc rounds in 64B steps above 256B, so sub-64B trims saved zero memory; Intercom's ~510k ISeqs gained ~27MiB.",
+      "ideas": [
+        "JIT jit_entry_calls counter invalidates CoW-shared ISeq memory, defeating constant-body sharing",
+        "Reordering node_ids before node_ids_size removes 8 bytes of alignment padding",
+        "builtin_attrs uses only 7 of 32 bits, so uint to uchar reclaimed 8 bytes",
+        "mandatory_only_iseq applied to only 6 ISeqs, relocated to the lazily allocated variable body",
+        "Collocating three iseq_insn_info buffers cost Intercom 3.6MiB despite a smaller struct",
+        "Static assert keeps rb_iseq_constant_body at 256B or less to avoid jemalloc 64B size classes"
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full piece walks through every byte shaved from Ruby's rb_iseq_constant_body: alignment-driven field reordering, bit-packing booleans, relocating rare members, collocating buffers, and a static assert guarding the 256B ceiling.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T10:44:28.727273"
+    },
+    {
+      "id": 9115,
+      "source_id": 34,
+      "original_url": "https://blog.leiysky.dev/learned-btree/",
+      "title": "I Finally Learned B-Tree by Writing a Learned B-Tree",
+      "summary": "A developer instrumented PostgreSQL 18: swapping an INT tenant key for a UUID grows entries 28→38 bytes yet doubles index pages, because the targeted split fast path only accepts 28-byte tuples. A 1.7 KB int16 neural-net replacement packed 86% fill into 526 pages versus stock's 874.",
+      "ideas": [
+        "A 16-byte UUID tenant key doubles B-tree pages despite only 1.29x larger entries.",
+        "PG's split fast path hardcodes a 28-byte tuple limit, falling back to 50:50 splits.",
+        "Pre-split heap cleanup is gated on indexUnchanged, so status updates disable dead-row clearing.",
+        "Learned split policy: 842 int16 weights, zero floats, 81 ns per call, amcheck-safe.",
+        "Stock PG 18.7 wrote 874 half-filled pages; the learned policy packed the load into 526."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives the exact nbtsplitloc.c size arithmetic that downgrades UUID keys to 50:50 splits, plus an 842-weight int16 net design constrained to PostgreSQL's validated split candidates.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-27T10:42:48.811320",
+      "image_url": "https://blog.leiysky.dev/og/en/learned-btree.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 9114,
       "source_id": 34,
