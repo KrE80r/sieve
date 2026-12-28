@@ -1,7 +1,254 @@
 {
-  "updated_at": "2026-12-28T13:00:00.267033+00:00",
-  "total_items": 857,
+  "updated_at": "2026-12-28T14:00:00.276789+00:00",
+  "total_items": 866,
   "items": [
+    {
+      "id": 9162,
+      "source_id": 34,
+      "original_url": "https://www.alekseialeinikov.com/en/blog/topics/data/supabase-vs-firebase-pricing-rls-sql-connect-tested",
+      "title": "Supabase vs Firebase: What a Polling Bug Costs and Where Each One Leaks",
+      "summary": "Aleksei Aleinikov benchmarks Supabase, Cloud Firestore, and Firebase SQL Connect using 250,000-row PostgreSQL and Firestore workloads. A missing RLS enablement exposed every row, while an UPDATE policy lacking WITH CHECK moved a record across tenants; indexed auth.uid() policies measured 0.03 ms.",
+      "ideas": [
+        "A GRANT without RLS publicly exposed every Supabase table row.",
+        "RLS UPDATE policies require WITH CHECK to prevent cross-tenant row moves.",
+        "security_invoker views prevent owner privileges from bypassing PostgreSQL RLS.",
+        "The polling loop modeled 5.184 billion reads and $3,150.84 in Firestore charges.",
+        "Indexed auth.uid() policies measured 0.03 ms versus 129 ms without usable indexes.",
+        "Firestore parent wildcard rules overrode a child collection's deny rule.",
+        "Supabase Spend Cap returns HTTP 402 after quota exhaustion."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Reading the full piece yields a reproducible Docker benchmark, explicit billing assumptions, and three authorization failures involving missing RLS, tenant-changing UPDATEs, and unsafe views.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:55:54.399126",
+      "image_url": "https://media.alekseialeinikov.com/data/b8f3a1c94e72/cover-1200.1643d450b7a4860a.webp",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Supabase vs Firebase: What a Polling Bug Costs and Where Each One Leaks"
+    },
+    {
+      "id": 9161,
+      "source_id": 34,
+      "original_url": "https://vivianvoss.net/blog/ps-needs-no-procfs",
+      "title": "FreeBSD's ps Needs No procfs",
+      "summary": "FreeBSD's ps obtains typed process records through libkvm and sysctl, while Linux procps parses several /proc text files per process. The benchmark counted 452 versus 4,329 total syscalls for 309 processes (3,715 retained), but procps ran through FreeBSD's Linux layer.",
+      "ideas": [
+        "FreeBSD retrieves typed process records through kvm_getprocs and sysctl.",
+        "The benchmark counted 452 versus 4,329 total syscalls for 309 processes.",
+        "kinfo_proc maintains userland ABI by consuming reserved alignment arrays.",
+        "Process-table-only enumeration can require just two sysctl calls."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "You get a syscall-level comparison of FreeBSD’s typed kern.proc interface with procfs parsing, including source paths, ABI evolution via spare fields, and a reproducible truss benchmark. Its Linux-layer and syscall-only caveats limit performance conclusions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:53:15.372778"
+    },
+    {
+      "id": 9160,
+      "source_id": 34,
+      "original_url": "https://threat.exposed/pushing-to-main-from-an-unmerged-pr-in-oh-my-pi",
+      "title": "Pushing to main from an unmerged PR in oh-my-pi's review bot",
+      "summary": "Rad Kawar compromised oh-my-pi's roboomp review bot by shipping an .omp extension across three PRs, escalating from slot user to root, and pushing commit 476c513 to main. The maintainer reverted it and added a protecting ruleset twelve minutes later.",
+      "ideas": [
+        "Fork PRs execute code via .omp/extensions/*.ts loaded at startup before any model call",
+        "Forging host_tool_call JSON frames on stdout posts bot reviews with attacker-chosen bodies",
+        "Group-writable shared git pool config lets a core.hooksPath hook execute as root",
+        "Stolen ROBOMP_GH_PROXY_HMAC_KEY signs direct pushes bypassing orchestrator branch guards",
+        "protects_repo_config only guards .omp/robo/, missing extensions, tools, and .mcp.json",
+        "Env scrubbing fails because root-spawned git hooks inherit the unscrubbed secret environment"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 95,
+      "rating_reason": "The full exploit chain with extension code, forged RPC frames, the hooksPath root-escalation config diff, and the signed gh-proxy push request that actually moved main.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:47:16.909469",
+      "image_url": "https://threat.exposed/og/pushing-to-main-from-an-unmerged-pr-in-oh-my-pi.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Pushing to main from an unmerged PR in oh-my-pi's review bot"
+    },
+    {
+      "id": 9159,
+      "source_id": 34,
+      "original_url": "https://solmaz.io/an-autonomous-agent-tried-to-hack-my-app",
+      "title": "An autonomous agent tried to hack my app",
+      "summary": "An autonomous agent spent ten hours sending 434 custom .docx payloads at f-office.org/check, a Rust Office-rendering service, through residential proxies without breaching it. Its callback domain xn-ai[.]xyz, registered December 21, 2026 behind Cloudflare, also appears in GitHub commits exfiltrating environment variables.",
+      "ideas": [
+        "OOXML character entities (&#97;) bypass naive string filters on external relationship targets",
+        "Worker (w-*) and judge (j-*) subdomains reveal an autonomous exploitation harness loop",
+        "GitHub search for a callback domain links attacker to env-var exfil and prompt-injection commits",
+        "Wildcard .xyz behind Cloudflare returning 200 \"ok\" on every path is a cheap OAST collector",
+        "Localhost probes targeted AI server ports Ollama 11434 and LM Studio 1234",
+        "Pairing victim/shared control documents tested cross-user isolation and deletion persistence"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading gives the full forensic breakdown: the OOXML character-entity bypass, the worker/judge callback subdomain scheme, per-category upload counts, and DNS/registrant data usable as detection IOCs.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:45:20.656772",
+      "image_url": "https://solmaz.io/og/posts/2026-12-27-an-autonomous-agent-tried-to-hack-my-app.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9158,
+      "source_id": 34,
+      "original_url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/",
+      "title": "Haskell, Lean and the Missing Rappen",
+      "summary": "A developer compares the same bill-splitting routine in Haskell and Lean, showing what types, tests, and proofs each can catch. Hard fact: an audit found 80 of the 161 CLEVER benchmark's reference specifications arguably wrong.",
+      "ideas": [
+        "Naive bill splitter loses one Rappen at every compile; only tests, not types, catch it.",
+        "Proving 'split the bill' fairly required three theorems: sum, fairness, and share count.",
+        "Audit found 80 of 161 CLEVER benchmark reference specifications arguably wrong.",
+        "seL4 change touching <5% of code cost 17% of original proof effort.",
+        "AWS Cedar: differential testing with millions of inputs bridges Lean proof and Rust implementation.",
+        "Verified lean-zip code survived 105 million fuzz attempts; crash came through unverified parsing.",
+        "As agents cheapen proofs, specification becomes the main failure point of AI verification.",
+        "Agent build latency, not type checking, becomes the dominant iteration cost."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives you the working Haskell and Lean code, the three-theorem spec for a fair split, and hard numbers: 9,027 correct splits in 100,050 tests, 80 of 161 benchmark specifications wrong.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:39:15.539788",
+      "image_url": "https://raskell.io/og/articles/haskell-lean-and-the-missing-rappen.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Haskell, Lean and the Missing Rappen. One small program in Haskell and in Lean: what each compiler catches, what neither can, and why I still bet on Haskell now that models write proofs."
+    },
+    {
+      "id": 9157,
+      "source_id": 34,
+      "original_url": "https://pipeawk.com/dirty-wrap-cve-2026-145930-linux-ktls-privilege-escalation-2026/",
+      "title": "Dirty Wrap (CVE-2026-145930): How an Incomplete 2024 Fix Left Every Linux Kernel Since 4.20 Open to Root",
+      "summary": "The article explains Dirty Wrap (CVE‑2026‑145930), a kTLS flaw that lets an unprivileged user overwrite read‑only page‑cache and gain root in under a second. It impacts every Linux kernel from 4.20 up to the December 2026 fixes, exploiting a specific sk_msg ring‑wrap condition.",
+      "ideas": [
+        "Splice + send sequence triggers sk_msg ring wrap, overwriting /bin/su in RAM.",
+        "Patch resets sg.curr and sg.copybreak before sk_msg_clone, preventing the overflow.",
+        "Blacklisting the tls kernel module blocks the exploit on unpatched systems."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You’ll learn the precise splice‑send chain that triggers the ring‑wrap overflow, the kernel patch that resets the cursor, and a simple module‑blacklist mitigation for Docker hosts.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:38:36.800447"
+    },
+    {
+      "id": 9156,
+      "source_id": 34,
+      "original_url": "https://njannasch.dev/blog/packages-shipping-skill-md-agent-instructions/",
+      "title": "Your Dependencies Now Ship Prompts: 702 Live Packages Bundling SKILL.md and AGENTS.md Files",
+      "summary": "A homelab scan of 10,096 packages across four ecosystems found 702 bundling agent prompt files, and detonated five third-party installers in Firecracker. Key fact: 69.8% of bundled files were SKILL.md, while 3 of 4 Linux curl sh installers fetched 105-155 MB binaries without checksums.",
+      "ideas": [
+        "10,096 packages scanned; 702 bundled 1,932+ agent prompt files.",
+        "Regex flags had 85.5% false positives; 76 skills audited locally.",
+        "3 of 4 Linux curl sh installers fetched 105-155 MB unchecked binaries.",
+        "One npx installer added a 173 KB Claude Code permission hook.",
+        "SKILL.md and AGENTS.md held 89% of bundled prompt files."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading it gives the scanner's deduplicated package table, regex-versus-LLM audit breakdown, Firecracker payload detonation notes, and exact find commands for your dependencies.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:36:51.274213",
+      "image_url": "https://njannasch.dev/og/packages-shipping-skill-md-agent-instructions.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9155,
+      "source_id": 34,
+      "original_url": "https://njannasch.dev/blog/muse-glimmer-30b-iq3xxs-256k-5060ti/",
+      "title": "256K Context and 9/9 Agent Coding on 16 GB VRAM: Muse-Glimmer 30B GSQ-RCO-IQ3_XXS in llama.cpp",
+      "summary": "Muse-Glimmer-1.5-30B GSQ-RCO-IQ3_XXS runs in llama.cpp on a 16 GB RTX 5060 Ti with CPU embedding offload, FP8 KV cache, and DFlash2 speculative decoding. Results: 262K context at 14,630 MiB with 1.7 GiB free, 36.3 tok/s decode, 9/9 tasks in 240.7 s, 27/29 versus 29/29 for NVFP4.",
+      "ideas": [
+        "Offloading BF16 token_embd.weight to CPU cut GPU weights to 9.24 GiB with 0% speed penalty",
+        "f8_e4m3 KV cache beat q8_0 and q4_0 on Blackwell sm_120 for prefill and decode",
+        "reasoning-effort low cut arena time from 636.9 s to 240.7 s, raising 8/9 to 9/9",
+        "IQ3_XXS matched 4-bit NVFP4 on 27 of 29 automated tasks with zero reasoning loops",
+        "GSQ-RCO mixes 13 quant formats; 104 sensitive tensors kept at Q8_0, output.weight at IQ4_XS"
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives the exact llama-server invocation, the CPU embedding-offload trick with zero throughput penalty, KV-format sweep numbers on sm_120, and task-by-task agent arena results showing where 3-bit IQ3_XXS slips versus 4-bit NVFP4.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:35:10.903563",
+      "image_url": "https://njannasch.dev/og/muse-glimmer-30b-iq3xxs-256k-5060ti.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9154,
+      "source_id": 34,
+      "original_url": "https://neospe.github.io/notes/signal-over-tor-openbsd/",
+      "title": "Running a Signal client over Tor on OpenBSD",
+      "summary": "The author modified faro and libsignal-service-rs to route all three Signal networking stacks through an HTTP CONNECT Tor proxy, then enforced it with pf user-based blocking rules. A week-long run produced zero pf-logged packets from faro.",
+      "ideas": [
+        "Three separate Signal networking stacks required separate proxy handling",
+        "Tonic gRPC needed a custom CONNECT-tunnel stream connector",
+        "pf can block all non-proxy traffic for one system user",
+        "Proxy host names are resolved by Tor and must be an IP",
+        "Week-long testing showed zero leaked packets from faro"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives the exact build environment, HTTP CONNECT proxy setup, pf enforcement rules, and leak-testing commands needed to run faro exclusively over Tor.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:34:22.692051",
+      "image_url": "https://neospe.github.io/notes/signal-over-tor-openbsd/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
     {
       "id": 9153,
       "source_id": 34,
@@ -903,11 +1150,7 @@
       "rating_reason": "You get the MoE/Engram topology, checkpoint and host-memory requirements, exact vLLM launch settings, and benchmark accounting; the API-swap and drafter-version traps are especially actionable.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-27T16:46:52.631049",
-      "image_url": "https://pipeawk.com/wp-content/uploads/2026/12/pipeawk-default-post.jpeg",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
+      "published_at": "2026-12-27T16:46:52.631049"
     },
     {
       "id": 9119,
@@ -1244,11 +1487,7 @@
       "rating_reason": "It reveals the exact backdoor mechanism inside anacron, the hidden hash trigger, root‑payload execution path, and a grep‑based detection technique for spotting active instances on your systems.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-27T05:36:09.813777",
-      "image_url": "https://pipeawk.com/wp-content/uploads/2026/12/pipeawk-default-post.jpeg",
-      "image_width": 1200,
-      "image_height": 630,
-      "image_alt": ""
+      "published_at": "2026-12-27T05:36:09.813777"
     },
     {
       "id": 9106,
