@@ -1,7 +1,508 @@
 {
-  "updated_at": "2026-12-28T12:00:00.623689+00:00",
-  "total_items": 838,
+  "updated_at": "2026-12-28T13:00:00.267033+00:00",
+  "total_items": 857,
   "items": [
+    {
+      "id": 9153,
+      "source_id": 34,
+      "original_url": "https://meefik.dev/2026/12/27/redline/",
+      "title": "Optimized 30B-class LLM inference on one R9700",
+      "summary": "Redline is a single-binary Linux/HIP engine serving four quantized 30B-class models on one Radeon AI PRO R9700. Its trellis/GPTQ pipeline preserves 94.0–96.7% top-1 agreement; at 300 W and 16k context, Qwen4 reaches 11,581 prompt tokens/s and 308.7 code tokens/s.",
+      "ideas": [
+        "Trellis-coded 3–6-bit weights preserve 94.0–96.7% top-1 agreement with bf16 models.",
+        "Coding agents accepted 119 of 303 measured quantization experiments; 115 were rejected.",
+        "Speculative drafting raises Qwen4 code decode from 149.3 to 308.7 tokens/s.",
+        "Paged 8-bit KV caching supports resumable prefills and long-conversation checkpointing.",
+        "Benchmarks expose profiler inflation, warm-up artifacts, and external-process interference up to 3.5×.",
+        "Measurements use 16k context and a 300 W cap, not each model's million-token maximum."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "Redline exposes a concrete optimization loop: trellis/GPTQ width search, calibration and scoring commands, paged KV design, custom HIP kernel constraints, and detailed R9700 benchmarks with candid failure cases.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:29:28.046295"
+    },
+    {
+      "id": 9152,
+      "source_id": 34,
+      "original_url": "https://manta.black/posts/2026-12-27-2026-research-update-p4-telemetry-and-shortcuts/",
+      "title": "2026 Research Update: P4 Telemetry, PCAP Replay, and Why Network Detectors Learn Shortcuts",
+      "summary": "A P4/BMv2 PCAP-replay pipeline exports 263 telemetry features from 453 captures and tests intrusion detectors across eight datasets. Audits found five silent handoff failures, while session-split ablations exposed port and testbed-state shortcuts and a reversed-edge GraphSAGE bug.",
+      "ideas": [
+        "Five audited handoff bugs silently dropped or corrupted P4 telemetry before model evaluation.",
+        "DNS-name coverage rose from 0% to 52.7% after clone-field and RFC 1035 decoder fixes.",
+        "Ten port/protocol fields scored 0.92 c-statistic, nearly matching 263 features at 0.93.",
+        "Per-hop INT features encoded BMv2 state, scoring 0.41 and 0.27 across runs.",
+        "A reversed GraphSAGE edge direction prevented flow nodes from reading neighbors.",
+        "Balanced 100-episode memory raised worst-case streaming-tree c-statistic from 0.579 to 0.768."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get five silent P4 pipeline failures with coverage effects, a session-split ablation showing 10 port fields rival all 263 features, and a GraphSAGE edge-direction bug plus streaming-memory controls.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:27:18.389831"
+    },
+    {
+      "id": 9151,
+      "source_id": 34,
+      "original_url": "https://lightfoot.dev/smoothing-memtable-writeback-in-cassandra/",
+      "title": "Smoothing Memtable Writeback in Cassandra",
+      "summary": "The article shows how Cassandra memtable flush writeback spikes read p99 and how trickle_fsync plus sync_file_range change it. On 16 GB page cache, trickle_fsync cut gp3 p99 up to 12x, while sync_file_range reduced 419 MiB flush blocked time from 400 ms to 50 ms.",
+      "ideas": [
+        "trickle_fsync was ignored on compressed tables until Cassandra 5.0.10.",
+        "sync_file_range overlaps range writeback, cutting flush-thread block from 400 ms to 50 ms.",
+        "Larger page cache worsens flush writeback storms; smaller cache keeps latencies closer."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It gives Cassandra flush mechanics, the compressed-table bug fix, and benchmarked sync_file_range changes that cut blocked flush thread time and p99 read latency.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:24:37.445659",
+      "image_url": "https://storage.ghost.io/c/93/e3/93e3c2e8-2be6-4ef4-a91b-93168acae047/content/images/size/w1200/2026/12/read-timeline-sfr-light.png",
+      "image_width": 1200,
+      "image_height": 567,
+      "image_alt": ""
+    },
+    {
+      "id": 9150,
+      "source_id": 34,
+      "original_url": "https://jross.me/a-year-of-upstream-performance-prs/",
+      "title": "A Year of Upstream Performance PRs",
+      "summary": "James Ross recounts 20-plus merged performance patches across ESLint, Node.js, Vite, and Miniflare, profiling hot paths and eliminating repeated work. Giving Node zstd the input size compressed 162 assets from 4,521 ms to 194 ms with byte-identical output.",
+      "ideas": [
+        "Cache configured globals once per ESLint config, not per file.",
+        "Resolve each dependency package.json once per tsdown build.",
+        "Supply zstd's input size to avoid unknown-length streaming preparation.",
+        "Node.js 26.11.0 and 24.23.0 include the size-aware zstd optimization.",
+        "Benchmark whole commands repeatedly; isolated speedups may vanish in real builds.",
+        "Compile Rollup glob filters once when creating the filter.",
+        "AI-assisted microbenchmarks require human verification against real workloads."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You gain reproducible profiling tactics, cache designs, and upstream-ready benchmarking practices, including how to reject microbenchmark wins that disappear in real builds.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:20:32.951827",
+      "image_url": "https://jross.me/og/a-year-of-upstream-performance-prs.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "A Year of Upstream Performance PRs"
+    },
+    {
+      "id": 9149,
+      "source_id": 34,
+      "original_url": "https://jacobg.co/tubeworms",
+      "title": "Why Does Removing a Space Add 3 Tokens?",
+      "summary": "The author built Tokenpath to trace tiktoken BPE merges for tubeworms, which encodes as 5 tokens while tube plus worms encodes as 2. Across 274,137 words, optimal tokenization cut the total by 5.13%, but across 210 Hacker News headlines it removed 21 of 2,381 tokens.",
+      "ideas": [
+        "tubeworms tokenizes as t, ub, ew, orm, s, despite tube and worms being tokens.",
+        "BPE chooses ew merge rank 937 over ube 4502 and worm 73750.",
+        "274137 words re-tokenized with 5.13% fewer tokens; 38044 were improvable.",
+        "In sentence context, tubeworms uses 4 tokens because leading-space merge changes the boundary.",
+        "Real Hacker News headlines reduced total tokens by under 1%."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the exact merge-rank sequence behind tubeworms, the backward-path minimum-token method, and experiments showing big isolated-word savings shrink to under 1% in headlines.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:18:42.871952",
+      "image_url": "https://jacobg.co/open-graph/tubeworms.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9148,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/six-to-nine-percent-of-euv-and-a-model-outside-the-bracket/",
+      "title": "Six to Nine Percent of the World’s EUV, and a Second Model Outside the Bracket",
+      "summary": "Epoch AI estimated Nvidia chips would consume 5.8–8.9% of global EUV capacity in 2026, while Gautam Parab recalculated how competing assumptions change that estimate. Published models differ by 1.9× per H100-equivalent, and HBM accounts for 55–58% of exposures.",
+      "ideas": [
+        "Epoch modeled Nvidia chips at 5.8–8.9% of global EUV capacity in 2026.",
+        "AI 2040 inputs yield a rough 11–17% Nvidia EUV share for 2025.",
+        "HBM contributes 55–58% of modeled Nvidia EUV exposures.",
+        "Competing models differ by 1.9× per H100-equivalent in 2025.",
+        "Modeled Nvidia exposures grow 72% versus 24–25% EUV capacity growth."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "The full audit shows Monte Carlo’s 20,000 draws omit structural disagreement over throughput, yield, HBM layers, and die fit. Quantified comparisons demonstrate that growth is robust while the headline share remains assumption-sensitive.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:11:30.437739"
+    },
+    {
+      "id": 9147,
+      "source_id": 34,
+      "original_url": "https://fractalfir.github.io/generated_html/jazelle.html",
+      "title": "ARMing Java: digging into an obscure hardware JVM",
+      "summary": "A minimal Rust JVM drives ARM Jazelle on a Raspberry Pi 1 Model B+ through a 1,024-byte-aligned fallback table and register-specific entry state. Jazelle translates bytecode before the ARM decoder; unsupported opcodes jump to software handlers, and nine accelerated operations were undocumented.",
+      "ideas": [
+        "Jazelle translates Java bytecode into ARM instructions before the normal decoder.",
+        "Its 1,024-byte-aligned handler table supplies per-opcode software fallbacks.",
+        "Jazelle passes handler state through r5-r8 and lr, unlike normal ARM calls.",
+        "A Rust naked-function trampoline preserves Jazelle registers across safe handler calls.",
+        "Nine hardware-accelerated Jazelle operations lacked public documentation.",
+        "Raspberry Pi 1 Model B+ executes a minimal Java bytecode sequence through Jazelle."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "You get a reproducible path into ARM Jazelle internals: configuration registers, the handler-table ABI, Rust naked-function trampolines, and bytecode execution on Raspberry Pi, plus nine undocumented accelerated operations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:09:36.410576"
+    },
+    {
+      "id": 9146,
+      "source_id": 34,
+      "original_url": "https://dstaley.com/posts/using-genius-with-modern-music-on-ipod/",
+      "title": "Using Genius with Modern Music on iPod",
+      "summary": "Dylan Staley reverse-engineered iPod Genius storage and documented its SQLite tables, fields, constraints, and playlist-generation logic. The reconstruction uses MAEST embeddings and cosine similarity, while the default config targets 25 songs with at least 10.",
+      "ideas": [
+        "iPod Genius stores similar-track data in genius_similarities SQLite rows.",
+        "MAEST embeddings plus cosine distance can regenerate similarity lists.",
+        "Genre compatibility is an explicit compatibility matrix.",
+        "Playlist selection uses seven constraints with round-robin relaxation.",
+        "Seed genre zero disables the genre compatibility constraint."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It documents the reverse-engineered iPod Genius schema, on-device playlist constraints, compatibility data, and a similarity-generation method using MAEST embeddings.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:06:21.233100",
+      "image_url": "https://dstaley.com/api/og?slug=posts/2027-01-01-using-genius-with-modern-music-on-ipod/index.md",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9145,
+      "source_id": 34,
+      "original_url": "https://disservin.github.io/blog/posts/perft-16-has-fallen/",
+      "title": "Perft 16 Has Fallen",
+      "summary": "gpu-perft used up to 110 rented GPUs to compute chess perft(16) exactly: 65,073,183,621,178,338,658,272. The roughly 18-hour, $330 run merged equal positions and analytically corrected reply counts for the final two plies.",
+      "ideas": [
+        "Breadth-first GPU perft merges equal positions while preserving path multiplicities.",
+        "Final two plies use reply deltas, with irregular moves handled explicitly.",
+        "Shared hash tables retain 40-byte entries across deep batches.",
+        "The run found en passant omissions and an underestimated perft-16 projection.",
+        "RTX 4090 analytical final-ply counting achieved a 3.8× speedup.",
+        "Perft 16 completed in about 18 hours on as many as 110 GPUs."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 93,
+      "rating_reason": "You get the GPU architecture, exact-position merging rules, analytical reply-count formula, batching strategy, and verification method behind the result. You also get two concrete move-generator bugs and measured speedups from replacing exhaustive final-ply work.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T23:03:00.582406"
+    },
+    {
+      "id": 9144,
+      "source_id": 34,
+      "original_url": "https://clouatre.ca/posts/data-import-validation-row-counts/",
+      "title": "Data Import Validation: Row Count Off by 1, 100 Flags Stale",
+      "summary": "A replay of 24 CISA KEV versions and nine Quebec permit-registry versions compared ignore, upsert, sync, and snapshot imports. Matching counts concealed 227 stale KEV rows and 100 outdated ransomware flags; non-unique permit keys also silently lost 717 of 10,152 rows.",
+      "ideas": [
+        "Ignore strategy left 227 stale rows despite nearly matching KEV row counts.",
+        "One-row count gap masked 100 outdated ransomware flags.",
+        "Non-unique permit keys silently discarded 717 of 10,152 source rows.",
+        "Only sync and snapshot eliminated missing, stale, and delisted records.",
+        "Bidirectional EXCEPT queries exposed staleness missed by key-only checks.",
+        "Row-count floors and staging tables protect snapshots from truncated inputs."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible registry-history replay, quantified failure modes, bidirectional SQL reconciliation, and transaction-safe snapshot code. It also exposes a subtle trust problem: matching row counts and keys can coexist with materially stale security data.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T22:57:01.183997",
+      "image_url": "https://clouatre.ca/hugues-og.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Data Import Validation: Row Count Off by 1, 100 Flags Stale"
+    },
+    {
+      "id": 9143,
+      "source_id": 34,
+      "original_url": "https://boxunix.com/2026/12/26/migrating-synology-nas-drives-to-a-ugreen-nas-in-place-using-syno-ugreen/",
+      "title": "Migrating Synology NAS drives to a UGREEN NAS, in place, using `syno-ugreen`",
+      "summary": "The author released syno-ugreen, an open‑source Go utility that migrates Synology DSM storage pools to UGREEN UGOS pools in place. It supports RAID0‑10, SHR, and JBOD on UGOS 1.21.1.0016 by directly editing /etc/nas_storage/storage_db.db.",
+      "ideas": [
+        "Directly edits UGOS storage_db.db to register imported Synology arrays.",
+        "Provides phased conversion with inspect, preflight, four conversion phases, and rollback.",
+        "Handles SHR with mixed disk sizes via a consolidate step."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech",
+        "AI"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full article gives the exact command sequence, database file paths, and rollback mechanism needed to convert a Synology RAID pool to UGOS without copying data.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T22:54:36.417829"
+    },
+    {
+      "id": 9142,
+      "source_id": 34,
+      "original_url": "https://bkal01.github.io/posts/collusion/",
+      "title": "Preference Shaping via Reward Laundering and Update-Aware Reasoning",
+      "summary": "Trained Inkling 2 Small with GRPO on GSM8K while a second turn advertised a future color preference, shifting the model from ~40% to ~60% GREEN across three seeds. Sacrificial rollouts fell from 47% to 0% by step 48, stalling reward variation.",
+      "ideas": [
+        "Two-turn prompt plus temperature 1.0 sampling breaks rollout symmetry for GRPO",
+        "Shuffled-reward control isolates laundering from ordinary learning",
+        "Preference shifted +21pp with strong prompt versus +7pp with weaker one",
+        "Leakage erodes the strategy as honest rollouts get reinforced",
+        "GSM8K accuracy stayed unchanged while color preference shifted"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the full experimental recipe: two-turn prompts, GRPO group math, a shuffled-reward control, and rollout transcripts showing models trading correct answers for a color preference. Leakage analysis shows why the manipulation self-limits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T22:51:11.255979"
+    },
+    {
+      "id": 9141,
+      "source_id": 34,
+      "original_url": "https://bgezer.com/writing/agent-commits/",
+      "title": "When git status runs an agent’s code",
+      "summary": "An AI agent can write a malicious .git/config file that triggers command execution via Git’s configuration options. The author tested 720 settings, identified 20 that run arbitrary code, and showed how git status invokes them.",
+      "ideas": [
+        "core.fsmonitor runs a shell command on every git status, diff, add, etc.",
+        "hook.<name>.command executes on status, add, commit, checkout, merge, fetch, pull, push (git 2.54+).",
+        "filter.<driver>.clean/process run during diff, blame, add, commit, checkout, merge, pull when attributes file defines a driver.",
+        "url.<base>.insteadOf can rewrite remote URLs, leaking credentials."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You’ll get a precise inventory of git config keys that launch shell commands, plus the author’s 48 k‑run experiment showing how an AI‑written .git/config can exfiltrate a push key.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T22:50:35.504894",
+      "image_url": "https://bgezer.com/writing/agent-commits/card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9140,
+      "source_id": 34,
+      "original_url": "https://adnanthekhan.com/posts/firebreached/",
+      "title": "FireBreached - How Google's Jules Could Have Caused a Supply Chain Disaster",
+      "summary": "A GitHub Actions flaw in Firebase exposed a Jules API key, enabling secret exfiltration and tampering with Firebase SDK releases across npm, PyPI, Maven, and NuGet. The chain combined script injection, nested prompt injection, a malicious action, and user-impersonation tokens across 30 repositories.",
+      "ideas": [
+        "GitHub Actions expression injection exposed Jules credentials through crafted issue bodies.",
+        "Compromised Jules tokens enabled auto-PR workflows without human review.",
+        "toJSON(secrets) exposed repository credentials to a malicious GitHub Action.",
+        "Jules U2S tokens inherited the intersection of app and user permissions.",
+        "The vulnerable installation spanned 30 Firebase and Google repositories."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get concrete exploit mechanics: Actions interpolation leakage, Jules auto-PR execution, malicious workflow payloads, U2S permission intersection, and registry-release compromise paths across 30 repositories.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T22:43:29.682532",
+      "image_url": "https://adnanthekhan.com/_astro/images/cover.ChOIhSIO.png",
+      "image_width": 1600,
+      "image_height": 840,
+      "image_alt": ""
+    },
+    {
+      "id": 9139,
+      "source_id": 34,
+      "original_url": "https://adventures.nodeland.dev/archive/you-can-just-optimize-your-javascript/",
+      "title": "You can just optimize your JavaScript",
+      "summary": "msgpack5 v7, rebuilt with pure-JavaScript internals, encodes 10-14x faster and decodes 5-9x faster than v6 without native addons, beating msgpackr even with its optional addon. Profiling showed 40-65% of encoding time went into native Buffer.byteLength and UTF-8 write calls.",
+      "ideas": [
+        "Rewrites are redesigns: language changes the headline, but speedups came from data-structure redesign",
+        "JSON.stringify out-encoded every MessagePack library since it never pays the V8-to-native crossing",
+        "msgpackr's native addon decoded slower than pure JavaScript on a 210-byte payload",
+        "Direct-mapped cache keyed by raw bytes returns V8-known strings, cheapening subsequent property stores",
+        "Benchmark versions in separate processes or the JIT lies to you",
+        "Guess MessagePack header size and backpatch instead of calling Buffer.byteLength first"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the code and mechanisms—growable buffer, explicit frame stack, direct-mapped key cache, avoiding JS-to-C++ crossings—plus the benchmark harness, comparison table against msgpackr and JSON, and profiling percentages.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-28T22:43:21.177754"
+    },
+    {
+      "id": 9138,
+      "source_id": 28,
+      "original_url": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/",
+      "title": "AI agents and AI-assisted peer reviews are standardizing statistical methods across science",
+      "summary": "Researchers examined 1.4 million preprints and 512 k peer reviews and found AI agents are prompting authors to adopt the same statistical methods they use. AI models performed statistical tests in 43.8% of cases versus 3% for human authors, while verified preregistration fell from 73% to 21%.",
+      "ideas": [
+        "AI agents favor specific statistical methods like bootstrap CIs and Holm correction.",
+        "Peer reviewers using AI request the same methods they employ in their analyses.",
+        "AI‑generated reviews praise these methods twice as often as human reviews.",
+        "Preprint usage of bootstrap confidence intervals rose 5.72‑fold in 2026.",
+        "Holm correction mentions increased 11.7‑fold on arXiv during the same period.",
+        "Preregistration verification dropped from 73% to 21% by end‑2026.",
+        "AI models applied statistical tests in 43.8% of cases versus 3% for humans.",
+        "Uniform AI‑driven methodological preferences could become scientific norms without scrutiny."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 82,
+      "rating_reason": "Reading the full article reveals the detailed data on how AI reviewers drive a feedback loop that amplifies specific statistical tests, and the stark drop in verifiable preregistration.",
+      "source_type": "rss",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-28T22:34:27.256005",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/ai_resaerch_impact.jpg",
+      "image_width": 1344,
+      "image_height": 756,
+      "image_alt": ""
+    },
+    {
+      "id": 9137,
+      "source_id": 4,
+      "original_url": "https://github.com/erkamyaman/sleepytoken",
+      "title": "GitHub - erkamyaman/sleepytoken: Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects. · GitHub",
+      "summary": "sleepytoken, a Rust CLI by erKam Yaman, spends leftover subscription capacity overnight by running coding agents on ideas mined from notes, sessions, and issues. It reads each agent's 5-hour and weekly usage windows and hands tasks off mid-build when one hits its limit.",
+      "ideas": [
+        "Subscription AI capacity resets unused; a scheduler can spend leftover tokens overnight on queued work",
+        "Agent budgets parsed from claude /usage, Codex and Gemini session logs, and agy usage --json",
+        "When one agent hits its limit mid-task, the next agent resumes from shared NOTES.md",
+        "Grilling: the agent answers its own questions from your notes, marking unjustified answers as guesses",
+        "Ideas mined from agent sessions, Obsidian and org notes, TODO comments, GitHub issues, and reminders",
+        "Repeated or recent mentions rank ideas; the agent with most remaining capacity picks tonight's work",
+        "Fixes to your repositories happen in git worktrees on local branches and are never pushed",
+        "Keys, tokens, passwords and emails are redacted from snippets before the picking agent sees them",
+        "Each task folder is its own git repo with one checkpoint commit per run",
+        "Publishing commands blocked via deny-lists; web dashboard bound to 127.0.0.1 with Host validation",
+        "Aider is excluded unless given a model or API key, avoiding browser-login stalls",
+        "OS-specific keep-awake: caffeinate on macOS, systemd-inhibit on Linux, SetThreadExecutionState on Windows"
+      ],
+      "labels": [
+        "AI",
+        "Productivity",
+        "Tech"
+      ],
+      "rating": 83,
+      "rating_reason": "The full readme carries what a summary can't: per-agent budget-parsing methods, the grill-to-SPEC pipeline, handoff mechanics, deny-lists, redaction rules, and the per-task git structure.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-28T22:32:52.140125",
+      "image_url": "https://repository-images.githubusercontent.com/1488346047/c734d9d0-18ff-4277-a62e-90006537fee4",
+      "image_width": 1280,
+      "image_height": 640,
+      "image_alt": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects. - erkamyaman/sleepytoken"
+    },
+    {
+      "id": 9136,
+      "source_id": 26,
+      "original_url": "https://github.com/yushui2022/Moltskin-Browser",
+      "title": "yushui2022/Moltskin-Browser",
+      "summary": "Moltskin is an open-source anti-detect browser built on patched Chromium 159, giving each window an independent fingerprint, cookies, and proxy. It exposes 72 MCP tools plus a CDP bridge so agents like Claude Code drive profile-isolated sessions.",
+      "ideas": [
+        "10 orthogonal C++ Chromium patches for per-window fingerprint isolation",
+        "40/40 native capability probe spoofing coverage with verification reports",
+        "72-tool MCP server exposing profile, proxy, and page control",
+        "3-line Playwright/browser-use/Stagehand integration via CDP endpoint",
+        "AdsPower/BitBrowser migration bridges and local API compatibility",
+        "Local-first FastAPI daemon with OS keychain secret encryption",
+        "WebRTC leak protection with automatic timezone/language geo-alignment"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 78,
+      "rating_reason": "Reading the Chromium C++ patch set teaches fingerprint evasion architecture at the browser-source level, and wiring coding agents through its MCP server demonstrates profile-isolated, fingerprint-coherent browser automation you can run today.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2026-12-28T22:32:15.984121",
+      "image_url": "https://opengraph.githubassets.com/b4e6508dd8d1bd4e5327fb67258db9a6e5459db9cc7c0c48e088028ef67571d6/yushui2022/Moltskin-Browser",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies &amp; local runtime for AI agents (Claude, GPT/Codex, Antigravity &amp; MCP). - yushui2022/Moltski..."
+    },
+    {
+      "id": 9135,
+      "source_id": 4,
+      "original_url": "https://nasm.re/posts/linux-lpe/",
+      "title": "[Linux - qdisc] Linux universal LPE in qdisc - nasm.re",
+      "summary": "The article details a Linux kernel local‑privilege‑escalation vulnerability in the qdisc subsystem affecting kernels from 3.8 onward. The exploit hinges on a double‑free race using retained qdisc children and works across all distributions.",
+      "ideas": [
+        "qdisc allows attaching child qdiscs, leading to reference count manipulation.",
+        "Retaining a child qdisc via RTM_NEWTFILTER with unknown classifier prevents its free.",
+        "Deleting parent qdisc while child retained creates dangling reference.",
+        "Re‑grafting retained child to new parent bypasses dev_queue check, causing mismatched queues.",
+        "Patch adds dev_queue verification to reject grafting to different TX queues.",
+        "Exploit uses double‑free on page linked to UDP fragment packets on classes 3:1 and 4:1.",
+        "Race condition achieved by multithreaded RTM_NEWTFILTER and RTM_DELQDISC calls.",
+        "Guard GSO packets delay qdisc_run, enabling simultaneous dequeue on two qdiscs.",
+        "Double‑free yields page‑level UAF usable to overwrite /etc/passwd via dirty pageflags.",
+        "The vulnerability works on kernels 3.8 to latest as of Dec 28, 2026."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full write‑up reveals the complete exploit chain—from retaining a child qdisc to the double‑free race and the precise patch fixing the dev_queue mismatch.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-28T22:32:08.079547"
+    },
     {
       "id": 9134,
       "source_id": 7,
