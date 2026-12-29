@@ -1,7 +1,158 @@
 {
-  "updated_at": "2026-12-29T19:00:00.265747+00:00",
-  "total_items": 890,
+  "updated_at": "2026-12-29T20:00:00.240634+00:00",
+  "total_items": 896,
   "items": [
+    {
+      "id": 9207,
+      "source_id": 34,
+      "original_url": "https://www.depesz.com/2026/12/29/waiting-for-postgresql-20-allow-logical-replication-conflicts-to-be-logged-to-a-table/",
+      "title": "Waiting for PostgreSQL 20 – Allow logical replication conflicts to be logged to a table",
+      "summary": "PostgreSQL 20 can log logical-replication conflicts into a per-subscription pg_conflict.pg_conflict_log_<subid> table with remote metadata and JSON replica-identity data. The demo shows two recorded update_missing/delete_missing conflicts and that the protected table permits DELETE/TRUNCATE but rejects inserts, indexes, and drops by users.",
+      "ideas": [
+        "conflict_log_destination supports log, table, or all for subscriptions",
+        "Per-subscription conflict log table lives in pg_conflict namespace",
+        "Only resolved LOG-level conflicts populate table; ERROR conflicts stay log-only",
+        "Table is protected from DDL/inserts and allows DELETE or TRUNCATE cleanup",
+        "Large replica-identity values over 64kB are replaced by omitted markers",
+        "Prepared two-phase transactions lock the table and block certain drops"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "Shows PostgreSQL 20's subscription-level conflict log table setup, columns, protections, and query output, including excluded conflicts and cleanup limits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:42:40.209104"
+    },
+    {
+      "id": 9206,
+      "source_id": 34,
+      "original_url": "https://www.alekseialeinikov.com/en/blog/topics/ai/nvidia-dory-2-0-4b-llama-cpp-loop-speed-memory-t4",
+      "title": "NVIDIA Dory 2.0 4B, Loop by Loop: 48 Tokens per Second Becomes 18",
+      "summary": "Benchmarks Dory 2.0 4B across one to four loops on a T4. Four loops decode at 18.5 tok/s, use 6,137 MiB VRAM, and require 61% shorter answers to break even.",
+      "ideas": [
+        "NVFP4 GGUF defaults to four loops unless overridden.",
+        "Measured slowdown reaches 2.59× at four loops.",
+        "last_loop cuts four-loop VRAM to 4,985 MiB.",
+        "Only two loops break even via shorter answers.",
+        "Six AIME runs hit the 15,000-token cap."
+      ],
+      "labels": [
+        "AI"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives exact per-loop decode, prompt-processing, and VRAM measurements, the launch override and fixed-loop limitation, and break-even token-shortening math.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:40:39.170186",
+      "image_url": "https://media.alekseialeinikov.com/ai/6269d9abae98/cover-1200.69595a98ce5ccf0c.webp",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "NVIDIA Dory 2.0 4B, Loop by Loop: 48 Tokens per Second Becomes 18"
+    },
+    {
+      "id": 9205,
+      "source_id": 34,
+      "original_url": "https://www.alekseialeinikov.com/en/blog/topics/ai/fermion-neutrino-2-explained-inkling-2-mini-4-8-gb-vs-gguf-test",
+      "title": "Fermion Neutrino-2 Explained: Inkling 2 Mini in 4.8 GB, Tested Against a GGUF Build",
+      "summary": "Aleksei Aleinikov benchmarked Fermion's 4.8 GB Neutrino-2 compression of Inkling 2 Mini against an IQ2_XXS GGUF build in llama.cpp on a T4. Neutrino-2 hit 50.7 tok/s and 7,569 MiB, but a control run showed the runtime's thinking budget drove most of the accuracy gap.",
+      "ideas": [
+        "Neutrino-2: 50.7 tok/s vs 37.5 for GGUF on T4; 2.1 GiB less VRAM.",
+        "Fermion's thinking budget, not compression, produced most of the 10-vs-7 AIME gap.",
+        "Runtime clamps max_tokens to 4,096 unless --max-new-ceiling raises it silently.",
+        "Vendor's 98.8% accuracy claim hides a 6.82-point GPQA-Diamond loss.",
+        "Speculative decoding head announced but spec_mode stayed off, unexplained, in speed runs.",
+        "With matched budget and penalty, GGUF rose from 7 to 9 of 12."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You get the exact server flags, benchmark scripts, and the control run showing the runtime's thinking budget—not the weights—drove most of the accuracy gap.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:40:13.958474",
+      "image_url": "https://media.alekseialeinikov.com/ai/4b7d2e91c6a3/cover-1200.bce3c0711c35832a.webp",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Fermion Neutrino-2 Explained: Inkling 2 Mini in 4.8 GB, Tested Against a GGUF Build"
+    },
+    {
+      "id": 9204,
+      "source_id": 34,
+      "original_url": "https://vincentzed.com/writing/gpu-reliability",
+      "title": "GPU Reliability from Scratch",
+      "summary": "GPU reliability maps silent failures—hangs, slow paths, wrong results, and memory races—to cluster-scale interruption economics. Meta recorded 419 interruptions in 54 days at 16,384 GPUs; cutting recovery from 15 minutes to 30 seconds lowers modeled loss from 8% to 0.3%.",
+      "ideas": [
+        "Useful-work monitoring detects hangs that utilization and vendor diagnostics miss.",
+        "Vendor tests skipped NVFP4 and exposed a fault in one of 148 SMs.",
+        "SDCHunter workload replay mitigated 40 production corruption incidents.",
+        "Checkpoint interval T* = 2√(MC) balances save stalls and redone work.",
+        "RDMA cancellation races can deliver stale KV-cache writes into reused slots.",
+        "Peer progress, power, and repeated outputs outperform single-signal health checks.",
+        "Correctable-error storms require fleet-relative thresholds rather than vendor defaults."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "It provides concrete failure signatures, checkpoint-loss math, and diagnostic traps—from NVFP4 faults hidden by vendor tests to UCX transfers whose success masks stale reads.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:35:58.851322"
+    },
+    {
+      "id": 9203,
+      "source_id": 34,
+      "original_url": "https://tarekziade.github.io/2026/12/28/local-ai-coding-completion-writing/",
+      "title": "Local AI: coding, completion, writing",
+      "summary": "Tarek Ziadé built a local workflow spanning Neovim completion, a Qwen4 writing LoRA, and a planner/writer agent that drafts posts from notes. A revised fill-in-the-middle prompt raised exact matches from 11/160 to 82/160; the quantized 35B model ran at 33 tokens/s.",
+      "ideas": [
+        "Outdated llm-ls tokenizer silently counted bytes, starving Mellum of context.",
+        "Repositioning fim_middle and regenerating partial words raised exact matches from 11 to 82.",
+        "Unmerged LoRA adapters let one Qwen4-35B serve writing and autocomplete.",
+        "Style fine-tuning reproduced up to 34-word passages from public training posts.",
+        "Separating planner and writer exposed cross-section repetition and need for semantic deduplication."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Productivity"
+      ],
+      "rating": 88,
+      "rating_reason": "You get actionable llama.cpp/Neovim configuration details, a tokenizer failure diagnosis, LoRA experiments, and an agent split between planning and writing. Exact-match results—82/160 after prompt restructuring—and explicit memory/throughput limits make the methods unusually verifiable.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:31:34.098020"
+    },
+    {
+      "id": 9202,
+      "source_id": 34,
+      "original_url": "https://slaptijack.com/articles/pick-a-database-restore-point-before-the-bad-write.html",
+      "title": "Pick a Database Restore Point Before the Bad Write",
+      "summary": "The article demonstrates PostgreSQL 18 point-in-time recovery for a mass bad update using recovery_target_xid or recovery_target_time. It shows that recovery_target_inclusive=false excludes the selected transaction, then validates the copy and weighs targeted repair against losing roughly nine minutes of later writes.",
+      "ideas": [
+        "Use recovery_target_xid with recovery_target_inclusive off to exclude the damaging transaction.",
+        "Do not decrement a transaction XID; transactions can commit out of allocation order.",
+        "Timestamp recovery targets can also exclude legitimate commits sharing the same timestamp.",
+        "Validate restored rows against independent audit history before replacing production.",
+        "Prefer targeted repairs when full restoration would discard later legitimate writes."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete PostgreSQL recovery procedure: exclusive XID/time targets, WAL and timeline prerequisites, isolated-copy validation, and a targeted-repair path that preserves post-incident writes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:30:13.779515"
+    },
     {
       "id": 9201,
       "source_id": 34,
