@@ -1,7 +1,443 @@
 {
-  "updated_at": "2026-12-29T00:00:00.666991+00:00",
-  "total_items": 869,
+  "updated_at": "2026-12-29T01:00:00.411105+00:00",
+  "total_items": 885,
   "items": [
+    {
+      "id": 9181,
+      "source_id": 34,
+      "original_url": "https://zacharytamas.com/notebook/sqlite-crash-test-that-couldnt-fail/",
+      "title": "How I accidentally wrote a SQLite crash test that couldn't fail",
+      "summary": "the author's Spindle agent runtime stores attachments as 1MB chunks in SQLite, with a SIGKILL crash test verifying tool-result atomicity. A deliberately broken two-transaction layer leaked a 100MB orphan file while PRAGMA integrity_check still returned ok.",
+      "ideas": [
+        "Kill between commits, not mid-write, to actually test transactional atomicity",
+        "SQLite integrity_check passes on application-level consistency violations like orphaned tool attachments",
+        "Mutation-test crash tests: inject a deliberately broken implementation and confirm detection",
+        "Baseline file and chunk counts plus hashes before spawning the killed child process",
+        "Three file promise classes mean orphan rows can be legitimate; only app knows"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Reading the full piece yields the broken Effect layer code, the kill-point table separating working and split implementations, and the exit-code fix — a reusable method for validating crash tests by forcing failure.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:28:33.797073"
+    },
+    {
+      "id": 9180,
+      "source_id": 34,
+      "original_url": "https://www.jbed.net/blog/2026-12-28-two-words-to-flip-a-router/",
+      "title": "Two Words to Flip a Router: White-Box Attacks on Decision Models (and What It Costs to Defend One)",
+      "summary": "The author trains white-box adversaries against a stand-in decision model sharing OpenJev's single-pass pointer architecture, then measures and patches the attacks. A constant two-token universal prefix flipped 44% of states on a 99.5%-accurate router, and an adaptive attacker recovered 36 points after adversarial training.",
+      "ideas": [
+        "One inserted token flips a 99.5%-accurate decision model 96% of the time via exhaustive search.",
+        "A fixed two-token universal prefix flips 44% of states with zero per-input work.",
+        "Duplicating a correct option splits its softmax probability in half — a gradient-free attack.",
+        "Thresholded confidences enable denial-of-wallet attacks pushing correct options below the deferral threshold.",
+        "Gumbel-softmax warmup then REINFORCE with clean-margin baseline trains a state-conditional discrete adversary.",
+        "Embedding-space adversarial training barely helps against token insertions; train on discrete edits.",
+        "Option allowlist plus deduplication eliminates duplicate, decoy, and rename attacks by construction.",
+        "Adaptive attackers recovered 36 of the 49 flip-rate points removed by hardening."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives the full attack-ladder numbers, the duplicated-option softmax-split trick, the Gumbel-plus-REINFORCE adversary recipe, and CPU-reproducible code to rerun against deployed decision models.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:22:43.245947",
+      "image_url": "https://www.jbed.net/og/2026-12-28-two-words-to-flip-a-router.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Two Words to Flip a Router: White-Box Attacks on Decision Models (and What It Costs to Defend One)"
+    },
+    {
+      "id": 9179,
+      "source_id": 34,
+      "original_url": "https://www.bengreenberg.dev/blog/your-agent-can-run-commands-with-only-a-file-server-and-a-git-server",
+      "title": "Your agent can run commands with only a file server and a Git server",
+      "summary": "`mcp-server-git` becomes a command runner when paired with a writable filesystem MCP server because repository-local `core.fsmonitor` executes during `git status`. Version 2026.12.5 blocks it; 2026.12.11 and 2026.12.18 execute it, requiring read-only `.git` access and a current locally built server image.",
+      "ideas": [
+        "Pairing writable filesystem access with `mcp-server-git` creates implicit shell execution.",
+        "`core.fsmonitor` in `.git/config` executes commands when Git checks status.",
+        "Versions 2026.12.11 and 2026.12.18 execute the payload; 2026.12.5 blocks it.",
+        "Scope filesystem access with `--read-only-dir` for each repository's `.git` directory.",
+        "Copied `.git` directories can carry executable configuration into agent workspaces.",
+        "`core.hooksPath` remains another execution path requiring separate read-only protection.",
+        "Docker Hub's `mcp/git` image lacks later fixes; build from current source.",
+        "`--repository` limits named repositories but does not neutralize repository-local configuration."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 95,
+      "rating_reason": "You learn a reproducible cross-tool command-execution chain, affected MCP Git versions, containment steps, Docker caveats, and the remaining `core.hooksPath` execution path.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:20:19.318475",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqjmtq7kflmngztatb67i.png",
+      "image_width": 1000,
+      "image_height": 420,
+      "image_alt": "Your agent can run commands with only a file server and a Git server"
+    },
+    {
+      "id": 9178,
+      "source_id": 34,
+      "original_url": "https://www.alekseialeinikov.com/en/blog/topics/ai/lm-studio-vs-ollama-vs-llama-cpp-speed-memory-tested",
+      "title": "LM Studio vs Ollama vs llama.cpp: Same GGUF Model, Different Defaults",
+      "summary": "A controlled comparison ran LM Studio, Ollama, and llama.cpp on one GGUF, measuring speed, memory, context, and API behavior. On four cores, Ollama spawned 18 threads and failed a 32-token request within 90 seconds; four 16K slots reserved 65,536 KV-cache tokens.",
+      "ideas": [
+        "Container CPU quotas do not constrain llama.cpp or Ollama's default host-wide thread counts.",
+        "Matching four threads gives Ollama 119.9 tok/s versus llama-server's 104.9 tok/s.",
+        "Ollama's compatibility endpoints ignore num_ctx and silently retain the model's 4096-token context.",
+        "Four Ollama slots at 16K reserve 65,536 KV-cache tokens and consume 3,012 MiB.",
+        "Quantizing Ollama's KV cache to q4_0 reduces that memory to 1,709 MiB.",
+        "All three expose tool calls, JSON Schema, OpenAI, and Anthropic-compatible endpoints.",
+        "The public benchmark script automates cross-runtime requests using the same GGUF file."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible test harness, exact server flags, and measured failure modes: container CPU limits trigger host-sized thread pools, while Ollama silently retains a 4,096-token context on compatibility endpoints.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:18:50.750586",
+      "image_url": "https://media.alekseialeinikov.com/ai/d9e4f1a82c57/cover-1200.52e7c926759c602c.webp",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "LM Studio vs Ollama vs llama.cpp: Same GGUF Model, Different Defaults"
+    },
+    {
+      "id": 9177,
+      "source_id": 34,
+      "original_url": "https://vincentzed.com/writing/latent-moe",
+      "title": "LatentMoE and Its Main Limitation",
+      "summary": "LatentMoE compresses expert inputs into latent space, allowing broader expert capacity while keeping FLOPs and communication nearly constant. Its accuracy variant creates 4× intermediate activations, with a calculated 19% peak slowdown and 33.8 GB rather than 8.5 GB for an 8,192-token sequence.",
+      "ideas": [
+        "LatentMoE's accuracy variant scales intermediate activations by α despite unchanged nominal FLOPs.",
+        "NVIDIA's 95B arithmetic-intensity ceiling drops from 3,246 to 1,483 FLOPs per byte.",
+        "GB200 compute-bound crossover shifts from 194 to 270 tokens per expert.",
+        "Stored activations for 8,192 tokens rise from 8.5 GB to 33.8 GB.",
+        "Two-H100 serving latency spans 12% slower to 4% faster.",
+        "MMLU-Pro rises from 29.26 to 34.91 with LatentMoE's accuracy variant."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a tensor-level derivation of LatentMoE’s intermediate-activation growth, plus arithmetic-intensity, training-memory, and serving-latency calculations tied to specific dimensions and GPU kernels. It also distinguishes what the paper measured from what remains unverified.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:17:41.957782",
+      "image_url": "https://vincentzed.com/diagrams/latent-moe/fig01_layer.webp",
+      "image_width": 2400,
+      "image_height": 1440,
+      "image_alt": "Vincent Zhong"
+    },
+    {
+      "id": 9176,
+      "source_id": 34,
+      "original_url": "https://threat.exposed/poisoning-roboomp-notes-from-an-unmerged-pr-to-run-code-in-ci",
+      "title": "Poisoning roboomp's notes from an unmerged PR to run code in CI",
+      "summary": "An attacker used a PR’s Cargo config to execute code during pre-review, created a trusted repository note via the unauthenticated local console, and had a bug-fix agent inject an arbitrary CI step. The chain includes note #36, issue #24744, PR #24755, and CI run #52298634030.",
+      "ideas": [
+        "Cargo PR check executes a configured rustc binary",
+        "Loopback console accepts X-Robomp-Console when replay token unset",
+        "Persistent repository note matched issue file path reaches agent prompt",
+        "Bug-fix agent copied poisoned note into workflow edit",
+        "farm branch workflow edits run immediately in GitHub Actions",
+        "nix-release lacked branch protection and release permissions"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 95,
+      "rating_reason": "It reconstructs a multi-stage exploit from Cargo PR config to note poisoning to agent-injected CI step, with concrete APIs, payloads, and PR references.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:15:22.097173",
+      "image_url": "https://threat.exposed/og/poisoning-roboomp-notes-from-an-unmerged-pr-to-run-code-in-ci.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Poisoning roboomp's notes from an unmerged PR to run code in CI"
+    },
+    {
+      "id": 9175,
+      "source_id": 34,
+      "original_url": "https://subhadipmitra.com/blog/2026/agents-need-receipts/",
+      "title": "Agents Don’t Need Better Summaries. They Need Receipts.",
+      "summary": "A 660-episode study on Claude Fable 5.2 and GPT-6.3 Astra found clean context compaction never caused duplicate writes, since summaries retained all 1,341 action IDs. Lost-result compaction caused 10 of 30 duplicates without read-back tools and zero with them (p=0.0008 per model).",
+      "ideas": [
+        "Clean compaction preserved all 1,341 action IDs in summaries.",
+        "Lost results caused 33% duplicate writes without read-back.",
+        "Read-back tools removed all duplicates (p=0.0008 per model).",
+        "Models guessed differently: Claude resent emails; Astra reopened PRs.",
+        "Make writes idempotent with keys rebuildable after context loss.",
+        "Summaries cannot report tool results that never arrived."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "The full piece adds pre-registered hypotheses, statistics (Fisher p=0.0008), transcript-level model behaviors, and implementation rules (read-back tools and idempotency keys) beyond the headline.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:13:31.228894",
+      "image_url": "https://subhadipmitra.com/assets/img/og/agents-need-receipts.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9174,
+      "source_id": 34,
+      "original_url": "https://rohitghumare.com/blog/mcp-inspector-server-cards/",
+      "title": "MCP Server Cards: My File Server Failed 5 Inspector Checks",
+      "summary": "Article walks through adding an MCP Server Card for a read-only 2026-07-28 server whose plain file server failed 5 of 14 Inspector hosting checks. It includes the 15-line card, a 31-line CORS/ETag Node server, npx commands, and CLI/browser check differences.",
+      "ideas": [
+        "A stateless 2026 MCP server needs --protocol-era modern.",
+        "Plain file server fails 5 of 14 hosting checks for missing CORS.",
+        "Python http.server fails 6 checks because preflight gets 501.",
+        "Card names must be reverse-DNS with exactly one slash.",
+        "Importing a card does not select its protocol version.",
+        "Hosting fix needs 7 headers, sha256 ETag, and 304 response."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading it gives the exact 31-line Node hosting-check repair, Inspector CLI commands, protocol-era mismatch cause, reverse-DNS naming rule, five-vs-twelve check results, and card comparison differences—not just summary advice.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:10:31.953524",
+      "image_url": "https://rohitghumare.com/blog/mcp-inspector-server-cards/og.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "MCP Server Cards: My File Server Failed 5 Inspector Checks. An essay by Rohit Ghumare."
+    },
+    {
+      "id": 9173,
+      "source_id": 34,
+      "original_url": "https://nicolevanderhoeven.com/blog/20261228-the-observability-gambit-telemetry-difficulty-and-evaluation-as-predictors-of-llm-chess-blunders/",
+      "title": "The Observability Gambit: Telemetry, Difficulty and Evaluation as Predictors of LLM Chess Blunders",
+      "summary": "The author instrumented 2,200 LLM-vs-Stockfish chess games with OpenTelemetry GenAI traces and graded 10,992 Kaggle games. Difficulty scored AUC 0.782, latency added 0.023, reasoning tokens under 0.001.",
+      "ideas": [
+        "Difficulty is the dominant blunder predictor at AUC 0.782",
+        "Latency adds a small consistent gain of 0.023 AUC",
+        "Reasoning tokens add under 0.001 AUC after latency",
+        "Only 1.5-1.7% of very slow moves are serious blunders",
+        "Record evaluation grade as gen_ai.evaluation.result event",
+        "OTel GenAI fixes include Anthropic reasoning-token mapping"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading gives the AUC table across four signal types on 2,200 games plus a 43-model Kaggle validation, plus OpenTelemetry spec patches and instrumentation rules like recording decision-span latency and attaching evals to spans.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:05:19.963247",
+      "image_url": "https://nicolevanderhoeven.com/assets/20261228-observability-gambit-hero.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9172,
+      "source_id": 34,
+      "original_url": "https://mjtsai.com/blog/2026/12/28/1password-breach/",
+      "title": "1Password Breach",
+      "summary": "A malicious coding challenge compromised a 1Password engineer, enabling an SSH pivot to a corporate Linux workstation and theft of a GitHub CLI OAuth token. The attacker reached repositories and CI/CD; malicious backend code downloaded customer contact and account metadata, but not vault contents.",
+      "ideas": [
+        "Malicious coding-challenge code reached an engineer's device and pivoted through an established SSH connection.",
+        "A stolen GitHub CLI OAuth token exposed private source repositories and internal CI/CD.",
+        "Release tagging bypassed merge-review checks, letting malicious backend code reach deployment.",
+        "Customer vault contents stayed inaccessible because encryption keys remained client-held.",
+        "Response included token revocation, credential restriction, SSH blocking, and full Linux endpoint tooling."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "The full account reconstructs a concrete intrusion chain: a poisoned coding challenge, SSH pivoting, OAuth-token theft, CI/CD deployment, and backend code execution, while detailing control gaps and mitigations.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:04:27.424422"
+    },
+    {
+      "id": 9171,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/drama-3-japanese-v2-irodori-v5-evo-x2/",
+      "title": "Comparing Drama-3-Japanese v2 and Irodori-TTS v5-Small on EVO-X2",
+      "summary": "Drama-3-Japanese v2 was benchmarked against Irodori-TTS v5-Small on a 64GB AMD EVO-X2 using Vulkan, quantization, and blind tests. Trimming Kei’s 14-second reference cut 30-second failures from 50/96 to 17/96; default sampling cut them to 5/96, but 5 silent outputs remained across 633 clips.",
+      "ideas": [
+        "speech.cpp’s Vulkan backend ran Drama 3 on a 64GB AMD EVO-X2.",
+        "F32-to-Q4_K conversion shrank the checkpoint from 143GB to 20.8GB.",
+        "Trimming Kei’s reference reduced 30-second-cap failures from 50/96 to 17/96.",
+        "Default sampling reduced failures to 5/96, but five silences persisted across 633 clips.",
+        "Drama 3 produced first audio in 0.2–1.4 seconds while consuming 20.3GiB peak memory.",
+        "Blind listening favored Irodori’s voice identity 20–4 despite similar ECAPA similarity."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get reproducible speech.cpp/Vulkan commands, controlled generation benchmarks, and blind tests that isolate how reference silence, quantization, and sampling settings cause runaway or silent TTS output.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T11:00:34.911941"
+    },
+    {
+      "id": 9170,
+      "source_id": 34,
+      "original_url": "https://garrettstimpson.ca/posts/2026/12/28/sshpiper-wingftp-geode-radar-four-obscure-critical-flaws/",
+      "title": "The Bastion That Lets Anyone In: sshpiper, Wing FTP Server, Geode Server and Radar",
+      "summary": "The piece dissects four flaws in sshpiper, Wing FTP Server, Geode Server, and Radar. It traces fail-open SSH passwords, executable Lua sessions, wrong-audience GitHub tokens, and malicious kubeconfig exec plugins, with fixes in versions 1.6.4, 8.2.7, 0.61.2, and 1.21.5.",
+      "ideas": [
+        "sshpiper returns true for any password when upstream credentials are plugin-managed.",
+        "Wing FTP Server executes Lua session files after attackers replace session directories.",
+        "Geode exchanges GitHub tokens issued to other OAuth applications for authenticated sessions.",
+        "Radar executes kubeconfig exec plugins when connecting to attacker-controlled Cluster API secrets.",
+        "Upgrade versions are sshpiper 1.6.4, Wing FTP 8.2.7, Geode 0.61.2, and Radar 1.21.5."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The full piece provides exploitable preconditions, source-level callbacks, privilege boundaries, fix commits, and configuration audits for four CVEs—enough to reproduce and defend each attack path.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T10:51:23.498640",
+      "image_url": "https://garrettstimpson.ca/assets/og/posts/2026/12/28/sshpiper-wingftp-geode-radar-four-obscure-critical-flaws/index-43f8e48ab44c.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "The Bastion That Lets Anyone In: sshpiper, Wing FTP Server, Geode Server and Radar"
+    },
+    {
+      "id": 9169,
+      "source_id": 34,
+      "original_url": "https://danielpetrica.com/posts/laravel-without-php-deployment",
+      "title": "Laravel without PHP: what the Rust and Go betas change about deployment",
+      "summary": "Laravel's Rust and Go 0.2 betas were tested across five apps for parity, throughput, startup, image size, and multi-role deployment. A Rust binary requiring GLIBC_2.39 still served HTTP 200 despite the missing weak symbol; Go scratch builds needed static linking and copied CA certificates.",
+      "ideas": [
+        "Rust binaries can require GLIBC_2.39 while still serving HTTP 200.",
+        "Five SQLite/Inertia workloads produced 421–499 requests/sec for Go versus 132–154 for Rust.",
+        "Use queue:restart and schedule:interrupt when replacing long-lived Laravel binaries.",
+        "Keep forward-only database migrations backward-compatible for one release.",
+        "Scratch images need CGO_ENABLED=0 and copied CA certificates for Go.",
+        "Separate process liveness from database-and-cache readiness checks."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Deployment details reveal worker, scheduler, migration, probe, and rollback commands, plus measured image and throughput tradeoffs. The glibc weak-symbol failure is especially actionable because it passes HTTP smoke tests while risking failures elsewhere.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T10:47:55.712338",
+      "image_url": "https://danielpetrica.com/objectproxy/media/posts/laravel-without-php-deployment/header.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9168,
+      "source_id": 34,
+      "original_url": "https://blog.kojuro.date/2026/12/2026-12-28-revisit-multicast-time-model/",
+      "title": "重看碩論裡的 Multicast 模型：機率寫對了，後果寫錯了",
+      "summary": "The author re-examined two master's thesis deployment models against 1–32 machine multicast data and re-read UDPcast source. The probability term survived, but the real cost is everyone waiting for the slowest machine: ~9 ms extra per slice, matching one HDD seek.",
+      "ideas": [
+        "UDPcast slices are 163 KB; only missing blocks are re-sent",
+        "Slow disks fill a 4096-block buffer, causing the kernel to drop multicast packets",
+        "Multicast penalty is waiting, not retransmission; fitted r≈10 slows group to ~16 MB/s",
+        "Retry timer jumps from ~11 ms to +1 s per query after 10 unanswered queries",
+        "BitTorrent deployment time is flat from 11 machines; effective C≈2–3"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "UDPcast mechanics: 163 KB slices, a 4096-block receiver buffer, disk slowness becoming packet loss, and the 11 ms→1 s retry timer behind multicast's slowdown.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T10:42:50.856242"
+    },
+    {
+      "id": 9167,
+      "source_id": 34,
+      "original_url": "https://bjornjohansen.com/go-when-agents-own-the-code/",
+      "title": "If you are not sure, start the new service in Go",
+      "summary": "The post argues Go is a safer default for web backends that future agents will modify, recommending standard-library-first discipline and concrete AGENTS.md rules. It supplies a shell check script, nil-interface and race-detector pitfalls, and timeout requirements.",
+      "ideas": [
+        "Compiler rejects wrong types and unused imports across files",
+        "Nil pointer in interface compares non-nil",
+        "Race detector needs cgo on most platforms",
+        "Empty Server timeouts mean no timeout",
+        "check.sh enforces gofmt, vet, errcheck, staticcheck, tests"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "Explains concrete Go compiler behavior, nil-interface pitfalls, race-detector limits, timeouts, and an AGENTS.md/check.sh workflow an agent can reuse.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T10:42:14.115380"
+    },
+    {
+      "id": 9166,
+      "source_id": 34,
+      "original_url": "https://andpalmier.com/posts/numa-manual-behind-iocs/",
+      "title": "Numa: reading the manual behind the IOCs",
+      "summary": "Analyzes three leaked Russian-language manuals for 'Numa', an agentic offensive framework, cross-referencing them with Shodan, HuntBack, and GIL findings. Key numbers: 34 addresses collapse to ~22 machines, and no published 'numa' marker appears in the manuals—the agents coined over 120 of them.",
+      "ideas": [
+        "IOCs like 'numa' are agent inventions, not manual prescriptions.",
+        "34 addresses across nine groups collapse to ~22 machines via NetBIOS, listings, certs.",
+        "Eight of nine groups pair a Moscow address with one in France, Poland, US, or UK.",
+        "curl --socks5 leaks DNS even inside proxychains; http_probe can't use proxies at all.",
+        "The manual forbids persistence and bulk theft, yet HuntBack observed both.",
+        "The direct callback IP 193.178.159.150 is the server holding the manuals.",
+        "Python banner and JA4X certificate fingerprints also match many unrelated hosts."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Beyond the TLDR, the full piece exposes the address-collapsing methodology (NetBIOS names, byte-identical directory listings, cross-cert naming), the proxychains DNS leak test, and the exact 120+ agent-invented 'numa' strings pivoted across servers.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-29T10:39:09.084378",
+      "image_url": "https://andpalmier.com/posts/numa-manual-behind-iocs/featured.jpg",
+      "image_width": 1135,
+      "image_height": 744,
+      "image_alt": ""
+    },
     {
       "id": 9165,
       "source_id": 4,
