@@ -1,7 +1,377 @@
 {
-  "updated_at": "2026-12-29T18:00:00.479561+00:00",
-  "total_items": 876,
+  "updated_at": "2026-12-29T19:00:00.265747+00:00",
+  "total_items": 890,
   "items": [
+    {
+      "id": 9201,
+      "source_id": 34,
+      "original_url": "https://purushotham.me/posts/the-agentic-sandbox-dilemma-beyond-simple-process-isolation/",
+      "title": "The Agentic Sandbox Dilemma: Beyond Simple Process Isolation",
+      "summary": "The article exposes a Podman vulnerability (CVE‑2026‑57231) where Env entries without values or with wildcards pull host variables into containers, leaking AI agent secrets. It ships a Bash audit that rejects images with bare Env entries, noting the fix arrived in Podman 5.8.4.",
+      "ideas": [
+        "Podman <5.8.4 injects host env vars for bare or wildcard Env entries.",
+        "Wildcard Env like AWS* can expose all matching host credentials.",
+        "Bash script using jq rejects images with Env entries lacking '='.",
+        "SiYuan agent tools suffered SSRF due to DNS‑check vs connect‑time validation.",
+        "Upgrading to Podman 5.8.4 prevents environment variable leakage."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You’ll see exactly how Podman copies host env vars from bare keys, the CVE details, and a ready‑to‑run Bash audit that blocks such leaks before container launch.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:23:18.667420",
+      "image_url": "https://purushotham.me/assets/img/posts/the-agentic-sandbox-dilemma-beyond-simple-process-isolation/card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "AI Agent Containers: Podman Host Environment Leaks"
+    },
+    {
+      "id": 9200,
+      "source_id": 34,
+      "original_url": "https://peng.fyi/post/new-connections-fail-when-a-noisy-neighbor-fills-an-ec2-instances-connection-tracking-table/",
+      "title": "New connections fail when a noisy neighbor fills an EC2 instance's connection tracking table",
+      "summary": "The author reproduces EC2 Nitro connection‑tracking exhaustion with long‑lived WebSocket and high‑rate DNS traffic, showing the table fills in minutes and blocks new connections for all tenants. An m6g.medium instance offers about 76 952 conntrack slots, which can be drained by ~400 new connections per second.",
+      "ideas": [
+        "Nitro’s conntrack table is shared across all interfaces and has a fixed per‑instance size (≈76 k entries on m6g.medium).",
+        "Flows allowed from 0.0.0.0/0 are untracked, so opening such ports avoids table exhaustion.",
+        "Use nftables ct count or proxy limits to cap per‑tenant new connections and prevent a noisy neighbor from filling the table."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full post gives the exact lab scripts, systemd commands, ethtool counters, and step‑by‑step measurements that reveal how a single noisy tenant can exhaust the Nitro conntrack table and knock out all other workloads.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:22:26.126895"
+    },
+    {
+      "id": 9199,
+      "source_id": 34,
+      "original_url": "https://pawelmiech.com/ai/browser/web-scraping/benchmark/2026/12/27/lightpanda-vs-kitesurf-vs-chrome.html",
+      "title": "Lightpanda, Cloudflare Kitesurf, and Chromium on real websites",
+      "summary": "Paweł Miech benchmarks Lightpanda 1.0.11, Cloudflare Kitesurf, and Chromium 154 for AI-agent browsing on Raspberry Pi 5. Lightpanda’s 227 ms median beat Chromium’s 526 ms using 174 MB versus 968 MB, while Kitesurf’s isolates cost 1,956 ms.",
+      "ideas": [
+        "Lightpanda reached target DOM content on 16 of 19 sites faster than Chromium.",
+        "Lightpanda used 82% less memory with five real pages open.",
+        "Kitesurf’s per-navigation isolates made it 3.4 times slower than Chromium.",
+        "Silent partial renders exposed failures invisible to selector-based checks.",
+        "Raw ARM64 benchmark scripts, selectors, versions, and JSONL results are published."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible ARM64 benchmark with raw results, selectors, versions, and Playwright scripts, plus architectural analysis explaining where Chrome-free browsers gain speed and silently lose fidelity.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:22:12.519985"
+    },
+    {
+      "id": 9198,
+      "source_id": 34,
+      "original_url": "https://markwkm.blogspot.com/2026/12/sizing-oltp-tpc-e-like-workload-part-2.html",
+      "title": "Sizing an OLTP TPC-E-like workload, Part 2",
+      "summary": "Mark Wong revisits DBT-5, a PostgreSQL TPC-E-like OLTP test kit, after fixing transaction summaries, specification compliance, and performance behavior. Adding trade indexes increased throughput 2.7× at 5,000 customers and 3.8× at 45,000; broker fill factor and connection counts controlled serialization conflicts.",
+      "ideas": [
+        "Adding account and security trade indexes improved DBT-5 throughput by 2.7–3.8×.",
+        "A broker-table fill factor of 10 encouraged index usage and reduced false page conflicts.",
+        "Each Market Exchange connection executes only one Trade Result, limiting parallelism."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It documents the exact PostgreSQL changes and measured their effect: adding time-oriented trade indexes yielded 2.7–3.8× throughput, while broker-table fill factor and additional Market Exchange connections reduced serialization and page-conflict bottlenecks.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:17:01.225070"
+    },
+    {
+      "id": 9197,
+      "source_id": 34,
+      "original_url": "https://labs.davlgd.com/posts/2026-12-29-linux-kernel-gpu-compiler/",
+      "title": "Compile the Linux kernel with a GPU? Wait a minute",
+      "summary": "David Legrand reproduced gpucc compiling Linux 6.12.6 on an RTX 3090 and compared it with GCC, TCC, and FTLC. Full builds fell from 21.7 to 10.6 seconds, but its kernel ran 4–11× slower, lacked stack-protector and retpoline code, and pure gpucc failed on Linux 7.4.",
+      "ideas": [
+        "gpucc compiled 1.37 million kernel lines in 0.92 seconds on RTX 3090.",
+        "Full kernel builds fell from 21.7 seconds with GCC to 10.6 seconds.",
+        "The gpucc-built kernel ran 4–11 times slower in syscall tests.",
+        "Enabled stack-protector and retpoline options produced no corresponding code.",
+        "Linux 7.4 produced 76 undefined references with gpucc.",
+        "FTLC compiled SQLite in 0.93 seconds, 14 times faster than GCC."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "rating": 92,
+      "rating_reason": "You get a reproducible teardown of gpucc’s CUDA parsing, kernel configurations, end-to-end timings, and generated-code checks, including why stack protection and retpolines disappear. CPU-compiler baselines and syscall benchmarks expose limits hidden by headline compile speed.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:11:12.980414",
+      "image_url": "https://labs.davlgd.com/images/2026-12-linux-kernel-gpu-compiler.webp",
+      "image_width": 1792,
+      "image_height": 1024,
+      "image_alt": "Compile the Linux kernel with a GPU? Wait a minute"
+    },
+    {
+      "id": 9196,
+      "source_id": 34,
+      "original_url": "https://joe.blog.freemansoft.com/2026/12/iterating-making-blinka-faster-and-more.html",
+      "title": "Iterating: Making Blinka faster and more reliable on a U2IF",
+      "summary": "Six merged PRs make Adafruit Blinka faster and more reliable on u2if RP2040 boards, dropping a 240x240 SPI frame from 4 s to 0.15 s and lifting 64-LED NeoPixels to 155 fps. Gains come from 192-byte-threshold CDC serial streaming, a 30 µs-per-pixel NeoPixel wait, and an SDK 2.2 serial port about three times faster.",
+      "ideas": [
+        "Large SPI writes move from HID to USB serial above 192 bytes.",
+        "A 115,200-byte SPI frame drops from 4,022 ms to 147 ms on SDK 2.2.",
+        "NeoPixel timing uses 30 µs per pixel plus 0.3 ms latch, not 100 ms sleep.",
+        "A 1,000-pixel strip caps at about 33 frames per second.",
+        "BLINKA_U2IF_SERIAL_NUMBER pins one of several identical boards.",
+        "board.MISO corrected from GP12 to GP16, matching u2if SPI0 read pin.",
+        "SDK 2.2 serial throughput rises from about 250 KB/s to 750 KB/s.",
+        "RP2350 erratum E9 breaks internal pull-downs after a pin goes high."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full piece yields the USB round-trip mechanism, before/after SPI and NeoPixel benchmarks, multi-board env vars, Pico 2 erratum caveat, and a six-bug reliability table with PR links.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:07:21.948818",
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDTtqZsIvhNWj3ugpAlTOYSZZD2PW6pu23DN2j1LFmOAFUJdjXeA8ReUM_0_l1LnDbsZMlqoYwm3mFM5k2FdpT9zX5OhcAiG34dgnqnw15kQl_XcvJZUez-gh_BII8r8Z6UFTYdxx5I27CCTWvoMpktxAr30s2gBUmd3YrIKuqJwLxo0pJMiuu63WbiEM6/w1200-h630-p-k-no-nu/image.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9195,
+      "source_id": 34,
+      "original_url": "https://huguesva.github.io/blog/2026/jepa-robotics/",
+      "title": "JEPA’s Bias Toward the Background, and How to Counter It",
+      "summary": "Van Assel demonstrates that JEPA fine-tuning shifts robot-video representations from moving arms and objects toward static backgrounds, then tests reconstruction, inverse-dynamics, and masking fixes. DINO’s gripper-position probe fell from R² 0.45 to 0.18 after JEPA fine-tuning, despite an approximately tenfold reduction in held-out prediction error.",
+      "ideas": [
+        "JEPA’s prediction loss selects static backgrounds over moving manipulation content.",
+        "Moving pixels received about three times less attention per unit area than static pixels.",
+        "Reconstruction or inverse-dynamics losses improved object and gripper probe readouts.",
+        "DINO gripper-position R² dropped from 0.45 to 0.18 after JEPA fine-tuning.",
+        "JEPA held-out error fell roughly tenfold while gripper information collapsed."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the full loss formulations, experimental controls, probe methodology, and reproducible code behind a real JEPA representation failure, including how auxiliary objectives alter attention and retained task information.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:04:44.989057"
+    },
+    {
+      "id": 9194,
+      "source_id": 34,
+      "original_url": "https://flakm.com/posts/ax50_openwrt_revival/",
+      "title": "Root Cause Identified: Me. Now Get Your Human Ass to the Garage.",
+      "summary": "An operator ported and hardened OpenWrt on a TP-Link AX50 using AI-assisted kernel driver work, adding hardware NAT, VLAN offload, and rollback booting. Hardware NAT raised one wired client from roughly 170-300 Mbit/s to 895-915 Mbit/s while router CPU stayed about 95% idle.",
+      "ideas": [
+        "PAE MAC slot zero means no sender replacement, so all offloaded frames kept the client MAC.",
+        "Starting the MAC-address table loop at one repaired hardware NAT.",
+        "The PAE table exposes only slots 1-255 for source addresses despite 512 entries.",
+        "Driver VLAN strip/add handling raised IoT throughput from about 294-308 to 729-732 Mbit/s.",
+        "U-Boot oneshot command plus hardware watchdog gives one trial boot with automatic rollback.",
+        "ax50-bootconfirm promotes a boot only after two minutes of passing health checks."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading it gives the PAE slot-zero root cause and one-line fix, U-Boot oneshot/watchdog rollback flow, hardware VLAN tag rules, and throughput before and after each change.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:03:25.024416"
+    },
+    {
+      "id": 9193,
+      "source_id": 34,
+      "original_url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
+      "title": "Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)",
+      "summary": "CVE-2026-62895 chains forged tokens, permissive CORS, and stored SQL injection in Azure Arc SQL Server Extension to execute T-SQL as its service account. The PoC returned NT AUTHORITY\\SYSTEM; prerequisites include accepting the certificate, enabling HADR and an availability group; replica names cap at 256 characters.",
+      "ideas": [
+        "Forge Entra JWTs because the extension validates claims but never verifies signatures.",
+        "Reach the localhost OData API from any origin through permissive CORS.",
+        "A quoted replica name becomes second-order T-SQL injection during availability-group modification.",
+        "The extension account can invoke xp_dirtree, enabling outbound NTLM relay.",
+        "Claude found the three flaws and generated browser-based exploit demonstrations.",
+        "Upgrade Azure Arc SQL Server Extension to 1.1.3518.465 or later."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 91,
+      "rating_reason": "You get a reproducible three-bug chain—unsigned JWT acceptance, permissive CORS, and second-order SQL injection—plus WebCrypto PoC code, payload construction, impact, preconditions, and the fixed extension version.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T05:01:57.674217",
+      "image_url": "https://embracethered.com/blog/images/2026/azure-arc/azure-arc-thumbnail.png",
+      "image_width": 1734,
+      "image_height": 907,
+      "image_alt": ""
+    },
+    {
+      "id": 9192,
+      "source_id": 34,
+      "original_url": "https://dashaun.com/posts/factory-001-cloud-foundry-coding-agent/",
+      "title": "Factory 001: Running a Disposable Coding Agent on Cloud Foundry",
+      "summary": "Factory 001 runs disposable OpenCode tasks on Cloud Foundry, routing edits through an isolated GitHub App writer and SHA-bound verifier before deployment. Experiment 008's coding task completed in 54 seconds; failures exposed 1,200-second JWT persistence, a 1-GB Hugo OOM, and a regex overflow.",
+      "ideas": [
+        "Separate model-touching workers from GitHub and deployment credentials.",
+        "Use route-free Cloud Foundry tasks with per-space roles and egress policies.",
+        "Bind clean verification to exact base and head commit SHAs.",
+        "Treat stateless JWT revocation separately from refresh-token revocation.",
+        "Exercise realistic payload sizes to expose regex stack overflows.",
+        "Replace flaky Git HTTPS behavior with HTTP/1.1, timeouts, and retries."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 91,
+      "rating_reason": "The full write-up exposes the task-to-PR architecture, credential and egress boundaries, tool policy, failure traces, and timings needed to adapt a similarly isolated coding-agent pipeline.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T04:58:36.962063",
+      "image_url": "https://dashaun.com/posts/factory-001-cloud-foundry-coding-agent/images/feature.jpg",
+      "image_width": 1200,
+      "image_height": 675,
+      "image_alt": ""
+    },
+    {
+      "id": 9191,
+      "source_id": 34,
+      "original_url": "https://blog.shellnetsecurity.com/posts/2026/ostro-durable-workflows-kill-9/",
+      "title": "30 kill -9s, 150 Orders, 150 Charges: Crash-Testing Ostro's Single-Binary Workflow Engine",
+      "summary": "Scott Algatt crash-tested Ostro 1.0.1, a Rust/Wasm durable workflow engine, across 150 orders and 30 process kills, including cross-version and arm64-to-x86_64 journal replay. The decisive limit is that HTTP exactly-once behavior depends on the provider honoring a stable idempotency key within its configured window.",
+      "ideas": [
+        "Ostro journals effects before execution and replays deterministic Wasm workflows after crashes.",
+        "Exactly-once HTTP charging requires providers to honor Ostro's stable idempotency key.",
+        "One test replayed arm64-created journals successfully on x86_64 using Ostro 1.0.1.",
+        "Recovery time grew linearly with journal history, while server restart time stayed flat.",
+        "Per-tenant CPU and memory limits contained hostile workflows despite generous defaults.",
+        "Ostro 1.0.1's soak test dropped below 70% burst capacity past several gigabytes."
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "rating": 87,
+      "rating_reason": "The lab gives reproducible crash points, journal-replay procedures, Rust/TypeScript examples, and configuration for egress, idempotency, and resource isolation, while exposing where durable exactly-once execution stops working.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T04:53:35.574494",
+      "image_url": "https://blog.shellnetsecurity.com/posts/2026/ostro-durable-workflows-kill-9/ostro-durable-workflows-kill-9-cover.webp",
+      "image_width": 1920,
+      "image_height": 1005,
+      "image_alt": ""
+    },
+    {
+      "id": 9190,
+      "source_id": 34,
+      "original_url": "https://akesson.io/htmlarc/",
+      "title": "Parse once: a memory-mapped DOM in Rust",
+      "summary": "The author created htmlarc, a Rust library that stores pre‑parsed HTML pages in a memory‑mapped file and enables fast CSS‑selector queries. On 833 000 Common Crawl pages, finding PDF links drops from 91 s with scraper to 12 s, an 8× speedup.",
+      "ideas": [
+        "htmlarc stores each node as a 15‑byte record indexed by integer links, eliminating pointer overhead.",
+        "Queries read directly from the mmap file via rkyv, so no deserialization step is needed.",
+        "Compressed text blocks (≈16 KiB) are decompressed on demand, so link‑counting never touches page text."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "You’ll learn the flat‑record DOM layout, mmap‑based query loop, and how to achieve 8× faster PDF‑link extraction on 833 k pages with concrete Rust code and benchmark scripts.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T04:43:17.501464"
+    },
+    {
+      "id": 9189,
+      "source_id": 34,
+      "original_url": "https://aiskills402.com/blog/x402-apis-tested",
+      "title": "x402 APIs tested: what 200 real purchases showed",
+      "summary": "We bought one call from each of 200 low-cost x402 APIs and repeated 189 paid requests to measure behavior; 188 delivered and 3 charged with no result. On repeat, 160 of 189 returned 402, only 28 of those admitting the payment had already been used.",
+      "ideas": [
+        "188 of 200 paid APIs delivered; 3 charged with no result.",
+        "Repeating a paid request got 402 from 160 of 189.",
+        "EIP-3009 nonces prevent double charge on the chain.",
+        "Only 28 of 160 refused replies admitted payment was already used.",
+        "129 services gave no routing hint on a wrong path.",
+        "Price terms may hide from browser scripts without exposed header.",
+        "One service raised price from $0.003 to $0.005 in 20 minutes.",
+        "Claude-generated endpoints also returned 402 after a timed-out settlement.",
+        "Validate parameters and supplier before settling the payment."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "Reading it gives the full failure taxonomy and counts, the ranked fixes by money saved, the HTTP headers and standards behind them, and the authors' own two bugs with their one-sentence fixes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T04:43:07.029402",
+      "image_url": "https://cdn.aiskills402.com/og/blog/x402-apis-tested/8624967f.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "x402 APIs tested: what 200 real purchases showed"
+    },
+    {
+      "id": 9188,
+      "source_id": 34,
+      "original_url": "https://ai.satyajit.si/articles/anathema-macos-x86",
+      "title": "Anathema: macOS 27 on an x86 PC, after Apple dropped Intel",
+      "summary": "Anathema boots macOS 27.3 on Intel PCs using Apple’s remaining x86_64 components, an ahead-of-time arm64e-to-x86 recompiler, and a custom UEFI loader. Translating 1,008 programs cut compilation from 8.8 CPU-hours to 0.9, but ran about 3× slower and disabled major security protections.",
+      "ideas": [
+        "The target list contained 1,015 programs; the tested build translated 1,008.",
+        "Cranelift reduced total translation time from 8.8 CPU-hours to 0.9.",
+        "Trampolines preserve arm64e function addresses while redirecting calls into translated x86 code.",
+        "A bool ABI mismatch silently caused all 71 icon-service client connections to fail.",
+        "Twenty-five byte-checked kernel patches bypass Intel-only checks and unsafe MSR reads on AMD.",
+        "The custom AMFI trusts declared entitlements because signature verification is intentionally bypassed.",
+        "Translated code runs about 3× slower, with floating-point workloads suffering more.",
+        "A differential tester compares native and translated outputs only for explicitly selected programs.",
+        "A lead Claude Code session directed smaller implementing agents under human supervision."
+      ],
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "AI"
+      ],
+      "rating": 94,
+      "rating_reason": "You get a code-grounded dissection of Anathema’s arm64e-to-x86 recompiler, ABI bridges, kernel patches, UEFI loader, and security gaps, with inspected line counts, build timings, and concrete failure cases.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T04:42:41.307832",
+      "image_url": "https://ai.satyajit.si/articles/anathema-macos-x86/opengraph-image?79f7495b0e7a4bc5",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Article"
+    },
     {
       "id": 9187,
       "source_id": 29,

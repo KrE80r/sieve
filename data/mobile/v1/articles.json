@@ -1,11 +1,323 @@
 {
   "schema_version": 1,
-  "sequence": 3066,
-  "revision": "sha256:7703bacfda26df1f873394005445758cf1e95118206e040187f047ae5cea2977",
-  "generated_at": "2026-12-29T18:00:00.479561+00:00",
+  "sequence": 3067,
+  "revision": "sha256:109206a5729822a31a8fb85c847de4b9b567a999345cd94ca7bcc74a78220b7e",
+  "generated_at": "2026-12-29T19:00:00.265747+00:00",
   "complete": true,
-  "total_items": 875,
+  "total_items": 876,
   "items": [
+    {
+      "article_id": "article:9201",
+      "original_url": "https://purushotham.me/posts/the-agentic-sandbox-dilemma-beyond-simple-process-isolation/",
+      "title": "The Agentic Sandbox Dilemma: Beyond Simple Process Isolation",
+      "summary": "The article exposes a Podman vulnerability (CVE‑2026‑57231) where Env entries without values or with wildcards pull host variables into containers, leaking AI agent secrets. It ships a Bash audit that rejects images with bare Env entries, noting the fix arrived in Podman 5.8.4.",
+      "rating": 85,
+      "rating_reason": "You’ll see exactly how Podman copies host env vars from bare keys, the CVE details, and a ready‑to‑run Bash audit that blocks such leaks before container launch.",
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:53:18.667420+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:53:18.667420+00:00",
+      "image": {
+        "url": "https://purushotham.me/assets/img/posts/the-agentic-sandbox-dilemma-beyond-simple-process-isolation/card.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "AI Agent Containers: Podman Host Environment Leaks"
+      }
+    },
+    {
+      "article_id": "article:9200",
+      "original_url": "https://peng.fyi/post/new-connections-fail-when-a-noisy-neighbor-fills-an-ec2-instances-connection-tracking-table/",
+      "title": "New connections fail when a noisy neighbor fills an EC2 instance's connection tracking table",
+      "summary": "The author reproduces EC2 Nitro connection‑tracking exhaustion with long‑lived WebSocket and high‑rate DNS traffic, showing the table fills in minutes and blocks new connections for all tenants. An m6g.medium instance offers about 76 952 conntrack slots, which can be drained by ~400 new connections per second.",
+      "rating": 86,
+      "rating_reason": "Reading the full post gives the exact lab scripts, systemd commands, ethtool counters, and step‑by‑step measurements that reveal how a single noisy tenant can exhaust the Nitro conntrack table and knock out all other workloads.",
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:52:26.126895+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:52:26.126895+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9199",
+      "original_url": "https://pawelmiech.com/ai/browser/web-scraping/benchmark/2026/12/27/lightpanda-vs-kitesurf-vs-chrome.html",
+      "title": "Lightpanda, Cloudflare Kitesurf, and Chromium on real websites",
+      "summary": "Paweł Miech benchmarks Lightpanda 1.0.11, Cloudflare Kitesurf, and Chromium 154 for AI-agent browsing on Raspberry Pi 5. Lightpanda’s 227 ms median beat Chromium’s 526 ms using 174 MB versus 968 MB, while Kitesurf’s isolates cost 1,956 ms.",
+      "rating": 88,
+      "rating_reason": "You get a reproducible ARM64 benchmark with raw results, selectors, versions, and Playwright scripts, plus architectural analysis explaining where Chrome-free browsers gain speed and silently lose fidelity.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:52:12.519985+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:52:12.519985+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9198",
+      "original_url": "https://markwkm.blogspot.com/2026/12/sizing-oltp-tpc-e-like-workload-part-2.html",
+      "title": "Sizing an OLTP TPC-E-like workload, Part 2",
+      "summary": "Mark Wong revisits DBT-5, a PostgreSQL TPC-E-like OLTP test kit, after fixing transaction summaries, specification compliance, and performance behavior. Adding trade indexes increased throughput 2.7× at 5,000 customers and 3.8× at 45,000; broker fill factor and connection counts controlled serialization conflicts.",
+      "rating": 85,
+      "rating_reason": "It documents the exact PostgreSQL changes and measured their effect: adding time-oriented trade indexes yielded 2.7–3.8× throughput, while broker-table fill factor and additional Market Exchange connections reduced serialization and page-conflict bottlenecks.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:47:01.225070+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:47:01.225070+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9197",
+      "original_url": "https://labs.davlgd.com/posts/2026-12-29-linux-kernel-gpu-compiler/",
+      "title": "Compile the Linux kernel with a GPU? Wait a minute",
+      "summary": "David Legrand reproduced gpucc compiling Linux 6.12.6 on an RTX 3090 and compared it with GCC, TCC, and FTLC. Full builds fell from 21.7 to 10.6 seconds, but its kernel ran 4–11× slower, lacked stack-protector and retpoline code, and pure gpucc failed on Linux 7.4.",
+      "rating": 92,
+      "rating_reason": "You get a reproducible teardown of gpucc’s CUDA parsing, kernel configurations, end-to-end timings, and generated-code checks, including why stack protection and retpolines disappear. CPU-compiler baselines and syscall benchmarks expose limits hidden by headline compile speed.",
+      "labels": [
+        "Tech",
+        "Sysadmin",
+        "CyberSecurity"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:41:12.980414+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:41:12.980414+00:00",
+      "image": {
+        "url": "https://labs.davlgd.com/images/2026-12-linux-kernel-gpu-compiler.webp",
+        "width": 1792,
+        "height": 1024,
+        "alt": "Compile the Linux kernel with a GPU? Wait a minute"
+      }
+    },
+    {
+      "article_id": "article:9196",
+      "original_url": "https://joe.blog.freemansoft.com/2026/12/iterating-making-blinka-faster-and-more.html",
+      "title": "Iterating: Making Blinka faster and more reliable on a U2IF",
+      "summary": "Six merged PRs make Adafruit Blinka faster and more reliable on u2if RP2040 boards, dropping a 240x240 SPI frame from 4 s to 0.15 s and lifting 64-LED NeoPixels to 155 fps. Gains come from 192-byte-threshold CDC serial streaming, a 30 µs-per-pixel NeoPixel wait, and an SDK 2.2 serial port about three times faster.",
+      "rating": 86,
+      "rating_reason": "Reading the full piece yields the USB round-trip mechanism, before/after SPI and NeoPixel benchmarks, multi-board env vars, Pico 2 erratum caveat, and a six-bug reliability table with PR links.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:37:21.948818+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:37:21.948818+00:00",
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDTtqZsIvhNWj3ugpAlTOYSZZD2PW6pu23DN2j1LFmOAFUJdjXeA8ReUM_0_l1LnDbsZMlqoYwm3mFM5k2FdpT9zX5OhcAiG34dgnqnw15kQl_XcvJZUez-gh_BII8r8Z6UFTYdxx5I27CCTWvoMpktxAr30s2gBUmd3YrIKuqJwLxo0pJMiuu63WbiEM6/w1200-h630-p-k-no-nu/image.png",
+        "width": 1200,
+        "height": 630,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9195",
+      "original_url": "https://huguesva.github.io/blog/2026/jepa-robotics/",
+      "title": "JEPA’s Bias Toward the Background, and How to Counter It",
+      "summary": "Van Assel demonstrates that JEPA fine-tuning shifts robot-video representations from moving arms and objects toward static backgrounds, then tests reconstruction, inverse-dynamics, and masking fixes. DINO’s gripper-position probe fell from R² 0.45 to 0.18 after JEPA fine-tuning, despite an approximately tenfold reduction in held-out prediction error.",
+      "rating": 92,
+      "rating_reason": "You get the full loss formulations, experimental controls, probe methodology, and reproducible code behind a real JEPA representation failure, including how auxiliary objectives alter attention and retained task information.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:34:44.989057+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:34:44.989057+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9194",
+      "original_url": "https://flakm.com/posts/ax50_openwrt_revival/",
+      "title": "Root Cause Identified: Me. Now Get Your Human Ass to the Garage.",
+      "summary": "An operator ported and hardened OpenWrt on a TP-Link AX50 using AI-assisted kernel driver work, adding hardware NAT, VLAN offload, and rollback booting. Hardware NAT raised one wired client from roughly 170-300 Mbit/s to 895-915 Mbit/s while router CPU stayed about 95% idle.",
+      "rating": 87,
+      "rating_reason": "Reading it gives the PAE slot-zero root cause and one-line fix, U-Boot oneshot/watchdog rollback flow, hardware VLAN tag rules, and throughput before and after each change.",
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:33:25.024416+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:33:25.024416+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9193",
+      "original_url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
+      "title": "Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)",
+      "summary": "CVE-2026-62895 chains forged tokens, permissive CORS, and stored SQL injection in Azure Arc SQL Server Extension to execute T-SQL as its service account. The PoC returned NT AUTHORITY\\SYSTEM; prerequisites include accepting the certificate, enabling HADR and an availability group; replica names cap at 256 characters.",
+      "rating": 91,
+      "rating_reason": "You get a reproducible three-bug chain—unsigned JWT acceptance, permissive CORS, and second-order SQL injection—plus WebCrypto PoC code, payload construction, impact, preconditions, and the fixed extension version.",
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:31:57.674217+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:31:57.674217+00:00",
+      "image": {
+        "url": "https://embracethered.com/blog/images/2026/azure-arc/azure-arc-thumbnail.png",
+        "width": 1734,
+        "height": 907,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9192",
+      "original_url": "https://dashaun.com/posts/factory-001-cloud-foundry-coding-agent/",
+      "title": "Factory 001: Running a Disposable Coding Agent on Cloud Foundry",
+      "summary": "Factory 001 runs disposable OpenCode tasks on Cloud Foundry, routing edits through an isolated GitHub App writer and SHA-bound verifier before deployment. Experiment 008's coding task completed in 54 seconds; failures exposed 1,200-second JWT persistence, a 1-GB Hugo OOM, and a regex overflow.",
+      "rating": 91,
+      "rating_reason": "The full write-up exposes the task-to-PR architecture, credential and egress boundaries, tool policy, failure traces, and timings needed to adapt a similarly isolated coding-agent pipeline.",
+      "labels": [
+        "AI",
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:28:36.962063+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:28:36.962063+00:00",
+      "image": {
+        "url": "https://dashaun.com/posts/factory-001-cloud-foundry-coding-agent/images/feature.jpg",
+        "width": 1200,
+        "height": 675,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9191",
+      "original_url": "https://blog.shellnetsecurity.com/posts/2026/ostro-durable-workflows-kill-9/",
+      "title": "30 kill -9s, 150 Orders, 150 Charges: Crash-Testing Ostro's Single-Binary Workflow Engine",
+      "summary": "Scott Algatt crash-tested Ostro 1.0.1, a Rust/Wasm durable workflow engine, across 150 orders and 30 process kills, including cross-version and arm64-to-x86_64 journal replay. The decisive limit is that HTTP exactly-once behavior depends on the provider honoring a stable idempotency key within its configured window.",
+      "rating": 87,
+      "rating_reason": "The lab gives reproducible crash points, journal-replay procedures, Rust/TypeScript examples, and configuration for egress, idempotency, and resource isolation, while exposing where durable exactly-once execution stops working.",
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "Sysadmin"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:23:35.574494+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:23:35.574494+00:00",
+      "image": {
+        "url": "https://blog.shellnetsecurity.com/posts/2026/ostro-durable-workflows-kill-9/ostro-durable-workflows-kill-9-cover.webp",
+        "width": 1920,
+        "height": 1005,
+        "alt": ""
+      }
+    },
+    {
+      "article_id": "article:9190",
+      "original_url": "https://akesson.io/htmlarc/",
+      "title": "Parse once: a memory-mapped DOM in Rust",
+      "summary": "The author created htmlarc, a Rust library that stores pre‑parsed HTML pages in a memory‑mapped file and enables fast CSS‑selector queries. On 833 000 Common Crawl pages, finding PDF links drops from 91 s with scraper to 12 s, an 8× speedup.",
+      "rating": 85,
+      "rating_reason": "You’ll learn the flat‑record DOM layout, mmap‑based query loop, and how to achieve 8× faster PDF‑link extraction on 833 k pages with concrete Rust code and benchmark scripts.",
+      "labels": [
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:13:17.501464+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:13:17.501464+00:00",
+      "image": null
+    },
+    {
+      "article_id": "article:9189",
+      "original_url": "https://aiskills402.com/blog/x402-apis-tested",
+      "title": "x402 APIs tested: what 200 real purchases showed",
+      "summary": "We bought one call from each of 200 low-cost x402 APIs and repeated 189 paid requests to measure behavior; 188 delivered and 3 charged with no result. On repeat, 160 of 189 returned 402, only 28 of those admitting the payment had already been used.",
+      "rating": 87,
+      "rating_reason": "Reading it gives the full failure taxonomy and counts, the ranked fixes by money saved, the HTTP headers and standards behind them, and the authors' own two bugs with their one-sentence fixes.",
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:13:07.029402+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:13:07.029402+00:00",
+      "image": {
+        "url": "https://cdn.aiskills402.com/og/blog/x402-apis-tested/8624967f.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "x402 APIs tested: what 200 real purchases showed"
+      }
+    },
+    {
+      "article_id": "article:9188",
+      "original_url": "https://ai.satyajit.si/articles/anathema-macos-x86",
+      "title": "Anathema: macOS 27 on an x86 PC, after Apple dropped Intel",
+      "summary": "Anathema boots macOS 27.3 on Intel PCs using Apple’s remaining x86_64 components, an ahead-of-time arm64e-to-x86 recompiler, and a custom UEFI loader. Translating 1,008 programs cut compilation from 8.8 CPU-hours to 0.9, but ran about 3× slower and disabled major security protections.",
+      "rating": 94,
+      "rating_reason": "You get a code-grounded dissection of Anathema’s arm64e-to-x86 recompiler, ABI bridges, kernel patches, UEFI loader, and security gaps, with inspected line counts, build timings, and concrete failure cases.",
+      "labels": [
+        "Tech",
+        "CyberSecurity",
+        "AI"
+      ],
+      "source_id": 34,
+      "source_name": "Kagi Small Web",
+      "source_type": "rss",
+      "admitted_at": "2026-12-29T18:12:41.307832+00:00",
+      "source_published_at": null,
+      "expires_at": "2027-01-28T18:12:41.307832+00:00",
+      "image": {
+        "url": "https://ai.satyajit.si/articles/anathema-macos-x86/opengraph-image?79f7495b0e7a4bc5",
+        "width": 1200,
+        "height": 630,
+        "alt": "Article"
+      }
+    },
     {
       "article_id": "article:9187",
       "original_url": "https://github.com/akshitsrivastava04/neurolens",
@@ -19383,285 +19695,6 @@
       "source_published_at": null,
       "expires_at": "2026-12-29T19:00:27.130418+00:00",
       "image": null
-    },
-    {
-      "article_id": "article:8325",
-      "original_url": "https://www.argeliuslabs.com/5201314-what-45-million-chinese-passwords-say-about-love-laziness-and-salt/",
-      "title": "5201314: What 45 Million Chinese Passwords Say About Love, Laziness, and Salt",
-      "summary": "The author built a frequency-ranked 45.06M-password Chinese wordlist from breaches and combo lists. MD5 cracking reached 84.8% on 17173 and 35.9% on Youku, while missing 123456 hashes revealed salted breaches.",
-      "rating": 85,
-      "rating_reason": "Reading it shows measured breach-recovery rates, how missing 123456 hashes identify salts, and how Xiaomi's 7M salts limit an RTX 4070 Ti to 5.1% in ten hours.",
-      "labels": [
-        "CyberSecurity",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:59:10.585877+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:59:10.585877+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8324",
-      "original_url": "https://vincentdelft.be/post/post_20261129",
-      "title": "My TV is in quarantine, how I can find my NAS files again ?",
-      "summary": "Vincent built ssdp_bridge.py, an OpenBSD daemon that impersonates a minidlna NAS for SSDP discovery while leaving media traffic directly to port 8200. It uses only Python’s standard library, stays under 300 lines, and coordinates six pf flows with CARP master detection.",
-      "rating": 89,
-      "rating_reason": "You get a concrete way to preserve VLAN isolation while restoring DLNA discovery, with SSDP mechanics, six pf flows, CARP failover, OpenBSD socket quirks, rc.d integration, and a sub-300-line implementation.",
-      "labels": [
-        "CyberSecurity",
-        "Sysadmin",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:56:48.395365+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:56:48.395365+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8323",
-      "original_url": "https://startdebugging.net/2026/11/how-to-make-apphostrelativedotnet-work-on-build-not-just-publish/",
-      "title": "How to make AppHostRelativeDotNet work on dotnet build, not just dotnet publish",
-      "summary": "The article shows how to make .NET AppHostRelativeDotNet affect Release builds by copying the publish-configured apphost after CopyFilesToOutputDirectory. It verifies the target on SDKs 10.0.403 and 11.0.100 and explains that AppRelative alone ignores DOTNET_ROOT and global installs.",
-      "rating": 88,
-      "rating_reason": "You get the exact SDK target wiring, a tested MSBuild override, runtime-search traces, and deployment caveats needed to make Release binaries locate a private .NET runtime reliably.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:52:17.870010+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:52:17.870010+00:00",
-      "image": {
-        "url": "https://startdebugging.net/og/2026/11/how-to-make-apphostrelativedotnet-work-on-build-not-just-publish.png",
-        "width": 1200,
-        "height": 630,
-        "alt": "How to make AppHostRelativeDotNet work on dotnet build, not just dotnet publish - Start Debugging"
-      }
-    },
-    {
-      "article_id": "article:8322",
-      "original_url": "https://schalkneethling.com/posts/introducing-jev-lint-an-experimental-semantic-code-linter/",
-      "title": "Introducing jev-lint: An Experimental Semantic Code Linter",
-      "summary": "jev-lint is an experimental Node 24 CLI that flags mismatches among code behavior, comments, identifiers, test titles, and HTML labels using parser-derived candidates and decision models. On 1,527 files, screening cost $0.55 for 15,560 candidates, while context-aware verification produced 82–86% model-judged precision.",
-      "rating": 86,
-      "rating_reason": "You get the full implementation pipeline, rule inventory, commands, cost measurements, and candid evaluation: narrow decision-model screening reached 35%, while context-aware verification reached 82–86%, though model-based labels and small samples limit certainty.",
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:48:51.378105+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:48:51.378105+00:00",
-      "image": {
-        "url": "https://schalkneethling.com/og/posts/introducing-jev-lint-an-experimental-semantic-code-linter.png",
-        "width": 1200,
-        "height": 630,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8321",
-      "original_url": "https://lilting.ch/en/articles/moss-image-cel-animation-lora-kana/",
-      "title": "Stacking a MOSS-Image Cel-Animation Style LoRA on a Character LoRA with sd.cpp",
-      "summary": "The author benchmarked a MOSS-Image cel-animation style LoRA stacked with a Kana character LoRA on an EVO-X2. Measurements include white-border onset by weight and HSV saturation gains when matching Civitai sample parameters.",
-      "rating": 85,
-      "rating_reason": "It gives exact LoRA weights, seeds, prompt variants, threshold measurements, and saturation comparisons for stacking and mitigating white cutout borders in sd.cpp.",
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:35:07.601152+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:35:07.601152+00:00",
-      "image": {
-        "url": "https://lilting.ch/og/images/tech/2026/11/29/moss-cel-kana-yukata-kana07-cel10.ogp.jpg",
-        "width": 1200,
-        "height": 630,
-        "alt": "Stacking a MOSS-Image Cel-Animation Style LoRA on a Character LoRA with sd.cpp | lilting channel"
-      }
-    },
-    {
-      "article_id": "article:8320",
-      "original_url": "https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/",
-      "title": "Solving the 1 Billion Concurrent Connections (C1B) Problem On My Laptop",
-      "summary": "Kyle Cascade built a userspace TCP/IP stack holding a billion concurrent connections on a 16 GB laptop, bypassing the kernel via SYN cookies and cuckoo-hash address compression. Over a gigabit link it kept 1,018,637,006 connections in 12.54 GiB, 13.4 bytes each, 482 ns lookups.",
-      "rating": 85,
-      "rating_reason": "Reading it gives the per-connection memory budget, the 23-bit cuckoo-hash address compression trick, the SYN-cookie design eliminating handshake state, and benchmark numbers from a 1.02B-connection run, plus caveats that both ends used custom stacks.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:34:35.313273+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:34:35.313273+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8319",
-      "original_url": "https://junaidqadir.com/blog/the-code-hiding-inside-downloaded-model-files/",
-      "title": "The code hiding inside downloaded model files",
-      "summary": "A malicious GGUF chat template exploited llama-cpp-python’s unsandboxed Jinja rendering, while conditional templates can silently alter prompts without changing model weights. The article details the object-subclass traversal to os.popen, the 0.2.72 fix, PyTorch’s weights_only change, and practical template-review steps.",
-      "rating": 89,
-      "rating_reason": "You get a concrete exploit chain from malicious GGUF metadata through unsandboxed Jinja object traversal to command execution, plus a second template-only prompt-poisoning attack. Versioned mitigations, format internals, and inspection commands make it directly actionable.",
-      "labels": [
-        "AI",
-        "CyberSecurity",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:29:03.221218+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:29:03.221218+00:00",
-      "image": {
-        "url": "https://junaidqadir.com/og/the-code-hiding-inside-downloaded-model-files.png",
-        "width": 1200,
-        "height": 630,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8318",
-      "original_url": "https://ideia.me/memory-ordering-release-acquire-mesi-cache-zca-whitening-pg-bio",
-      "title": "PostgreSQL Extension Internals in Rust (Part 2): Memory Ordering, MESI Cache Coherency, and a 10.09× Faster Lock-Free Release/Acquire ZCA Whitening Cache in pg_bio",
-      "summary": "The author added a 64‑byte cache‑line‑aligned lock‑free whitening model cache to the pg_bio PostgreSQL extension written in Rust. It delivers a 10.09× speedup for full‑ZCA f16 whitening, cutting per‑row time from 88.35 µs to 8.75 µs.",
-      "rating": 88,
-      "rating_reason": "You’ll get the exact lock‑free cache implementation and benchmark methodology that shrink whitening from 88 µs to 8.75 µs per row on ARM64, plus detailed MESI analysis.",
-      "labels": [
-        "AI",
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:26:23.776385+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:26:23.776385+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8317",
-      "original_url": "https://ideia.me/benein-boolean-attractor-kaist-colorectal-cancer-reversion-pg-bio",
-      "title": "From Cytotoxic Destruction to Attractor Control: How pg_bio Brings KAIST’s BENEIN Boolean Network Cancer Reversion (MYB + HDAC2 + FOXA2) into PostgreSQL 18 at 184.8M Trajectories/Sec",
-      "summary": "The author implemented pg_bio, a PostgreSQL 18 extension that simulates a 10‑gene, 35‑edge Boolean cancer network using a bit‑sliced 64‑way engine. It processes 41 knockdown combos across 64 stochastic cells in 0.0142 ms, reaching 184,788,732 trajectories per second per core.",
-      "rating": 88,
-      "rating_reason": "Read the full article to see the exact bit‑sliced u64 engine, the 192‑byte PGBN format, and the SQL queries that achieve 184 M trajectories per second.",
-      "labels": [
-        "Tech"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:25:13.952128+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:25:13.952128+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8316",
-      "original_url": "https://faster-than-light-memes.xyz/link-hints-for-xterm_de.html",
-      "title": "Link-Hints für xterm",
-      "summary": "xterm-link-hint is a Bash/Perl utility that extracts URLs and existing file paths from xterm’s visible screen, then opens them in qutebrowser or Emacsclient. Direct qutebrowser IPC cuts URL opening from roughly 230 ms to 45 ms, while indexing remains limited to the visible screen.",
-      "rating": 86,
-      "rating_reason": "You get a complete Bash/Perl implementation that uses xterm’s printer interface, resolves terminal-relative paths via /proc, and integrates qutebrowser through Unix-socket IPC. Xresources, latency measurements, and concrete limitations make it readily testable on Linux.",
-      "labels": [
-        "Tech",
-        "AI",
-        "Productivity"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:21:25.817515+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:21:25.817515+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8315",
-      "original_url": "https://explainanalyze.com/p/mysql-replication-part-2-what-actually-puts-a-replica-behind/",
-      "title": "MySQL Replication, Part 2: What Actually Puts a Replica Behind",
-      "summary": "A controlled MySQL 8.4.13 replication study measures why replicas fall behind under different write, schema, and indexing workloads. A 0.27-second source UPDATE took the replica 82 seconds without a primary key, while a million-row transaction delayed a later small commit by 4.9 seconds.",
-      "rating": 92,
-      "rating_reason": "Reproducible MySQL 8.4.13 experiments explain how transaction shape, missing primary keys, online DDL, and unused indexes create applier lag, with actionable lag metrics and mitigation checks.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:20:40.858465+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:20:40.858465+00:00",
-      "image": {
-        "url": "https://explainanalyze.com/p/mysql-replication-part-2-what-actually-puts-a-replica-behind/cover_hu_9847768a3096367b.jpg",
-        "width": 1200,
-        "height": 670,
-        "alt": ""
-      }
-    },
-    {
-      "article_id": "article:8314",
-      "original_url": "https://copyninja.in/blog/mkosi-bios-cloud.html",
-      "title": "Adding BIOS and Other Architecture support for debian-cloud-mkosi",
-      "summary": "debian-cloud-mkosi adds BIOS and ppc64el/s390x support, using mkosi instead of the Debian Cloud rootfs builder. It shows grub-mkimage core.elf written into an 8 MiB PReP partition, and zipl needing a separate ext4 /boot because Btrfs CoW breaks its physical block map.",
-      "rating": 85,
-      "rating_reason": "You'll get the exact mkosi postinst hooks and repart rules that build ppc64el PReP/core.elf and s390x zipl bootmaps, plus the Btrfs CoW reason zipl cannot map /boot blocks.",
-      "labels": [
-        "Tech",
-        "Sysadmin"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:15:49.049200+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:15:49.049200+00:00",
-      "image": null
-    },
-    {
-      "article_id": "article:8313",
-      "original_url": "https://beus.cc/blog/intracom-payphone-server/",
-      "title": "Writing a payphone server without a payphone",
-      "summary": "An Intracom INT 200 payphone firmware was reversed into a Python 68HC11 emulator plus int_manager, a Go server emulated phones call for settings, dial plans, and records. The DES auth sends no challenge, so responses replay; firmware accepts at most 16 parameters per write packet.",
-      "rating": 89,
-      "rating_reason": "You get the reverse-engineering chain: bit-swapped 68HC11 firmware, the 0x32/CRC-16 frame protocol, and a Go server with per-phone config files. It also documents a replayable DES handshake and a rate-table flaw that accepts invalid plans.",
-      "labels": [
-        "Tech",
-        "CyberSecurity"
-      ],
-      "source_id": 34,
-      "source_name": "Kagi Small Web",
-      "source_type": "rss",
-      "admitted_at": "2026-11-29T18:07:34.628203+00:00",
-      "source_published_at": null,
-      "expires_at": "2026-12-29T18:07:34.628203+00:00",
-      "image": {
-        "url": "https://beus.cc/img/blog/intracom/open.jpg",
-        "width": 2000,
-        "height": 1333,
-        "alt": "An orange Intrarom INT 200 cardphone with its front opened on a wooden table, showing the circuit boards inside and the installation instructions label on the back plate."
-      }
     }
   ]
 }
