@@ -1,7 +1,157 @@
 {
-  "updated_at": "2026-12-30T07:00:00.223764+00:00",
-  "total_items": 893,
+  "updated_at": "2026-12-30T08:00:00.305931+00:00",
+  "total_items": 899,
   "items": [
+    {
+      "id": 9225,
+      "source_id": 34,
+      "original_url": "https://www.phenx.io/post/i-offloaded-an-ai-s-memory-to-cpu-ram-keeping-it-on-the-gpu-scored-worse",
+      "title": "I Offloaded an AI’s Memory to CPU RAM. Keeping It on the GPU Scored Worse.",
+      "summary": "An engineer benchmarked KV-cache paging from pinned CPU RAM for frozen Qwen3-4B on an RTX 5090, with a 7-arm paired evaluation whose control reversed his conclusion. Pulling the top 4 pages took 5.2 ms versus 2,973 ms re-prefill, yet all nine KV-space routers failed.",
+      "ideas": [
+        "Glued isolated KV caches scored 0/24; write-time chaining matched raw text exactly",
+        "A 66M LoRA could not patch missing cross-page attention when evaluated off-template",
+        "Untouched 16K GPU stream scored 6/24, worse than selective RAM paging",
+        "KV-space routers collapsed to slot-0 attention-sink bias, even uncompressed Q·K",
+        "Layer-0 embedding tags hit 100% Recall@2 in 0.09 ms, depth-invariant",
+        "Backward lookup failure is vanilla Qwen3-4B long-context degradation, not eviction damage"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "The full write-up gives the seven-arm eval design, RoPE rephasing mechanics, logit probes, and the VRAM control that reversed the verdict: RAM paging won by pruning distractors.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:50:57.872040"
+    },
+    {
+      "id": 9224,
+      "source_id": 34,
+      "original_url": "https://www.msuiche.com/posts/dumpit-gpu-model-extraction/",
+      "title": "The Great Tensor Heist: reconstructing model checkpoints from RAM and VRAM",
+      "summary": "DumpIt GPU reconstructed Muse-Glimmer-1.5-30B-NVFP4 and its DFlash draft from live vLLM memory into six byte-identical SafeTensors shards. It recovered 2,778 target tensor names and verified 17,401,181,866 bytes without the disk checkpoint as input.",
+      "ideas": [
+        "PyTorch TensorImpl offsets enable cross-process tensor recovery.",
+        "Blackwell VER3 PTEs map GPU VAs to exact physical extents.",
+        "Inverse operators restore fused and FP4 runtime layouts.",
+        "Discontiguous VMM mappings require per-boundary translation."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "You get the exact PyTorch and CPython memory layouts, UVM-to-Blackwell PTE translation steps, and backend-specific inverse operators needed to reproduce a model export from live GPU memory.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:49:01.191737",
+      "image_url": "https://www.msuiche.com/images/msuiche-2025-08.jpeg",
+      "image_width": 2048,
+      "image_height": 1384,
+      "image_alt": "The Great Tensor Heist: reconstructing model checkpoints from RAM and VRAM"
+    },
+    {
+      "id": 9223,
+      "source_id": 34,
+      "original_url": "https://www.depesz.com/2026/12/29/4539/",
+      "title": "Waiting for PostgreSQL 20 – Add log_statement_max_length GUC to limit logged statement text",
+      "summary": "The article announces the new log_statement_max_length GUC in PostgreSQL 20 and demonstrates its effect on log output. The limit is byte‑based, never splits multibyte characters, and appends an ellipsis when truncating.",
+      "ideas": [
+        "log_statement_max_length trims logged queries by byte limit while keeping UTF‑8 valid",
+        "Prepared‑statement DETAIL lines honor the same truncation after the patch",
+        "An ellipsis (…) signals that the statement was cut",
+        "Implementation uses strnlen and pg_mbcliplen for efficient multibyte handling"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading the full post shows the exact log_statement_max_length behavior, how truncation preserves UTF‑8 boundaries, adds an ellipsis, and applies to prepared‑statement details in all log formats.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:45:05.988692"
+    },
+    {
+      "id": 9222,
+      "source_id": 34,
+      "original_url": "https://www.confessionsofadataguy.com/five-years-of-polars-the-strange-evolution-of-performance/",
+      "title": "Five Years of Polars: The Strange Evolution of Performance",
+      "summary": "The author benchmarked 25 Polars releases on 91 Backblaze CSVs and traced performance shifts to two CSV-reader changes. PR #19088’s single-threaded two-pass scan was identified as the likely cause of a ~13.5-second regression; PR #29818’s parallel chunk analysis brought the workload to ~2.2 seconds.",
+      "ideas": [
+        "Benchmarked 25 Polars releases on 91 CSVs containing 25.2 million rows.",
+        "PR #19088’s single-threaded two-pass scan likely caused the ~13.5-second regression.",
+        "PR #29818 parallelized CSV chunk analysis, reducing runtime to ~2.2 seconds.",
+        "Wide, sparse CSV workloads amplify single-threaded metadata-scanning overhead.",
+        "Three runs per release provide directional evidence, not a rigorous statistical benchmark."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading the full piece gives you reproducible benchmark code, release-level timings, and a concrete account of how two-pass CSV scanning regressed sparse wide-file workloads before parallel chunk analysis restored speed.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:44:26.755324",
+      "image_url": "https://www.confessionsofadataguy.com/wp-content/uploads/2026/12/Screenshot-2026-12-29-at-12.41.47-PM.png",
+      "image_width": 1544,
+      "image_height": 918,
+      "image_alt": ""
+    },
+    {
+      "id": 9221,
+      "source_id": 34,
+      "original_url": "https://www.carehart.org/blog/2026/12/29/invalidtag_series_part_6_what_changed_when_how",
+      "title": "&lt;InvalidTag Series Part 6: What Changed, When, How?",
+      "summary": "Adobe ColdFusion’s Global Script Protect began rewriting submitted HTML as InvalidTag, blocking 30 tags in CF2025 Update 14 and CF2023 Update 26. December updates added default-true -Dcoldfusion.scriptprotect.mergedefaults, while late-November installers changed neo-security.xml and CommandBox images retained legacy patterns.",
+      "ideas": [
+        "October updates hard-coded 30 newly blocked tags before configuration changed.",
+        "December updates introduced default-true coldfusion.scriptprotect.mergedefaults JVM behavior.",
+        "Late-November installers changed neo-security.xml independently of application updates.",
+        "CommandBox 2025.0.15 and 2023.0.27 images retained legacy CrossSiteScriptPatterns."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "You get an update-by-update forensic timeline: which ColdFusion releases hard-coded 30 new blocked tags, when neo-security.xml changed, how the JVM merge flag behaves, and why installers and CommandBox images diverge.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:43:00.971466"
+    },
+    {
+      "id": 9220,
+      "source_id": 34,
+      "original_url": "https://semianov.com/articles/code-review-twice",
+      "title": "Is it worth asking two LLMs to review your code?",
+      "summary": "Konstantin Semianov ran 360 independent LLM code reviews on 60 buggy pull requests from Greptile's Validation Bench, pairing Claude Opus 5.5, GPT-6.3 Astra and Gemini 4 Neon. Two different models caught 36.92 of 62 fix-verified bugs versus 36 for two agents of the same model.",
+      "ideas": [
+        "Switching review models bought less than one extra fix-verified bug across 60 pull requests.",
+        "All six reviewers caught 19 of 62 bugs and missed 20, leaving 23 contested.",
+        "Pair choice mattered far more on the 95 LLM-reported issues, 89 of them P2.",
+        "A blinded Kimi judge matched comments to issues comparably to Astra grading itself.",
+        "The 360 raw reviews, judge verdicts, and scoring script are published on GitHub."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "Full piece gives the protocol behind 360 blinded reviews plus a released scoring script, and a counterintuitive result: switching models adds under one bug on fix-verified issues, while pair choice matters mainly on lower-priority LLM-reported ones.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:34:16.962653",
+      "image_url": "https://semianov.com/articles/code-review-twice/index.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Is it worth asking two LLMs to review your code? — Konstantin Semianov — LLM / Benchmarking"
+    },
     {
       "id": 9219,
       "source_id": 34,
@@ -27,7 +177,11 @@
       "rating_reason": "Reading it shows how seccomp traps Windows syscalls, how ntdll is decoded to learn per-build syscall numbers, and exact GPU and IPC timings, plus concrete race and error-code bugs and their fixes.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-30T17:29:18.837852"
+      "published_at": "2026-12-30T17:29:18.837852",
+      "image_url": "https://pocketnt.com/images/firefox.jpg",
+      "image_width": 1600,
+      "image_height": 717,
+      "image_alt": ""
     },
     {
       "id": 9218,
@@ -49,7 +203,11 @@
       "rating_reason": "It gives exact vulnerable endpoints, ID parameters, exposed child and device records, privilege escalation, and the disclosure timeline beyond the summary.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2026-12-30T17:28:26.995538"
+      "published_at": "2026-12-30T17:28:26.995538",
+      "image_url": "https://pentester.ca/assets/images/blogs/troomi/blogHeader.png",
+      "image_width": 2248,
+      "image_height": 1262,
+      "image_alt": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice - Pentester.ca"
     },
     {
       "id": 9217,
