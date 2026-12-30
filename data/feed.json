@@ -1,7 +1,324 @@
 {
-  "updated_at": "2026-12-30T06:00:00.559459+00:00",
-  "total_items": 881,
+  "updated_at": "2026-12-30T07:00:00.223764+00:00",
+  "total_items": 893,
   "items": [
+    {
+      "id": 9219,
+      "source_id": 34,
+      "original_url": "https://pocketnt.com/blog/how-pocketnt-works",
+      "title": "How PocketNT works: a Windows kernel inside an Android app",
+      "summary": "PocketNT implements a Windows NT kernel as an Android app, running Windows binaries by interposing on syscalls and reusing Microsoft's ntdll. Syscalls are trapped via seccomp, numbers learned by decoding ntdll, and Vulkan rendering draws a triangle in 1.4–2.2 ms versus 16–19 ms on CPU.",
+      "ideas": [
+        "seccomp filter traps svc #0, making Android the gate for Windows syscalls",
+        "Syscall numbers decoded from the user's own ntdll.dll, so 24H2 to 26H2 needed no changes",
+        "x18 register swapped at every boundary because Windows and Android assign it different meanings",
+        "One DLL copy remapped at a fixed address so 13 processes share a single mapping",
+        "Vulkan ring buffer in a separate Android process drives Microsoft's Direct3D, with WARP fallback",
+        "Pipe close ordering bug surfaced as crash address c0000120, actually STATUS_CANCELLED",
+        ".NET thread-cleanup request now refused rather than answered without its payload",
+        "Text caret located by scanning the framebuffer for a thin single-color vertical bar",
+        "Cross-process Windows IPC round trip measured at 0.7 to 1.7 milliseconds via futex",
+        "Regression suite runs 19 real programs on a physical phone and on older Android Linux"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Reading it shows how seccomp traps Windows syscalls, how ntdll is decoded to learn per-build syscall numbers, and exact GPU and IPC timings, plus concrete race and error-code bugs and their fixes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:29:18.837852"
+    },
+    {
+      "id": 9218,
+      "source_id": 34,
+      "original_url": "https://pentester.ca/blog/troomi",
+      "title": "Troomi Wireless: \"Military-Grade Security\" for Kids, Zero-Grade Security in Practice",
+      "summary": "Troomi's parent API had systemic BOLA allowing any authenticated user to read or change children's devices, escalate roles, and extract session tokens. The author reports partial later fixes without notice or bounty. A role update such as roleId 5 granted admin access.",
+      "ideas": [
+        "Sequential device IDs and no ownership checks exposed any child's call logs and contacts.",
+        "PUT /api/v1/user with an empty data object returned full profiles and session tokens.",
+        "Assigning roleId 5 through PUT /api/v1/user escalated an ordinary account to admin.",
+        "Mutable system-app APK URLs could distribute malware to every Troomi phone."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "It gives exact vulnerable endpoints, ID parameters, exposed child and device records, privilege escalation, and the disclosure timeline beyond the summary.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:28:26.995538"
+    },
+    {
+      "id": 9217,
+      "source_id": 34,
+      "original_url": "https://mainlymatmul.com/blog/pdl-vs-megakernels-on-blackwell/",
+      "title": "PDL vs. Megakernels on Blackwell",
+      "summary": "Authors built and benchmarked a single-launch 40-layer megakernel and fused sub-kernels with hardware PDL inside vLLM on four B300 GPUs. The fused PDL stack reduced per-boundary idle to 33–68 ns and beat stock vLLM by 1.19× geomean, while the megakernel only reached 0.76× geomean.",
+      "ideas": [
+        "Hardware PDL cut exposed boundary idle to 33–68 ns on B300.",
+        "Software L2 tile handoff mean is 0.94 µs on B300.",
+        "Persistent megakernel reached only 0.68× stock speed at batch size 6.",
+        "Dynamic global claim queues made barrier 6.46 µs.",
+        "148 controller-warps spinning saturated MoE L2 crossbar."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "It gives measured Blackwell barrier timings (0.94 µs L2 software handoffs vs 33–68 ns PDL idle), production megakernel/PDL pitfalls, and fused-kernel speedups across seven decode batch shapes.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:16:53.209066"
+    },
+    {
+      "id": 9216,
+      "source_id": 34,
+      "original_url": "https://lossfn.com/blog/not-all-sandboxes-are-built-equal/",
+      "title": "Not all sandboxes are built equal",
+      "summary": "The author argues slow LLM token rates mask sandbox engineering problems and summarizes ComputeSDK benchmark results across 40 platforms. Only two of 40 reached an 80 score on Database FS I/O, while unpacking 20,000 files over virtiofs took 12.70–41.50 seconds versus 2.60 seconds on Firecracker.",
+      "ideas": [
+        "LLM token latency hides sandbox memory, startup, and I/O inefficiencies at fleet scale.",
+        "Coding agents spend 93–97% of session time idle inside sandboxes.",
+        "ComputeSDK shows a 62.5 median overall score and only 8 of 40 platforms reach 80.",
+        "Persistent volumes score 0 for 23 of 40 rated platforms.",
+        "virtiofs metadata lookups impose a large guest-to-host boundary tax.",
+        "Shared-kernel containers often break nested Docker and CI workflows.",
+        "A three-tier design spans active microVMs, paused VMs, and object-storage drains.",
+        "Run 100 concurrent boots, a 20,000-file unpack, and a 24-hour soak before choosing."
+      ],
+      "labels": [
+        "AI",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 85,
+      "rating_reason": "Read it for concrete sandbox failure modes—state-loss fidelity, virtiofs metadata overhead, and Docker-in-container limits—plus exact benchmark splits, validation checks, and a three-tier fleet architecture.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:14:12.531502",
+      "image_url": "https://lossfn.com/_astro/sandboxes.BBdTLLak.jpg",
+      "image_width": 3000,
+      "image_height": 1200,
+      "image_alt": ""
+    },
+    {
+      "id": 9215,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/blood-language-ai-nbody-m1-max/",
+      "title": "Can AI Optimize an N-Body Simulation in the New Blood Language on M1 Max?",
+      "summary": "Claude Code generated and optimized Blood implementations of a double-precision 2D N-body simulator on an M1 Max. SIMD and data-layout changes cut step time from 4.29 ms to 1.90–1.99 ms, within 5% of optimized C; Blood 0.0.26 was pre-alpha with known memory-safety holes.",
+      "ideas": [
+        "Official skill documentation let Claude Code compile unfamiliar Blood code",
+        "AI optimization cut N-body step time from 4.29 milliseconds to 1.90 milliseconds",
+        "Optimized Blood stayed within 5 percent of AI-optimized C",
+        "Six hidden tests enforced coordinate and velocity tolerance of 1e-10",
+        "Split data layouts and f64x2 SIMD improved arithmetic throughput",
+        "Blood lacked C-compatible formatting and reciprocal-square-root intrinsics"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the agent workflow, hidden-test setup, benchmark controls, generated Blood code, and failure modes, including SIMD layouts, precision constraints, and compiler diagnostics; three runs on one workload limit generalization.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:12:54.806661"
+    },
+    {
+      "id": 9214,
+      "source_id": 34,
+      "original_url": "https://james-carr.org/posts/2026-12-29-one-catch-url-per-customer-tenants-routes-and-fleet-wide-limits/",
+      "title": "One Catch URL per Customer: Tenants, Routes, and Fleet-Wide Limits",
+      "summary": "Ankusa maps webhook URLs to tenants and sources, then enforces per-tenant quotas, queues, deduplication, and staged deletion across Elixir nodes. With Redis fleet scope, two nodes share one 10-hooks-per-second bucket, but Redis failure degrades to N-times admission and permits cross-node duplicate attempts.",
+      "ideas": [
+        "Route tenant takes precedence over source tenant, then default.",
+        "Redis fleet scope shares rate buckets and dedupe windows across nodes.",
+        "Redis failures revert each node to local limits, multiplying fleet admission by node count.",
+        "Two-phase dedupe distinguishes committed duplicates from pending claims with distinct HTTP responses.",
+        "Erasure tombstones live rows while archived segments persist until lifecycle expiry.",
+        "Ordinals are never reused, preventing delayed rows from crossing tenant identities."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 89,
+      "rating_reason": "You get the exact route-resolution rules, Redis fleet-limit configuration, breaker and dedupe states, and ordered tenant-erasure semantics behind an Elixir webhook service designed for noisy customer traffic.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:07:17.186443",
+      "image_url": "https://james-carr.org/images/ankusa-sketch-tenants.jpg",
+      "image_width": 1440,
+      "image_height": 1080,
+      "image_alt": ""
+    },
+    {
+      "id": 9213,
+      "source_id": 34,
+      "original_url": "https://intertwingly.net/blog/2026/12/29/Moon-River.html",
+      "title": "Moon River",
+      "summary": "Moon River is an MIT-licensed MoonBit port of Rails-based Showcase, with source and Linux/Durable Object builds. One process served 547 sample events in 128 MB; 150 connected pages received a heat update within 11 milliseconds, and 28 of 31 comparisons matched Rails.",
+      "ideas": [
+        "One MoonBit process served 547 events within 128 MB.",
+        "Latest-state WebSockets updated 150 pages within 11 milliseconds.",
+        "Differential testing matched Rails across 28 of 31 behavior areas.",
+        "The stripped Linux binary was 8.2 MB versus a 369 MB compressed Docker image.",
+        "Mutation-selected tests exposed an omitted save-rollback failure.",
+        "Formalizing dance runoff rules yielded a shorter provable specification."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get concrete architecture, benchmarks, and validation methods for Moon River: shared-process concurrency, WebSocket propagation, binary footprint, differential testing, and formal proofs, plus candid deployment gaps.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:04:01.014569"
+    },
+    {
+      "id": 9212,
+      "source_id": 34,
+      "original_url": "https://harrisonsec.com/blog/morris-worm-original-source-code/",
+      "title": "Morris Worm Source Code: I Read the Original and Counted the Copies",
+      "summary": "The newly released original Morris worm source is traced to two copy-control flaws and simulated across 1,000 runs. A skipped one-in-seven check accumulates indefinitely, while losers remain active for 17.5 minutes of sleeping—about 23 minutes in practice.",
+      "ideas": [
+        "Morris’s one-in-seven early return bypasses collision detection and never exits.",
+        "Losing copies persist until nextw exceeds 10, after at least 17.5 minutes.",
+        "Simulation shows removing the skipped check caps copies near four.",
+        "The original nextw > 10 condition resolves discrepancies among reconstructed worm sources.",
+        "flock plus timeout prevents overlapping cron jobs from compounding load."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You get the exact source predicates behind Morris’s copy accumulation, their timing, a reproducible simulation, and a practical flock/timeout pattern for preventing overlapping cron workers.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:01:27.803498",
+      "image_url": "https://harrisonsec.com/images/morris-worm-original-source-code-cover.webp",
+      "image_width": 1560,
+      "image_height": 819,
+      "image_alt": ""
+    },
+    {
+      "id": 9211,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/twenty-six-percent-open-half-a-percent-narrow/",
+      "title": "26% Open, 0.5% Narrow: What Coding Agents Add When You Don’t Say",
+      "summary": "AfterSWE benchmarked eight coding-agent systems over 4,640 CLI improvement runs using diffs and fixed probes to detect interface and behavior changes. Open wording produced multiple changes in 26% of runs versus 0.5% for narrow wording; selected tasks altered existing commands in 45%–72.5% of runs.",
+      "ideas": [
+        "Matched open prompts caused multiple changes in 24.4% of runs versus 0.5% for narrow prompts.",
+        "Clarifying responses converted 58 initially empty patches into passing submissions.",
+        "Existing commands changed in 45%–72.5% of selected benchmark runs.",
+        "Auditing found 219 of 236 zero-change patches could affect untested outputs.",
+        "Each four-request sequence added an average of 4.7–5.7 interface entries.",
+        "API-breaking changes affected a median 2.54% of client applications."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You get the verifier design, matched open-versus-narrow controls, per-agent compatibility-change rates, and benchmark caveats that separate harmless-looking interface additions from behavior regressions.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T17:00:31.811809"
+    },
+    {
+      "id": 9210,
+      "source_id": 34,
+      "original_url": "https://eorlov.org/posts/2026/o-direct-and-nvme-under-load/",
+      "title": "O_DIRECT and NVMe under load",
+      "summary": "Evgenii Orlov benchmarks 68 KiB O_DIRECT reads with fio on NVMe and traces direct-I/O internals. At queue depth 8 versus 32, throughput held at 362 MiB/s while p99 rose from 1.61 ms to 6.39 ms; a cachestat probe found buffered rereads required zero reads.",
+      "ideas": [
+        "O_DIRECT queue depth 8 to 32 preserved throughput but nearly quadrupled p99 latency.",
+        "Buffered rereads populated 17,408 cached pages and required zero storage reads.",
+        "STATX_DIOALIGN exposes memory, offset, and read-length alignment constraints.",
+        "Direct I/O may wait for overlapping dirty buffered writes before submission.",
+        "Little’s law explained the latency increase from additional requests in flight.",
+        "A 68 KiB transfer spans 17 pages and requires scattered DMA mappings."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get reproducible fio/io_uring and Go cachestat probes plus an XFS-to-NVMe I/O path explaining queue depth, alignment, writeback waits, and DMA mapping.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T16:59:19.542991",
+      "image_url": "https://eorlov.org/img/eorlov_hu_b3c0a6f269361d6a.png",
+      "image_width": 1025,
+      "image_height": 1200,
+      "image_alt": "Evgenii Orlov"
+    },
+    {
+      "id": 9209,
+      "source_id": 34,
+      "original_url": "https://dteather.com/blogs/canceled-context-lock/",
+      "title": "ctx.Err() Was Waiting on a Global Lock",
+      "summary": "Go 1.25.2–1.27 context.Err() can wait on the shared closedchan lock for contexts canceled before Done(); Go 1.28 skips that channel receive. p99 for ten goroutines calling Err() on separate canceled contexts falls from 29,000 ns to at most 125 ns on an M2 Pro.",
+      "ideas": [
+        "Canceled-before-Done contexts share closedchan, causing Err() contention.",
+        "Go 1.28 skips the channel wait when Done() equals closedchan.",
+        "Ten goroutines improve from 29,000 ns to <=125 ns p99.",
+        "Use a non-blocking select on ctx.Done() to avoid Err() lock waits.",
+        "runtime.Stack can skip debuglock for goroutine-local write buffers."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "It traces the shared closedchan lock step by step and shows the exact Go code change, mitigation, and benchmark method behind the regression.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2026-12-30T16:57:16.942495",
+      "image_url": "https://dteather.com/_astro/og.B8EGtkXf_QMsEk.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Go's ctx.Err() Was Waiting on a Global Lock"
+    },
+    {
+      "id": 9208,
+      "source_id": 4,
+      "original_url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "title": "glibc local root bug, CVE-2026-136270 · Wakefield",
+      "summary": "Security firm Wakefield disclosed CVE-2026-136270, a 26-year-old glibc bug where the unsanitized OUTPUT_CHARSET variable plus UTF-7's Base64 null encoding yields an attacker-controlled fprintf format string in setuid su. Root landed pre-password on six distributions; Debian 12 succeeds about one try in two.",
+      "ideas": [
+        "OUTPUT_CHARSET bypasses setuid sanitization since 1999, letting unprivileged users control encodings used by root processes",
+        "glibc's UTF-7 converter Base64-encodes the null terminator, leaving gettext translations without a terminating byte",
+        "Unterminated translations run past the buffer into attacker-controlled bytes, giving %n write in setuid su",
+        "Two unrelated 2020 commits (glibc 2.32/2.33) placed attacker data heap-adjacent, making the bug exploitable",
+        "Fix adds OUTPUT_CHARSET to unsecvars.h and switches gettext lookup to __libc_secure_getenv",
+        "Success rates vary: Debian 12 su one in two, Ubuntu 24.04 one in 170",
+        "Attack requires glibc 2.32+ (or backports) plus installed non-English translations",
+        "Qualys's Looney Tunables (2023) and iconv CVE-2024-2961 showed similar env-var-to-setuid chains"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 94,
+      "rating_reason": "Reading the full writeup gives you the complete chain: the 1999 getenv omission, UTF-7's Base64 null encoding, the 2020 heap-layout commits, the %n write primitive, the patch, and per-distro success rates.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-30T16:32:31.765532",
+      "image_url": "https://wakefield.co/og/research-glibc-lpe.png",
+      "image_width": 2400,
+      "image_height": 1260,
+      "image_alt": "The title, A 26-year-old glibc bug gives you root without a password, next to a terminal full of leaked bytes."
+    },
     {
       "id": 9207,
       "source_id": 34,
