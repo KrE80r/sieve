@@ -1,7 +1,63 @@
 {
-  "updated_at": "2026-12-30T18:00:00.549582+00:00",
-  "total_items": 902,
+  "updated_at": "2026-12-30T19:00:00.267545+00:00",
+  "total_items": 904,
   "items": [
+    {
+      "id": 9230,
+      "source_id": 7,
+      "original_url": "https://xorvoid.com/lockfree_programming_a_mental_model.html",
+      "title": "xorvoid",
+      "summary": "An xorvoid essay builds a lockfree mental model treating the multicore CPU as a networked supercomputer where loads and stores are asynchronous message sends and receives. Even with acquire-release fences, both threads can read 0; only a full barrier like x86 mfence prevents it.",
+      "ideas": [
+        "Multicore CPUs are best modeled as many tightly networked computers, not one big machine",
+        "Pointer dereferences to shared state are implicit message sends and receives across an interconnect",
+        "Cache lines are network packets; cache line size is the CPU's MTU",
+        "Two consecutive loads from the same pointer can return different values; assume staleness",
+        "Both threads can read 0 because stores take time to propagate asynchronously",
+        "Fully synchronous memory would act as a global lock, defeating the purpose of multicore",
+        "Acquire/release semantics are fences that buy causality while letting loads hoist and stores delay",
+        "CPUs permit these specific reorderings because hoisting loads and delaying stores maximizes performance",
+        "Acquire/release barriers cannot fix store buffering; a full fence like mfence is required",
+        "x86-64 already behaves as if acquire/release fences exist on most operations"
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 82,
+      "rating_reason": "Reading the full piece gives the msg/recv reframing in runnable code, walkthroughs of why each fence exists, and the exact reorderings acquire, release, and full barriers do and don't prevent.",
+      "source_type": "nitter",
+      "source_name": "Bilgin Ibryam",
+      "published_at": "2026-12-31T04:34:39.447335"
+    },
+    {
+      "id": 9229,
+      "source_id": 4,
+      "original_url": "https://rafaxlabs.com/articles/lesser-known-ways-to-break-oauth-flows/",
+      "title": "Lesser-Known Ways to Break OAuth Flows | RafaX",
+      "summary": "The article documents a series of original OAuth flow attacks discovered by researcher RafaX, including localhost redirect hijacks, custom‑scheme abuse, and code‑exchange parameter pollution. One demonstrated injection can overwrite client_id, client_secret, and redirect_uri, with Google using the last duplicate value to complete the token exchange.",
+      "ideas": [
+        "A localhost redirect URI lets an attacker app capture tokens from the victim’s device.",
+        "Loopback interface is not sandboxed; any app can bind to 127.0.0.1 ports.",
+        "Fuzzing registered redirect hosts can uncover hidden localhost or subdomain callbacks.",
+        "Subdomains resolving to 127.0.0.1 can be abused like localhost redirects.",
+        "Some providers leak registered redirect domains, enabling attacker‑controlled host takeover.",
+        "Scheme mismatches let attackers keep host/path but change scheme to a handler they control.",
+        "Web+ scheme handlers can hijack OAuth redirects to attacker‑controlled pages.",
+        "Android intent filters can register custom URI schemes for OAuth callbacks.",
+        "Parameter pollution in token request body can inject extra fields like client_id.",
+        "When duplicate parameters appear, Google uses the last value for client_id, secret, etc.",
+        "Appending a NUL byte (%00) can truncate parsing, forcing attacker parameters to be used.",
+        "Attacker‑controlled client credentials can bypass company‑restricted OAuth client restrictions."
+      ],
+      "labels": [
+        "CyberSecurity"
+      ],
+      "rating": 82,
+      "rating_reason": "It shows step‑by‑step exploit chains—from localhost redirect hijacking to parameter‑pollution code exchange attacks—letting you reproduce and defend against these OAuth bypasses.",
+      "source_type": "nitter",
+      "source_name": "Nicolas Krassas",
+      "published_at": "2026-12-31T04:34:13.258893"
+    },
     {
       "id": 9228,
       "source_id": 4,
