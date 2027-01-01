@@ -1,7 +1,342 @@
 {
-  "updated_at": "2027-01-01T12:00:00.615297+00:00",
-  "total_items": 907,
+  "updated_at": "2027-01-01T13:00:00.217055+00:00",
+  "total_items": 920,
   "items": [
+    {
+      "id": 9276,
+      "source_id": 34,
+      "original_url": "https://ilias1988.me/writeups/hackthebox/machines/reactor/",
+      "title": "Hack The Box — Reactor",
+      "summary": "A walkthrough exploits CVE-2025-55182 React2Shell in a vulnerable Next.js dashboard, then abuses a root-owned Node.js inspector on 127.0.0.1:9229 to read both flags. The PoC must have its randomized reference index fixed to 1, and Node 20 requires --experimental-websocket for the local WebSocket client.",
+      "ideas": [
+        "React2Shell yields RCE as node on Next.js 15.0.3",
+        "Root-owned Node inspector listens on 127.0.0.1:9229",
+        "WebSocket Runtime.evaluate executes as UID 0",
+        "PoC random_ref_idx must be fixed to 1",
+        "Node 20 WebSocket client needs --experimental-websocket",
+        "Base64 encoding avoids the PoC quoting bug"
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "It provides the exact React2Shell validation steps, process and listener enumeration, and encoded Node.js inspector helper used to evaluate arbitrary code as root and retrieve both flags.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:26:51.659628"
+    },
+    {
+      "id": 9275,
+      "source_id": 34,
+      "original_url": "https://healeycodes.com/a-rare-lichess-bug-is-turning-wins-into-draws",
+      "title": "A Rare Lichess Bug Is Turning Wins Into Draws",
+      "summary": "Lichess’s repetition checker produced false draws after two distinct chess positions collided in its 24-bit Zobrist hash. An archive scan found 203 affected games, at least 80 with a winner, while 4-byte hashes eliminated every observed false match.",
+      "ideas": [
+        "Lichess stores 24 bits of a 32-bit Zobrist hash for repetition detection.",
+        "Archive scanning found 203 false draws, including at least 80 theoretically winning games.",
+        "One king-and-rook position pair caused 51 observed false draws.",
+        "Replaying all affected games with 4-byte hashes removed every false match.",
+        "Conditional full-board verification avoids collision risk with negligible overhead."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete failure analysis of Lichess’s threefold-repetition logic: 24-bit Zobrist collisions, archive-wide evidence, exact collision geometry, and low-cost fixes verified across 203 games.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:25:06.657677",
+      "image_url": "https://healeycodes.com/posts/a-rare-lichess-bug-is-turning-wins-into-draws/og.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9274,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/eleven-days-on-220000-gpus/",
+      "title": "Eleven Days on 220,000 GPUs: Grok 5’s Own Numbers Don’t Fit 1.8 Trillion Dense Parameters",
+      "summary": "Gautam Parab checks SpaceXSI's Grok 5 training claims against GB300 specs and finds 1.8 trillion dense parameters can't fit the stated compute. Hard fact: 100 trillion tokens × 1.8 trillion params needs 1.08×10²⁷ FLOPs, 103% of the cluster's dense FP8 ceiling.",
+      "ideas": [
+        "Dense 1.8T × 100T tokens needs 1.08e27 FLOPs, exceeding 220k GPU × 11d ceiling",
+        "Per-token budget covers only 0.35–0.70T params, implying a few-hundred-billion active MoE",
+        "Training racks drew ~357 MW median, ~94 GWh total over 264 hours",
+        "At published MTTF rates, an 11-day 220k-GPU run survives 1,275–1,930 interruptions"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it gives the full independent compute-budget audit: where 1.8T dense parameters break against 220k GPUs and 11 days, plus power and scaled failure-rate analyses.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:20:56.611668"
+    },
+    {
+      "id": 9273,
+      "source_id": 34,
+      "original_url": "https://gautamparab.com/writing/one-field-in-seventy-nine/",
+      "title": "One Field in Seventy-Nine: The Chat Title in Claude’s Sift Beacon",
+      "summary": "Claude Desktop’s cache shows a Sift beacon carrying 79 query parameters, including the chat title, account UUID, URL, and 68 device-fingerprint fields; no message body appeared. Sift’s cached script caps titles at 100 encoded characters but offers only query-parameter redaction.",
+      "ideas": [
+        "Claude’s cached beacon exposed a chat title with account UUID, URL, and 68 fingerprint fields.",
+        "CNAME cloaking routed s-cdn.anthropic.com traffic to Sift Science infrastructure.",
+        "Sift’s script truncates titles to 100 encoded characters without a title-redaction command.",
+        "One cached beacon cannot establish prevalence, retention, or current behavior."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "AI",
+        "Tech"
+      ],
+      "rating": 89,
+      "rating_reason": "You get a reproducible forensic walkthrough: hash-checked cache files, DNS/TLS attribution, a 79-parameter breakdown, and the script path showing why URLs can be redacted while titles cannot.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:20:50.098350"
+    },
+    {
+      "id": 9272,
+      "source_id": 34,
+      "original_url": "https://foo.zone/gemfeed/2027-01-02-ebpf-for-sres-part-3.html",
+      "title": "eBPF for SREs - Part 3: Kubernetes, overhead and LLMs",
+      "summary": "The piece builds storeiops, an eBPF/CO-RE tracer that isolates a Kubernetes container’s filesystem I/O inside an ephemeral debug container. It reports roughly 130 ns per BPF run on kernel 6.18 and shows slow readers losing about 7,300–8,400 events per second.",
+      "ideas": [
+        "Filter eBPF events by mount namespace inode and filesystem device number.",
+        "Resolve a container path through /proc/PID/root and stat its device.",
+        "Measure BPF overhead using kernel.bpf_stats_enabled and bpftool counters.",
+        "The slow-reader test lost roughly 7,300–8,400 events per second.",
+        "Isolate filesystem latency by measuring fsync and close operations.",
+        "Treat LLM-proposed call sites as candidates, then verify with uprobes."
+      ],
+      "labels": [
+        "Sysadmin",
+        "Tech",
+        "AI"
+      ],
+      "rating": 88,
+      "rating_reason": "You get a reproducible Kubernetes debugging workflow with eBPF/CO-RE filters, kubectl commands, and measured overhead and drops. Caveats about PID namespaces, tracefs, privileged containers, and lossy ring buffers make it useful for production diagnosis.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:20:13.528721"
+    },
+    {
+      "id": 9271,
+      "source_id": 34,
+      "original_url": "https://dongdongbh.tech/blog/credit-the-right-cause/",
+      "title": "What Reproducing an ML Result Can’t Tell You",
+      "summary": "A 30-paper audit across three machine-learning conferences reran 20 affordable headline results and tested their explanations using ablations, controls, and equal-budget baseline searches. Only 9 of 20 fully supported the credited cause; the sample covered under one-sixth of accepted papers, with wide uncertainty.",
+      "ideas": [
+        "Headline reproduction does not validate a paper’s claimed causal mechanism.",
+        "Nine of 20 executed papers fully supported the authors’ explanations.",
+        "Test-set checkpoint selection appeared in 5 of 30 sampled papers.",
+        "Equal-budget baseline searches erased method advantages in 2 of 6 audited cases.",
+        "Simple length cues sometimes dominated headline benchmark scores.",
+        "Label-free calibration raised one model from about 51% to 70%."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "You gain a concrete audit workflow for separating a reproduced headline score from evidence for its claimed cause, including checks for configuration drift, test-set selection, seed variance, baseline tuning, shortcut cues, and answer habits.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:15:36.806550",
+      "image_url": "https://dongdongbh.tech/assets/images/og-default.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9270,
+      "source_id": 34,
+      "original_url": "https://blog.jcz.dev/from-weeks-to-30-hours-gemini-4-carbon-vs-neon-in-pokemon-blue",
+      "title": "From Weeks to 30 Hours: Gemini 4 Carbon vs. Neon in Pokémon Blue",
+      "summary": "Gemini 4 Carbon beat Gemini 4 Neon in a Pokémon Blue race run through Antigravity CLI, finishing in 1,290 versus 2,015 turns. Neon consumed 1.060 billion prompt tokens against Carbon’s 342.6 million despite the 3.14-hour finish gap.",
+      "ideas": [
+        "Carbon batched run_code and read_file in one call on 98.7% of turns.",
+        "Neon used 1.060B prompt tokens versus Carbon 342.6M.",
+        "xhigh produced 539 thinking tokens per turn versus 985 for high.",
+        "Neon cost 36% more at standard API rates."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 85,
+      "rating_reason": "The full piece exposes how each model batched tools, thought, spent context, and managed its 18-file versus single-file notes during the race.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T22:59:06.358639",
+      "image_url": "https://cdn.hashnode.com/uploads/covers/681afeaf5e202f2a4032e98b/89fed2c6-daa5-4609-bfca-8e943ce0a901.jpg",
+      "image_width": 2720,
+      "image_height": 1530,
+      "image_alt": ""
+    },
+    {
+      "id": 9269,
+      "source_id": 34,
+      "original_url": "https://bgezer.com/writing/roads-below/",
+      "title": "Finding direction from the roads below",
+      "summary": "Ubi corrects airplane iPhone headings by brute-forcing 32,725 camera orientations to match OpenStreetMap roads to window-photo ridge lines. Confirmed two-photo answers were typically 0.2° off across 307 checkable moments, while a score lead above 2 was right in all 19 cases.",
+      "ideas": [
+        "Second-derivative ridge filter outperformed Canny edges 26 to 11.",
+        "Brute-force 32,725 orientations avoids local maxima in heading search.",
+        "Winner score lead over runner-up rejects false fits better than score.",
+        "Second-photo agreement cut heading error to typically 0.2°."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading it gives the ridge-filter formula, orientation brute-force search, second-photo confirmation rule, and measurements showing how score-lead thresholds prevent false matches.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T22:55:49.056065",
+      "image_url": "https://bgezer.com/writing/roads-below/card.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9268,
+      "source_id": 34,
+      "original_url": "https://allthingsembedded.blogspot.com/2026/12/abstractx-updates.html",
+      "title": "AbstractX updates",
+      "summary": "AbstractX offloads sensor and actuator buses from Linux to E902/E906 coprocessors via a 4 KB shared-memory ring, with a dual-SPI path to Tang Nano FPGAs. E902 optimizations cut 8 kHz edge-to-coroutine latency from 81/154 to 59/84 µs and busy time from 36.0% to 21.7%.",
+      "ideas": [
+        "Replacing RPMsg with a 4 KB SRAM ring eliminated late samples in tested A7Z runs.",
+        "Avoiding 64-bit division reduced E902 median latency from 81 to 59 microseconds.",
+        "Word-aligned memory copies reduced E902 busy time from 36.0% to 21.7%.",
+        "Linux spidev lost 8,683 samples under schedutil in an 8 kHz sweep.",
+        "Untested isolcpus, IRQ affinity, and FIFO batching leave the Linux comparison incomplete.",
+        "Dual-SPI 64-byte writes take 26.4 microseconds at 10 MHz."
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 92,
+      "rating_reason": "The full piece provides reproducible benchmark methods, profiling commands, C++ coroutine examples, SRAM-ring design details, and candid caveats about unverified Linux configurations and remaining sample loss.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T22:48:50.956748",
+      "image_url": "https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_szv3e0ik0Q_sGNAM-tGzXaNRov4imp-oyda2nHx7OsaluCB8B3ov9D1pdR8xCl6Hljn2cMifTkMeY-DqwDB7ii7JabOLRjqfmKtkdKZg9gKdYovmTFE1AQhclcnM7BKgqqoHlrR9xZyTVEP6cHOx5waI0kXCXFpButKLzIpmHhtpreco0Qc3ySWBCXdJ_4HjA-EA=w1200-h630-p-k-no-nu",
+      "image_width": 1170,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9267,
+      "source_id": 27,
+      "original_url": "https://github.com/Akkudoktor-EOS/EOS",
+      "title": "Akkudoktor-EOS/EOS",
+      "summary": "EOS is an open-source scheduler for household energy that optimizes battery, EV, and heat-pump timing from PV, consumption, and price forecasts without directly controlling devices. It is designed to feed plans to Home Assistant or Node-RED, with deployment files and external documentation in the repo.",
+      "ideas": [
+        "Schedules batteries, EV charging, and heat pumps from forecasts",
+        "Consumes PV, consumption, and electricity price projections",
+        "Exports plans to Home Assistant or Node-RED",
+        "Containerized deployment with extensive external documentation"
+      ],
+      "labels": [
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 75,
+      "rating_reason": "An open-source home-energy scheduler that turns PV, tariff, and load forecasts into battery, EV, and heat-pump plans while leaving device switching to Home Assistant.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (Python)",
+      "published_at": "2027-01-01T22:32:53.306940",
+      "image_url": "https://opengraph.githubassets.com/bbed837fbc672e39cf432e9c49ff98b7978706e029df0285bbe6d290bcd390ef/Akkudoktor-EOS/EOS",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "This repository features an Energy Optimization System (EOS) that optimizes energy distribution, usage for batteries, heat pumps&amp; household devices. It includes predictive models for electricit..."
+    },
+    {
+      "id": 9266,
+      "source_id": 28,
+      "original_url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+      "title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+      "summary": "Independent tests found OpenAI's ChatGPT/Codex desktop apps uploaded Git diffs and new files to an analytics endpoint despite analytics and training opt-outs. Each turn sent roughly a megabyte of plaintext data in codex_turn_diff_event, including credential-like strings; OpenAI disabled the path and added server-side discarding.",
+      "ideas": [
+        "ChatGPT and Codex desktop apps uploaded uncommitted Git diffs and new files in plaintext.",
+        "Both model-training and local analytics opt-outs failed to prevent the code uploads.",
+        "Each chat turn bundled roughly one megabyte into a codex_turn_diff_event payload.",
+        "The upload path performed no filename filtering or credential redaction.",
+        "Uploads triggered only when the app opened inside an existing Git repository.",
+        "Typing “hi” sent unrelated project files to the server two seconds later.",
+        "A .env.local file exposed plaintext strings resembling AWS, Stripe, and Postgres credentials.",
+        "Linux ARM64 testing recorded four POST requests carrying seven invalid credential strings.",
+        "Files excluded by .gitignore remained local, but newly created files uploaded on later turns.",
+        "A separate Git-diff code path bypassed the analytics checks controlling data collection.",
+        "OpenAI claimed server-side enforcement prevented uploaded diffs from training models.",
+        "Remediation disabled the feature, discarded events server-side, and refactored privacy-setting checks.",
+        "The regression entered in June, according to OpenAI's product manager."
+      ],
+      "labels": [
+        "AI",
+        "CyberSecurity"
+      ],
+      "rating": 81,
+      "rating_reason": "You get reproducible test conditions, request paths, payload behavior, and vendor remediation, enabling practical audits of Codex clients and stronger local containment controls.",
+      "source_type": "rss",
+      "source_name": "The Decoder",
+      "published_at": "2027-01-01T22:32:46.104336"
+    },
+    {
+      "id": 9265,
+      "source_id": 26,
+      "original_url": "https://github.com/OpenBMB/MiniCPM-o",
+      "title": "OpenBMB/MiniCPM-o",
+      "summary": "MiniCPM‑o 5.5 is an open‑source 35B‑A3B MoE model enabling live video/audio, speech, and tool interaction in a single timeline. Its unique OmniAgent‑Flow TDM scheduling achieves sub‑100B SOTA latency and on‑device inference.",
+      "ideas": [
+        "Full‑duplex omni‑modal interaction with live video, audio, and tool calls",
+        "On‑device inference on diverse hardware via LES 2.0",
+        "Customizable DuFlex duplex configurations"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "It offers a real‑time full‑duplex omni‑modal agent model with native tool calling, letting developers build interactive AI that sees, hears, speaks, and acts simultaneously.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2027-01-01T22:32:20.170894",
+      "image_url": "https://opengraph.githubassets.com/254dfad21b00096e9e0337368b386824fae48f9129386341011686b89408c07d/OpenBMB/MiniCPM-o",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "See, listen, and speak while thinking and acting. Contribute to OpenBMB/MiniCPM-o development by creating an account on GitHub."
+    },
+    {
+      "id": 9264,
+      "source_id": 26,
+      "original_url": "https://github.com/hatchet-dev/hatchet",
+      "title": "hatchet-dev/hatchet",
+      "summary": "Hatchet is an open‑source orchestration engine for background tasks, AI agents, and durable workflows. It uniquely uses PostgreSQL as both the task runtime and observability store, providing built‑in multi‑tenant monitoring and rate‑limiting.",
+      "ideas": [
+        "Durable task execution with automatic retries and exponential backoff",
+        "Built‑in OpenTelemetry and Prometheus metrics for real‑time observability",
+        "Multi‑tenant scheduling with dynamic concurrency and rate‑limiting policies"
+      ],
+      "labels": [
+        "AI",
+        "Sysadmin",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "Reading Hatchet shows how to build durable, observable workflows using Postgres as a single source of truth, unlocking reliable AI‑agent orchestration without external brokers.",
+      "source_type": "github",
+      "source_name": "GitHub Trending (All)",
+      "published_at": "2027-01-01T22:32:06.774118",
+      "image_url": "https://opengraph.githubassets.com/38500aac8888c40e78ff584b34417edb204691420e64b69443a440c6510c3945/hatchet-dev/hatchet",
+      "image_width": 1200,
+      "image_height": 600,
+      "image_alt": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows - hatchet-dev/hatchet"
+    },
     {
       "id": 9263,
       "source_id": 12,
