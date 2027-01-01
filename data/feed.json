@@ -1,7 +1,192 @@
 {
-  "updated_at": "2027-01-01T13:00:00.217055+00:00",
-  "total_items": 920,
+  "updated_at": "2027-01-01T14:00:00.255498+00:00",
+  "total_items": 927,
   "items": [
+    {
+      "id": 9283,
+      "source_id": 34,
+      "original_url": "https://wenhaochai.com/blogs/go-up-and-down.html",
+      "title": "GO Up and Down",
+      "summary": "A researcher reproduced AlphaGo Zero on 9x9 Go and cut training compute 105,600x, reaching equal strength with 635K parameters in 18 minutes on one GPU, with code released. The largest single ablation cost is dropping search Q value policy targets: 333 Elo at fixed FLOPs.",
+      "ideas": [
+        "Q-value policy targets beat visit counts by 333 Elo when search is only 6 playouts",
+        "Random self-play openings worth ~250 Elo; strong networks collapse to repeated openings without them",
+        "100,000x reduction decomposes into ~160x fewer forward passes times ~670x cheaper passes",
+        "A 9x9-only transformer spans 19x19 by fixing two position tables, no retraining",
+        "More self-play games beat more searches per move: 24 instead of 6 loses 59 Elo",
+        "Mixed outcome-plus-search value target enables repeated data passes: individually neutral, together +76 Elo",
+        "Per-layer MoE experts worth 94 Elo over equal-cost dense feedforward in self-play RL"
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 92,
+      "rating_reason": "Full ablation numbers behind the 105,600x compute cut: Q-value targets, random openings, Muon, tree reuse, each with Elo costs at fixed FLOPs, plus the 9x9 to 19x19 position-table fix and released code.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-02T00:22:16.936930",
+      "image_url": "https://wenhaochai.com/assets/img/og/blog/go-up-and-down.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "GO Up and Down"
+    },
+    {
+      "id": 9282,
+      "source_id": 34,
+      "original_url": "https://vanja.io/underpin/",
+      "title": "Nobody Reports a Wrong No",
+      "summary": "Underpin, an open-source tool, extracts one insurance-eligibility decision from a running Rails app using a 40-line Ruby symbolic path-enumerator. The legacy method yields 29,937 paths against 21,245 new ones; full proof plus twelve variants run in 33 seconds; the 35,740-request drill had zero failures.",
+      "ideas": [
+        "Symbolic Num stand-in enumerates every branch path by re-running with flipped comparisons.",
+        "Four-position Switch (legacy/shadow/canary/service) controls live migration with proof-gated moves.",
+        "TLA+ model found a nine-step bypass where rule changes followed proof approval.",
+        "Separate difference-count from silence-count so timeouts do not mask real mismatches.",
+        "Single bind-policy method enforces human confirmation behind every API layer."
+      ],
+      "labels": [
+        "Tech",
+        "AI"
+      ],
+      "rating": 90,
+      "rating_reason": "The full piece contains the 40-line Ruby symbolic executor that enumerates every path of the legacy method, four TLA+-discovered lock holes, and a 35,740-request load drill with a three-second rollback.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-02T00:19:14.182702",
+      "image_url": "https://storage.ghost.io/c/fc/64/fc6494bc-dca3-43d9-aa38-8924d76cc047/content/images/size/w1200/2026/12/underpin-2084bfa5f8af.png",
+      "image_width": 1200,
+      "image_height": 675,
+      "image_alt": ""
+    },
+    {
+      "id": 9281,
+      "source_id": 34,
+      "original_url": "https://unland.dev/blog/minisforum-qwen4-windows-ple",
+      "title": "How I Got 22 GiB of RAM Back Running Qwen4 on a 64 GB Minisforum",
+      "summary": "Trevor Unland patched llama.cpp on a 64 GB Minisforum MS-S1 MAX to fetch Qwen4 embedding rows from NVMe, benchmarking it against mmap and Gufo. Direct reads recovered 22.1 GiB RAM with comparable decode speed, though one comparison changed GPU backend and speculation simultaneously.",
+      "ideas": [
+        "Windows mmap eagerly committed Qwen4's 10.73 GiB PLE table.",
+        "Explicit NVMe reads recovered 22.1 GiB RAM without materially reducing decode speed.",
+        "Gufo produced a 650-to-1 median decode page-fault ratio versus llama.cpp mmap.",
+        "MTP-4 nearly doubled Lemonade's decode rate over plain autoregressive decoding.",
+        "Low reasoning effort fixed Qwen4's six empty-answer retries.",
+        "Gufo accepted 6,360 of 9,037 speculative draft tokens."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "You get a concrete llama.cpp/Gufo comparison: explicit NVMe row reads, mmap controls, page-fault counters, and task evaluations showing why low reasoning effort fixed Qwen4’s empty answers.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-02T00:14:22.347491",
+      "image_url": "https://unland.dev/images/ms-s1/ram.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "Qwen4 on the MS-S1 MAX. Minimum available RAM went from 0.784 GiB to 22.899 GiB and back to 0.786 GiB."
+    },
+    {
+      "id": 9280,
+      "source_id": 34,
+      "original_url": "https://thecloudlet.github.io/technical/cpp/polymorphism-down-to-c/",
+      "title": "Polymorphism Down to C: Intent, Dispatch, and .text Bloat",
+      "summary": "It demonstrates reducing a two-variant std::visit cast executable's .text by 84% at same runtime. The mechanism is 4-case loads and stores around one shared 64-element double core, avoiding 16 compiled cast copies.",
+      "ideas": [
+        "std::visit turns two 4-type variants into 16 compiled cast loops.",
+        "Closed tagged-union switches can replace open dispatch tables.",
+        "Splitting at chunk boundaries cuts N^k code blowup to O(N).",
+        "Shared transform should dominate type-specific ratio before splitting."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 87,
+      "rating_reason": "It shows how std::visit emits an N×M function-pointer matrix and thunks, and how extracting a 64-element double core shrinks .text while keeping runtime, with dispatch buckets and scaling factors.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-02T00:11:38.722343",
+      "image_url": "https://thecloudlet.github.io/images/2026-12-31-polymorphism-down-to-c.jpg",
+      "image_width": 1200,
+      "image_height": 675,
+      "image_alt": ""
+    },
+    {
+      "id": 9279,
+      "source_id": 34,
+      "original_url": "https://njannasch.dev/blog/linux-7-android-17-apk-unkernel-rs/",
+      "title": "Running Linux 7.x Inside an Unprivileged Android 17 APK (809 ms Warm Boot)",
+      "summary": "The author created Unkernel Pocket, an Android app that boots a full Alpine Linux 7.3 VM via WebAssembly inside an unprivileged APK. Warm boot finishes in ~809 ms, and a 20 MiB memory snapshot restores in 149 ms.",
+      "ideas": [
+        "Warm boot of Alpine Linux VM inside app completes in 809–1,075 ms.",
+        "Native Android popups can pause the guest OS and its clock until user approval.",
+        "Android 16 KiB page alignment required fixing Rust and Java libraries for APK installation.",
+        "Background shell benchmarks understate foreground app performance by up to 3× due to core scheduling."
+      ],
+      "labels": [
+        "CyberSecurity",
+        "Tech",
+        "Sysadmin"
+      ],
+      "rating": 88,
+      "rating_reason": "Reading gives you the exact boot‑time, snapshot‑restore procedure, and the Android pause‑on‑popup mechanism, plus reproducible build commands to run Linux 7.x in any unprivileged app.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:50:16.024573",
+      "image_url": "https://njannasch.dev/og/linux-7-android-17-apk-unkernel-rs.png",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": ""
+    },
+    {
+      "id": 9278,
+      "source_id": 34,
+      "original_url": "https://melissawen.github.io/blog/2026/12/31/weird-colors-fixed-2026",
+      "title": "Weird colors, fixed: HDR on the Linux desktop with AMD",
+      "summary": "Melissa Wen details AMD Linux kernel fixes for HDR color bugs—flicker, black cursors, and washed-out laptop screens—with linked patches and bug reports. The fixes include separating test-only atomic state from hardware state and disabling CRTC degamma exposure on DCN 4.0.1.",
+      "ideas": [
+        "AMD DRM mixed test-only color state into hardware programming.",
+        "Degamma on cursor made it dark; revert fixes RX 9070 cursor.",
+        "DCN 4.0.1 plane LUT no longer affects cursor, breaking HDR conversion.",
+        "FreeSync v3 infopacket PQ bit governs laptop HDR transfer function.",
+        "Fixes backported to stable kernels since Linux 6.18."
+      ],
+      "labels": [
+        "Tech"
+      ],
+      "rating": 90,
+      "rating_reason": "Beyond the summary, you get AMD's atomic commit state mix-up, the cursor gamma regressions on DCN4.0.1, and the exact patch and bug links.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:47:05.129927"
+    },
+    {
+      "id": 9277,
+      "source_id": 34,
+      "original_url": "https://lilting.ch/en/articles/minimax-msa2-sparse-attention-lookahead/",
+      "title": "How MiniMax-M4's MSA2 Uses 2-Layer Lookahead to Offload KV Cache",
+      "summary": "MiniMax-M4’s MSA2 sparse-attention design offloads KV caches by selecting 16-token blocks using a two-layer-lookahead index branch. At 1M tokens, index selection consumes 66.0% of pre-compression input time; zero-shot lookahead cuts RULER-32K multi-key retrieval from 81.8% to 70.2%.",
+      "ideas": [
+        "Shared 256-dimensional KV vectors cut cache to one quarter while preserving 2,048-token attention.",
+        "Two-layer lookahead hides off-HBM reads but zero-shot switching harms multi-key retrieval.",
+        "Softmax pooling compresses four keys into one without retraining on eight RULER tasks.",
+        "Unrotated Value dimensions avoid severe BF16 and MXFP8 inverse-rotation error.",
+        "Index selection reaches 66% of processing time near one million tokens."
+      ],
+      "labels": [
+        "AI",
+        "Tech"
+      ],
+      "rating": 86,
+      "rating_reason": "You learn MSA2’s exact block-selection and offload pipeline, including measured effects of shared KV vectors, two-layer lookahead, softmax pooling, and RoPE handling. Retrieval ablations expose where zero-shot retrofitting fails and how continued training recovers.",
+      "source_type": "rss",
+      "source_name": "Kagi Small Web",
+      "published_at": "2027-01-01T23:42:38.414760",
+      "image_url": "https://lilting.ch/og/images/hero/ogp.ogp.jpg",
+      "image_width": 1200,
+      "image_height": 630,
+      "image_alt": "How MiniMax-M4's MSA2 Uses 2-Layer Lookahead to Offload KV Cache | lilting channel"
+    },
     {
       "id": 9276,
       "source_id": 34,
@@ -24,7 +209,11 @@
       "rating_reason": "It provides the exact React2Shell validation steps, process and listener enumeration, and encoded Node.js inspector helper used to evaluate arbitrary code as root and retrieve both flags.",
       "source_type": "rss",
       "source_name": "Kagi Small Web",
-      "published_at": "2027-01-01T23:26:51.659628"
+      "published_at": "2027-01-01T23:26:51.659628",
+      "image_url": "https://ilias1988.me/images/writeups/hackthebox/machines/reactor/cover.png",
+      "image_width": 800,
+      "image_height": 800,
+      "image_alt": ""
     },
     {
       "id": 9275,
